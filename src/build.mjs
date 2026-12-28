@@ -180,10 +180,11 @@ function render(lang, page) {
   <meta property="og:image:alt" content="${t('มาสคอตกินเท่าไหร่', 'KinTaoRai rice bowl mascot')}">
   <link rel="icon" type="image/svg+xml" href="${base}assets/icon.svg">
   <link rel="apple-touch-icon" href="${base}assets/mascot.png">
-  <link rel="preload" href="${base}assets/anuphan-700.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="${base}assets/anuphan-variable.ttf" as="font" type="font/ttf" crossorigin>
   <script src="${base}theme.js?tour=1"></script>
-  <link rel="stylesheet" href="${base}site.css?tour=1">
-  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=2">' : ''}
+  <link rel="stylesheet" href="${base}paper.css?v=1">
+  <link rel="stylesheet" href="${base}site.css?tour=3">
+  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=3">' : ''}
 ${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=2"></script>\n  <script type="module" src="' + base + 'motion.js?tour=2"></script>' : ''}
 </head>
 <body id="top">

@@ -14,6 +14,9 @@ for (const lang of ['th', 'en']) {
       assert.ok(html.includes('<html lang="' + lang + '">'));
       assert.equal([...html.matchAll(/<h1 /g)].length, 1);
       assert.match(html, /name="viewport"/);
+      const tokenSheet = html.indexOf('paper.css?');
+      assert.ok(tokenSheet >= 0 && tokenSheet < html.indexOf('site.css?'));
+      assert.ok(html.includes('assets/anuphan-variable.ttf'));
       assert.doesNotMatch(html, /undefined|\[object Object\]|\/Users\/|window\.openai|localhost/);
       if (path === '') {
         assert.equal([...html.matchAll(/<details>/g)].length, 7);
@@ -188,5 +191,28 @@ test('all six app moments have self-contained vectors and matching static fallba
       assert.doesNotMatch(still, /NaN|<script|<image|href=/);
     }
     assert.deepEqual(seen, new Set(Object.keys(clips)));
+  }
+});
+
+test('website styles use the Paper collection in both themes', () => {
+  const load = (name) => readFileSync(new URL(name, site), 'utf8');
+  const tokens = load('paper.css');
+  const styles = load('site.css') + '\n' + load('home.css');
+  assert.match(styles, /font-weight:100 700;[^}]*anuphan-variable\.ttf/);
+  assert.doesNotMatch(styles, /#[0-9a-f]{3,8}\b/i, 'Choose a Paper token for UI colors');
+  const definitions = new Set(
+    Array.from((tokens + styles).matchAll(/(--[\w-]+)\s*:/g), (m) => m[1]),
+  );
+  for (const [, name] of (tokens + styles).matchAll(/var\(\s*(--[\w-]+)/g)) {
+    if (name === '--q' || name === '--n') continue;
+    assert.ok(definitions.has(name), 'Unresolved CSS variable ' + name);
+  }
+  for (const mode of ['light', 'dark']) {
+    for (const [role, token] of Object.entries({
+      paper: 'surface-canvas', ink: 'content-primary', mut: 'content-secondary',
+      plate: 'card', hair: 'border-subtle', brand: 'action-primary', accent: 'content-accent',
+    })) {
+      assert.ok(styles.includes('--' + role + ':var(--color-' + token + '-' + mode + '-mode)'));
+    }
   }
 });

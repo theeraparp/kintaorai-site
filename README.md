@@ -24,6 +24,12 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 The demo uses sample data only. Please keep private information and health records out of public issues.
 
+## Design system
+
+The Website page in the KinTaoRai Paper file covers the homepage, FAQ and privacy policy. Use the 390 px mobile and 1280 px desktop artboards for both languages and themes. The website uses the same variable Anuphan font as the app. The two CSS files use the app's Paper tokens for the interface and keep responsive web dimensions for the larger headings and layouts.
+
+To refresh `docs/paper.css`, save the current KinTaoRai token collection as a CSS export and run `node src/sync-paper.mjs /path/to/paper-export.css`. The script copies the values and aliases used by the website. Check the diff, rebuild, run the tests and review both themes before publishing. The export is a local snapshot, so the public site never needs access to Paper.
+
 ## Homepage motion
 
 The homepage plays six of the app's original vector animations, using the shared Motion Lab timings for smaller interactions. The clips in `docs/assets/motion/moments.json` come from KinTaoRai's `assets/Lottie` at revision `f6a24570`. Each entry has a matching SVG of its final frame. When replacing artwork, keep both versions at the same bounds so the image stays in place.
