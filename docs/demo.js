@@ -1,91 +1,1238 @@
-// Shared by the static build and the interactive lunch demo.
-export function createDemo(lang,base){
-    const s={lang,shot:0,foods:[0,1]};
-    const t=(th,en)=>lang==='th'?th:en;
-    const money=n=>n.toLocaleString('en-US')+' THB';
-    const brand=()=>t('กินเท่าไหร่','KinTaoRai');
-    const bowl={"bowl":"M346.933 349.518C335.708 362.018 329.155 368.146 315.808 378.252C306.437 384.205 300.411 388.374 290.04 393.326C273.216 400.942 259.006 405.324 240.526 407.791C230.486 408.608 224.697 408.883 214.522 408.717C200.82 408.173 180.195 404.765 167.509 399.297C165.269 398.187 160.797 396.584 158.118 395.353C150.032 391.714 142.369 387.199 135.264 381.894C106 360 88 328 77.088 294.011C74.001 285.661 62.938 255.037 66.047 247.768C67.9 243.9 71.7 243.8 77.471 243.156L148.32 234.251L288.808 217.209L376.526 206.483C385.3 205.5 389.2 210.6 390.222 216.24C396.068 239.392 388.773 272.279 380.449 293.777C376.68 303.437 372.125 312.768 366.826 321.683C361.005 331.512 354.349 340.825 346.933 349.518Z","rice":"M187.86 107.351C200.173 90.51 218.781 79.375 239.441 76.487C258.827 73.591 278.558 78.654 294.156 90.526C303.969 97.864 308.85 104.414 315.083 114.639C319.579 115.221 324.623 115.617 328.944 116.88C356.357 124.893 373.254 147.23 376.858 174.977C391.364 181.955 400.756 191.007 405.99 206.751Q418 222 399 232L72 271Q45 266 47.119 252.761L47.257 252.392C48.745 248.275 48.255 243.193 49.478 238.639C51.027 232.874 54.114 228.984 56.167 223.65C56.834 221.92 56.482 217.754 56.841 215.824C59.013 192.103 74.96 169.801 96.132 159.184C100.06 157.215 104.4 156.011 108.413 154.433C110.814 149.557 113.319 144.37 116.305 139.824C125.485 126.079 138.94 115.745 154.586 110.423C165.908 106.558 176.105 106.133 187.86 107.351Z","rim":"M245.516 94.584C254.042 93.402 267.412 96.261 275.051 100.195C290.217 108.008 298.615 118.29 304.017 134.085C309.735 133.002 315.61 133.027 321.319 134.158C333.622 136.694 344.413 144.018 351.315 154.515C355.864 161.448 358.663 169.382 359.47 177.636C360.396 186.399 358.52 186.3 351.507 187.101C339.967 188.419 342.99 185.539 340.381 177.007C339.544 174.289 338.405 171.673 336.985 169.208C328.569 154.682 312.995 148.633 297.42 152.81C295.151 153.345 290.903 153.994 289.876 151.158C287.835 145.52 286.714 140.52 283.585 135.201C277.858 125.25 268.336 118.054 257.201 115.262C239.428 110.824 218.937 120.428 210.117 135.628C198.035 156.448 205.037 150.218 185.307 144.719C163.103 139.529 144.727 153.713 138.268 174.562C136.596 178.597 137.837 187.441 132.062 188.3C129.234 188.72 126.219 188.386 123.115 188.936C109.438 191.359 97.697 200.851 92.946 213.976C91.253 218.653 92.688 224.752 85.736 225.13C72.97 227.884 72.928 220.838 75.757 210.992C82.194 188.581 99.13 174.017 122.083 170.982C122.44 169.281 122.883 167.598 123.41 165.941C128.271 150.769 138.997 138.172 153.199 130.956C166.717 124.207 180.631 123.948 194.795 128.655C205.981 108.81 222.454 96.519 245.516 94.584Z","mouth":"M260.88 298.728C264.261 298.19 267.779 300.915 268.125 304.24C270.778 329.939 251.583 357.895 224.025 341.433C223.736 341.232 223.448 341.031 223.164 340.824C216.769 336.196 212.718 328.439 211.644 320.752C211.042 316.444 210.121 310.279 212.993 306.648C213.778 305.498 215.953 304.566 217.271 304.311C222.043 303.397 227.072 302.882 231.896 302.273C241.549 301.015 251.21 299.835 260.88 298.728Z","eyes":"M187.469 259.588C197.538 258.638 201.656 266.298 202.19 274.967C202.853 285.739 208.188 299.701 193.805 303.991C180.112 305.441 178.879 293.917 177.994 283.943C177.091 273.757 174.39 263.043 187.469 259.588ZM279.292 248.971C293.426 247.624 294.322 258.738 295.254 268.999C296.142 278.78 298.763 289.955 286.046 293.256C273.379 294.825 271.264 283.685 270.642 274.265C269.956 263.933 266.273 253.327 279.292 248.971Z","left":"M60.877 294.017C67.238 292.002 70.78 291.958 77.089 294.011C83.731 297.659 86.684 300.23 90.54 306.958C93.012 311.269 95.858 315.81 98.627 319.929C106.644 331.76 115.678 342.87 125.627 353.13C129.233 356.876 132.833 360.352 136.618 363.838C138.912 365.95 142.799 368.968 144.26 371.444C146.909 375.941 143.276 379.814 138.932 380.87C137.777 381.152 136.281 381.497 135.264 381.894C134.802 381.702 125.883 382.237 124.054 382.137C117.598 381.773 111.364 380.486 105.211 378.447C82.429 370.888 61.31 351.787 50.096 330.739C46.465 323.923 45.052 315.704 47.643 308.363C50.138 301.295 54.213 297.233 60.877 294.017Z","other":"M315.808 378.252C329.155 368.145 335.707 362.018 346.933 349.518C349.737 351.677 352.518 354.234 355.133 356.225C365.913 365.766 383.963 383.139 384.957 398.332C385.374 404.728 383.244 411.034 379.032 415.865C370.483 425.618 355.112 426.819 345.291 418.094C339.47 412.918 335.562 405.039 330.965 398.803C326.167 392.021 321.091 384.657 315.808 378.252Z","legs":"M240.525 407.793C259.005 405.325 273.216 400.944 290.039 393.328L281.422 456.685C283.549 458.95 284.179 459.982 285.998 462.288C286.122 462.938 286.803 464.632 287.075 465.35C291.648 476.193 284.543 490.2 272.521 491.586C261.286 492.879 243.708 493.423 236.075 483.404C230.601 476.221 232.4 467.15 233.348 459.042C234.034 456.547 235.299 445.257 235.723 442.098C237.239 430.804 239.254 419.063 240.525 407.793ZM167.509 399.297C180.195 404.764 200.819 408.173 214.521 408.717C211.4 420.576 207.495 432.377 204.012 444.136C202.582 448.966 200.891 454.068 199.707 458.93C196.546 469.119 194.968 484.286 184.326 489.121C166.43 497.252 135.975 490.152 144.318 464.732C144.546 464.036 144.78 463.346 145.021 462.66C152.396 441.494 159.892 420.374 167.509 399.297Z","marks":["M309.874 0.146C319.169 0.263 325.89 6.005 325.242 15.662C324.197 30.244 322.248 44.785 320.574 59.308C320.169 62.826 319.707 67.493 317.84 70.556C315.879 73.779 312.41 75.802 308.824 76.644C307.386 76.775 305.789 76.932 304.363 76.699C291.185 74.545 293.501 61.76 293.962 52.071L294.93 32.937C295.166 28.506 295.536 23.697 295.678 19.295C296.033 8.452 298.737 2.447 309.874 0.146ZM35.148 246.501C42.936 241.408 44.634 246.337 47.12 252.76C48.709 257.169 52.524 265.918 52.626 270.291C51.131 273.164 47.422 276.143 44.365 274.149C38.957 270.622 37.74 258.528 34.427 252.952C33.209 250.902 34.312 248.198 35.148 246.501Z","M378.919 17.678C381.836 17.488 384.368 17.7 387.054 18.925C390.551 20.542 393.24 23.508 394.509 27.144C397.313 35.396 391.681 41.217 387.229 47.499L375.281 64.243L363.62 80.631C359.697 86.082 358.082 89.899 351.391 92.161C348.545 92.893 343.886 92.406 341.475 90.722C334.373 85.762 334.26 78.563 338.446 71.914C348.856 55.372 358.863 38.686 369.734 22.491C371.435 19.956 376.174 18.395 378.919 17.678ZM13.601 259.29C14.094 259.263 16.083 259.308 16.477 259.559C22.726 263.778 28.801 269.237 34.582 274.166C39.569 278.418 37.558 283.376 31.965 285.403C31.189 285.415 29.652 285.361 28.969 284.953C23.404 281.879 18.694 276.666 13.569 273.092C7.949 269.172 4.726 261.722 13.601 259.29Z","M418.97 71.49C421.479 71.469 423.321 71.704 425.623 72.774C429.053 74.359 431.673 77.289 432.866 80.87C434.569 85.8 432.709 92.855 428.515 95.858C422.93 99.853 416.41 103.499 410.535 107.11C402.333 112.153 394.14 117.143 385.862 122.05C384.86 122.645 383.484 123.099 382.372 123.455C378.647 123.956 375.19 123.668 372.066 121.353C369.519 119.467 367.809 116.725 367.389 113.568C366.999 110.611 367.705 107.031 369.572 104.67C372.096 101.474 409.19 74.895 413.376 72.827C415.038 72.003 417.142 71.72 418.97 71.49ZM4.58 290.973C8.997 290.372 20.199 292.961 25.158 293.425C31.617 294.029 33.72 301.547 26.73 305.358C24.426 305.603 18.703 304.89 16.204 304.405C10.309 303.257 -1.506 304.399 0.74 294.985C1.252 292.84 2.864 291.911 4.58 290.973Z"]};
-    const logo='<svg aria-hidden="true" viewBox="-39 0 512 512"><ellipse fill="#ffc7ba" cx="217" cy="472" rx="170" ry="32"/><path d="'+bowl.legs+bowl.other+bowl.left+'" fill="var(--leg)"/><path d="'+bowl.rice+'" fill="white"/><path d="'+bowl.rim+bowl.marks.join('')+'" fill="#de3525"/><path d="'+bowl.bowl+'" fill="#de3525" stroke="#fffcfa" stroke-width="5"/><path d="'+bowl.mouth+bowl.eyes+'" fill="white"/></svg>';
-    const paths={
-      sun:'M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',
-      moon:'M20.7 14a9 9 0 0 1-10.9-11 9.1 9.1 0 1 0 10.9 11Z',
-      globe:'M21.7 12a9.7 9.7 0 1 1-19.4 0 9.7 9.7 0 1 1 19.4 0M2.3 12h19.4M12 2.3c6 5.5 6 13.9 0 19.4-6-5.5-6-13.9 0-19.4',
-      right:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',down:'m6 9 6 6 6-6',next:'m9 5 7 7-7 7',
-      camera:'M3 6.5h5L10 4h4l2 2.5h5v13H3z M15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0',
-      shield:'M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10ZM8.5 12l2.2 2.2L16 9',
-      check:'m5 12 4.5 4.5L19 7',plus:'M12 4v16M4 12h16',more:'M4 5h16M4 12h16M4 19h16',
-      device:'M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M11 18h2',
-      reset:'M3 3v6h6M3 9a9 9 0 1 1 .7 8',
-      bell:'M5 9a7 7 0 1 1 14 0c0 5 2 7 2 8H3c0-1 2-3 2-8M10 21h4',
-      eye:'M2 12Q12-3 22 12 12 27 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
-      file:'M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM13 2v7h7M8 13h8M8 17h6',
-      mail:'M3 4h18v16H3ZM3 6l9 7 9-7',time:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
-      book:'M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
-      heart:'M12 21 3.8 13C-2.5 6.4 6 .3 12 6.5c6-6.2 14.5-.1 8.2 6.5Z',
-      scan:'M3 7V3h4m10 0h4v4M3 17v4h4m10 0h4v-4M7 8v8m3-8v8m3-8v8m4-8v8',
-      lunch:'M3 3v5a4 4 0 0 0 8 0V3M7 3v18M20 3q-5 3-5 11h5M20 3v18',
-      arrow:'M4.5 12h15m-6.5-7 7 7-7 7',
-      box:'M3 4h18v5H3zm2 5v11h14V9m-9 4h4'
+// Shared static and interactive homepage. Keep rendering independent of browser APIs.
+import { foods } from './foods.js';
+
+// The last item is a fictional carton for the label demo, outside search results.
+const last = foods.length;
+const items = [...foods, ['milk-whole', 'นมถั่วเหลือง', 'Soy milk', 20, 'carton', 250, 140, 8, 18, 4, '']];
+const spriteKeys = new Set(foods.slice(6).map((food) => food[0]));
+export function createDemo(lang, base) {
+  const s = {
+    lang,
+    shot: 0,
+    order: [
+      [0, 1],
+      [1, 1],
+    ],
+    q: null,
+    limit: 3,
+    choice: 0,
+    qty: 1,
+    byGram: false,
+    scan: 0,
+    share: 0,
+  };
+  const t = (th, en) => (lang === 'th' ? th : en);
+  const fmt = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const rounded = (n) => Math.round(n * 100) / 100;
+  const esc = (s) =>
+    String(s)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  const foodName = (id) => items[id][t(1, 2)];
+  const pic = (id, c = '') => img(items[id][0], c);
+
+  function img(key, c = '', alt = '') {
+    // A single sprite covers every additional food, regardless of the visitor's search.
+    if (spriteKeys.has(key))
+      return (
+        '<svg class="food-pixel ' +
+        c +
+        '" aria-hidden="true"><use href="' +
+        base +
+        'assets/food-samples.svg#' +
+        key +
+        '"></use></svg>'
+      );
+    return (
+      '<img alt="' + alt + '" draggable="false" class="' + c + '" src="' + base + 'assets/' + key + '.svg">'
+    );
+  }
+  function widget(name, alt) {
+    const src = base + 'assets/' + name + '-' + lang + '-';
+    return (
+      '<picture data-widget="' +
+      src +
+      '"><source media="(prefers-color-scheme: dark)" srcset="' +
+      src +
+      'dark.png"><img alt="' +
+      alt +
+      '" class="native-preview" loading="lazy" width="704" height="370" src="' +
+      src +
+      'day.png"></picture>'
+    );
+  }
+  const targets = {
+    lunch: '#kw-lunch',
+    lookup: '#kw-lookup',
+    measure: '#kw-measure',
+    recaps: '#kw-recaps',
+    faq: 'faq/',
+    privacy: 'privacy/',
+  };
+  const link = (key, c, content) => '<a class="' + c + '" href="' + targets[key] + '">' + content + '</a>';
+  const pressed = (on) => 'aria-pressed="' + on + '"';
+  const btn = (key, c, content, extra = '') =>
+    '<button type="button" class="' + c + '" data-do="' + key + '" ' + extra + '>' + content + '</button>';
+  const glyph = (key, c, ic, label, attrs = '') => btn(key, c, icon(ic), 'aria-label="' + label + '" ' + attrs);
+  const units = {
+    plate: ['จาน', 'plate'],
+    egg: ['ฟอง', 'egg'],
+    bowl: ['ชาม', 'bowl'],
+    glass: ['แก้ว', 'glass', 'glasses'],
+    banana: ['ลูก', 'banana'],
+    skewer: ['ไม้', 'skewer'],
+    carton: ['กล่อง', 'carton'],
+  };
+  const unit = (id, q = 1) => {
+    const u = units[items[id][4]];
+    return t(u[0], q === 1 ? u[1] : u[2] || u[1] + 's');
+  };
+  const weightUnit = (id) => (['glass', 'carton'].includes(items[id][4]) ? t('มล.', 'ml') : t('ก.', 'g'));
+  const countText = (n) => (n > 0 && n < 0.01 ? n.toFixed(3) : fmt(n));
+  const num = (n, id) => countText(n) + ' ' + unit(id, n);
+  const gram = (n, id) => fmt(Math.round(n * items[id][5])) + ' ' + weightUnit(id);
+  const nf = (id, amount, k) => Math.round(items[id][k] * amount);
+  const cost = (id, q) => rounded(items[id][3] * q);
+  const qtyOf = (id) => s.order.find((row) => row[0] === id)?.[1] || 0;
+  const energy = (id) => nf(id, 1, 6);
+  function totals() {
+    const sum = s.order.reduce((a, [id, q]) => a + cost(id, q), 0);
+    const [kcal, p, c, f] = [6, 7, 8, 9].map((k) => s.order.reduce((a, [id, q]) => a + nf(id, q, k), 0));
+    return {
+      sum: rounded(sum),
+      kcal,
+      calories: 465 + kcal,
+      spent: rounded(55 + sum),
+      values: [19 + p, 71 + c, 13 + f],
     };
-    const icon=k=>'<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
-    const img=(k,c='')=>'<img draggable="false" alt="" class="'+c+'" src="'+base+'assets/'+k+'.svg">';
-    const sparkle='<svg class="shine sh1" viewBox="0 0 40 44" aria-hidden="true"><path d="M17 0Q18 17 34 21 19 24 17 42 14 24 0 21 15 17 17 0ZM34 0Q35 6 40 7 35 8 34 14 33 8 28 7 33 6 34 0Z"/></svg>';
-    const shines=sparkle+sparkle.replace('sh1','sh2');
-    const swoop='<svg viewBox="0 0 290 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10Q100-5 279 6q17 2 3 4Q115 5 23 13Q-5 15 2 10" fill="currentColor"/></svg>';
-    const android='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17.8a9 9 0 0 1 18 0H3Z" fill="currentColor"/><path d="m5 5 3 5m11-5-3 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="14" r="1" fill="var(--paper)"/><circle cx="16" cy="14" r="1" fill="var(--paper)"/></svg>';
-    const btn=(key,c,content,extra='')=>key==='lunch'?'<a href="#kw-lunch" class="primary" '+extra+'>'+content+'</a>':'<button type="button" class="'+c+'" data-do="'+key+'" '+extra+'>'+content+'</button>';
-    const pressed=on=>'aria-pressed="'+on+'"';
-    const foodList=()=>[
-      ['th-doh-1-6-20',t('กะเพราไก่','Basil chicken'),507,65],
-      ['egg-boiled',t('ไข่ต้ม','Boiled egg'),78,10],
-      ['coffee-black',t('กาแฟดำ','Black coffee'),5,45],
-      ['grill',t('ไก่ย่างแดง','BBQ chicken'),138,15],
-      ['banana-raw',t('กล้วยหอม','Banana'),105,12],
-      ['milk-whole',t('นมสด','Whole milk'),125,18]
+  }
+  const labels = () => [t('โปรตีน', 'Protein'), t('คาร์บ', 'Carbs'), t('ไขมัน', 'Fat')];
+  const figures = (nums) =>
+    '<div class="nutri">' +
+    nums.map((v, j) => '<div>' + labels()[j] + '<b>' + v + ' ' + t('ก.', 'g') + '</b></div>').join('') +
+    '</div>';
+  const money = (n) => fmt(n) + ' THB';
+  const brand = () => t('กินเท่าไหร่', 'KinTaoRai');
+  const bowl = {
+    bowl: 'M346.933 349.518C335.708 362.018 329.155 368.146 315.808 378.252C306.437 384.205 300.411 388.374 290.04 393.326C273.216 400.942 259.006 405.324 240.526 407.791C230.486 408.608 224.697 408.883 214.522 408.717C200.82 408.173 180.195 404.765 167.509 399.297C165.269 398.187 160.797 396.584 158.118 395.353C150.032 391.714 142.369 387.199 135.264 381.894C106 360 88 328 77.088 294.011C74.001 285.661 62.938 255.037 66.047 247.768C67.9 243.9 71.7 243.8 77.471 243.156L148.32 234.251L288.808 217.209L376.526 206.483C385.3 205.5 389.2 210.6 390.222 216.24C396.068 239.392 388.773 272.279 380.449 293.777C376.68 303.437 372.125 312.768 366.826 321.683C361.005 331.512 354.349 340.825 346.933 349.518Z',
+    rice: 'M187.86 107.351C200.173 90.51 218.781 79.375 239.441 76.487C258.827 73.591 278.558 78.654 294.156 90.526C303.969 97.864 308.85 104.414 315.083 114.639C319.579 115.221 324.623 115.617 328.944 116.88C356.357 124.893 373.254 147.23 376.858 174.977C391.364 181.955 400.756 191.007 405.99 206.751Q418 222 399 232L72 271Q45 266 47.119 252.761L47.257 252.392C48.745 248.275 48.255 243.193 49.478 238.639C51.027 232.874 54.114 228.984 56.167 223.65C56.834 221.92 56.482 217.754 56.841 215.824C59.013 192.103 74.96 169.801 96.132 159.184C100.06 157.215 104.4 156.011 108.413 154.433C110.814 149.557 113.319 144.37 116.305 139.824C125.485 126.079 138.94 115.745 154.586 110.423C165.908 106.558 176.105 106.133 187.86 107.351Z',
+    rim: 'M245.516 94.584C254.042 93.402 267.412 96.261 275.051 100.195C290.217 108.008 298.615 118.29 304.017 134.085C309.735 133.002 315.61 133.027 321.319 134.158C333.622 136.694 344.413 144.018 351.315 154.515C355.864 161.448 358.663 169.382 359.47 177.636C360.396 186.399 358.52 186.3 351.507 187.101C339.967 188.419 342.99 185.539 340.381 177.007C339.544 174.289 338.405 171.673 336.985 169.208C328.569 154.682 312.995 148.633 297.42 152.81C295.151 153.345 290.903 153.994 289.876 151.158C287.835 145.52 286.714 140.52 283.585 135.201C277.858 125.25 268.336 118.054 257.201 115.262C239.428 110.824 218.937 120.428 210.117 135.628C198.035 156.448 205.037 150.218 185.307 144.719C163.103 139.529 144.727 153.713 138.268 174.562C136.596 178.597 137.837 187.441 132.062 188.3C129.234 188.72 126.219 188.386 123.115 188.936C109.438 191.359 97.697 200.851 92.946 213.976C91.253 218.653 92.688 224.752 85.736 225.13C72.97 227.884 72.928 220.838 75.757 210.992C82.194 188.581 99.13 174.017 122.083 170.982C122.44 169.281 122.883 167.598 123.41 165.941C128.271 150.769 138.997 138.172 153.199 130.956C166.717 124.207 180.631 123.948 194.795 128.655C205.981 108.81 222.454 96.519 245.516 94.584Z',
+    mouth:
+      'M260.88 298.728C264.261 298.19 267.779 300.915 268.125 304.24C270.778 329.939 251.583 357.895 224.025 341.433C223.736 341.232 223.448 341.031 223.164 340.824C216.769 336.196 212.718 328.439 211.644 320.752C211.042 316.444 210.121 310.279 212.993 306.648C213.778 305.498 215.953 304.566 217.271 304.311C222.043 303.397 227.072 302.882 231.896 302.273C241.549 301.015 251.21 299.835 260.88 298.728Z',
+    eyes: 'M187.469 259.588C197.538 258.638 201.656 266.298 202.19 274.967C202.853 285.739 208.188 299.701 193.805 303.991C180.112 305.441 178.879 293.917 177.994 283.943C177.091 273.757 174.39 263.043 187.469 259.588ZM279.292 248.971C293.426 247.624 294.322 258.738 295.254 268.999C296.142 278.78 298.763 289.955 286.046 293.256C273.379 294.825 271.264 283.685 270.642 274.265C269.956 263.933 266.273 253.327 279.292 248.971Z',
+    left: 'M60.877 294.017C67.238 292.002 70.78 291.958 77.089 294.011C83.731 297.659 86.684 300.23 90.54 306.958C93.012 311.269 95.858 315.81 98.627 319.929C106.644 331.76 115.678 342.87 125.627 353.13C129.233 356.876 132.833 360.352 136.618 363.838C138.912 365.95 142.799 368.968 144.26 371.444C146.909 375.941 143.276 379.814 138.932 380.87C137.777 381.152 136.281 381.497 135.264 381.894C134.802 381.702 125.883 382.237 124.054 382.137C117.598 381.773 111.364 380.486 105.211 378.447C82.429 370.888 61.31 351.787 50.096 330.739C46.465 323.923 45.052 315.704 47.643 308.363C50.138 301.295 54.213 297.233 60.877 294.017Z',
+    other:
+      'M315.808 378.252C329.155 368.145 335.707 362.018 346.933 349.518C349.737 351.677 352.518 354.234 355.133 356.225C365.913 365.766 383.963 383.139 384.957 398.332C385.374 404.728 383.244 411.034 379.032 415.865C370.483 425.618 355.112 426.819 345.291 418.094C339.47 412.918 335.562 405.039 330.965 398.803C326.167 392.021 321.091 384.657 315.808 378.252Z',
+    legs: 'M240.525 407.793C259.005 405.325 273.216 400.944 290.039 393.328L281.422 456.685C283.549 458.95 284.179 459.982 285.998 462.288C286.122 462.938 286.803 464.632 287.075 465.35C291.648 476.193 284.543 490.2 272.521 491.586C261.286 492.879 243.708 493.423 236.075 483.404C230.601 476.221 232.4 467.15 233.348 459.042C234.034 456.547 235.299 445.257 235.723 442.098C237.239 430.804 239.254 419.063 240.525 407.793ZM167.509 399.297C180.195 404.764 200.819 408.173 214.521 408.717C211.4 420.576 207.495 432.377 204.012 444.136C202.582 448.966 200.891 454.068 199.707 458.93C196.546 469.119 194.968 484.286 184.326 489.121C166.43 497.252 135.975 490.152 144.318 464.732C144.546 464.036 144.78 463.346 145.021 462.66C152.396 441.494 159.892 420.374 167.509 399.297Z',
+    marks: [
+      'M309.874 0.146C319.169 0.263 325.89 6.005 325.242 15.662C324.197 30.244 322.248 44.785 320.574 59.308C320.169 62.826 319.707 67.493 317.84 70.556C315.879 73.779 312.41 75.802 308.824 76.644C307.386 76.775 305.789 76.932 304.363 76.699C291.185 74.545 293.501 61.76 293.962 52.071L294.93 32.937C295.166 28.506 295.536 23.697 295.678 19.295C296.033 8.452 298.737 2.447 309.874 0.146ZM35.148 246.501C42.936 241.408 44.634 246.337 47.12 252.76C48.709 257.169 52.524 265.918 52.626 270.291C51.131 273.164 47.422 276.143 44.365 274.149C38.957 270.622 37.74 258.528 34.427 252.952C33.209 250.902 34.312 248.198 35.148 246.501Z',
+      'M378.919 17.678C381.836 17.488 384.368 17.7 387.054 18.925C390.551 20.542 393.24 23.508 394.509 27.144C397.313 35.396 391.681 41.217 387.229 47.499L375.281 64.243L363.62 80.631C359.697 86.082 358.082 89.899 351.391 92.161C348.545 92.893 343.886 92.406 341.475 90.722C334.373 85.762 334.26 78.563 338.446 71.914C348.856 55.372 358.863 38.686 369.734 22.491C371.435 19.956 376.174 18.395 378.919 17.678ZM13.601 259.29C14.094 259.263 16.083 259.308 16.477 259.559C22.726 263.778 28.801 269.237 34.582 274.166C39.569 278.418 37.558 283.376 31.965 285.403C31.189 285.415 29.652 285.361 28.969 284.953C23.404 281.879 18.694 276.666 13.569 273.092C7.949 269.172 4.726 261.722 13.601 259.29Z',
+      'M418.97 71.49C421.479 71.469 423.321 71.704 425.623 72.774C429.053 74.359 431.673 77.289 432.866 80.87C434.569 85.8 432.709 92.855 428.515 95.858C422.93 99.853 416.41 103.499 410.535 107.11C402.333 112.153 394.14 117.143 385.862 122.05C384.86 122.645 383.484 123.099 382.372 123.455C378.647 123.956 375.19 123.668 372.066 121.353C369.519 119.467 367.809 116.725 367.389 113.568C366.999 110.611 367.705 107.031 369.572 104.67C372.096 101.474 409.19 74.895 413.376 72.827C415.038 72.003 417.142 71.72 418.97 71.49ZM4.58 290.973C8.997 290.372 20.199 292.961 25.158 293.425C31.617 294.029 33.72 301.547 26.73 305.358C24.426 305.603 18.703 304.89 16.204 304.405C10.309 303.257 -1.506 304.399 0.74 294.985C1.252 292.84 2.864 291.911 4.58 290.973Z',
+    ],
+  };
+  const logo =
+    '<svg aria-hidden="true" viewBox="-39 0 512 512"><ellipse fill="#ffc7ba" cx="217" cy="472" rx="170" ry="32"/><path d="' +
+    bowl.legs +
+    bowl.other +
+    bowl.left +
+    '" fill="var(--leg)"/><path d="' +
+    bowl.rice +
+    '" fill="white"/><path d="' +
+    bowl.rim +
+    bowl.marks.join('') +
+    '" fill="#de3525"/><path d="' +
+    bowl.bowl +
+    '" fill="#de3525" stroke="#fffcfa" stroke-width="5"/><path d="' +
+    bowl.mouth +
+    bowl.eyes +
+    '" fill="white"/></svg>';
+  const paths = {
+    home: 'M3 10l9-7 9 7v11h-7v-7h-4v7H3z',
+    search: 'M16 10a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 0 1 13.6 0Zm-1.7 5.1L21 22',
+    close: 'M5 5l14 14M19 5 5 19',
+    ruler: 'M3 6h18v12H3ZM7 6v5m5-5v3m5-3v5',
+    wallet: 'M20 9H6a3 3 0 0 1 0-6h12v6M3 6v12q0 3 3 3h14V9m0 4h-6v4h6',
+    chart: 'M4 20V10m8 10V4m8 16v-8',
+    award: 'M17 9a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM9 14l-1 8 4-3 4 3-1-8',
+    up: 'M5 13l7-7 7 7M12 6v15',
+    leaf: 'M5 19Q-1 5 21 3Q21 24 5 19ZM3 22 15 10',
+    sun: 'M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',
+    moon: 'M20.7 14a9 9 0 0 1-10.9-11 9.1 9.1 0 1 0 10.9 11Z',
+    globe:
+      'M21.7 12a9.7 9.7 0 1 1-19.4 0 9.7 9.7 0 1 1 19.4 0M2.3 12h19.4M12 2.3c6 5.5 6 13.9 0 19.4-6-5.5-6-13.9 0-19.4',
+    right: 'M4 12h16m-7-7 7 7-7 7',
+    left: 'M20 12H4m7-7-7 7 7 7',
+    down: 'm6 9 6 6 6-6',
+    next: 'm9 5 7 7-7 7',
+    camera: 'M3 6.5h5L10 4h4l2 2.5h5v13H3z M15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0',
+    shield: 'M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10ZM8.5 12l2.2 2.2L16 9',
+    check: 'm5 12 4.5 4.5L19 7',
+    plus: 'M12 4v16M4 12h16',
+    more: 'M4 5h16M4 12h16M4 19h16',
+    device: 'M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M11 18h2',
+    reset: 'M3 3v6h6M3 9a9 9 0 1 1 .7 8',
+    bell: 'M5 9a7 7 0 1 1 14 0c0 5 2 7 2 8H3c0-1 2-3 2-8M10 21h4',
+    eye: 'M2 12Q12-3 22 12 12 27 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+    file: 'M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM13 2v7h7M8 13h8M8 17h6',
+    mail: 'M3 4h18v16H3ZM3 6l9 7 9-7',
+    time: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
+    book: 'M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
+    heart: 'M12 21 3.8 13C-2.5 6.4 6 .3 12 6.5c6-6.2 14.5-.1 8.2 6.5Z',
+    scan: 'M3 7V3h4m10 0h4v4M3 17v4h4m10 0h4v-4M7 8v8m3-8v8m3-8v8m4-8v8',
+    lunch: 'M3 3v5a4 4 0 0 0 8 0V3M7 3v18M20 3q-5 3-5 11h5M20 3v18',
+    arrow: 'M4.5 12h15m-6.5-7 7 7-7 7',
+    box: 'M3 4h18v5H3zm2 5v11h14V9m-9 4h4',
+  };
+  const icon = (k) =>
+    '<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="' + paths[k] + '"/></svg>';
+
+  const sparkle =
+    '<svg class="shine sh1" viewBox="0 0 40 44" aria-hidden="true"><path d="M17 0Q18 17 34 21 19 24 17 42 14 24 0 21 15 17 17 0ZM34 0Q35 6 40 7 35 8 34 14 33 8 28 7 33 6 34 0Z"/></svg>';
+  const shines = sparkle + sparkle.replace('sh1', 'sh2');
+  const swoop =
+    '<svg viewBox="0 0 290 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10Q100-5 279 6q17 2 3 4Q115 5 23 13Q-5 15 2 10" fill="currentColor"/></svg>';
+  const android =
+    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17.8a9 9 0 0 1 18 0H3Z" fill="currentColor"/><path d="m5 5 3 5m11-5-3 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="14" r="1" fill="var(--paper)"/><circle cx="16" cy="14" r="1" fill="var(--paper)"/></svg>';
+  const status =
+    '<div class="status"><span>9:41</span><span class="lens"></span><svg width="17%" viewBox="0 0 46 13" aria-hidden="true"><path d="M0 11 10 1v10zM14 4q6-5 12 0l-6 7zM29 2h14v9H29ZM44 5h1v3h-1z" fill="currentColor"/></svg></div>';
+  // Phone illustration, linked to the current lunch.
+  function phone() {
+    const { sum: price, kcal, calories, spent, values } = totals(),
+      gr = t('ก.', 'g'),
+      order = s.order;
+    const main =
+      '<div class="appTop between"><span>' +
+      logo +
+      brand() +
+      '</span><span>' +
+      t('วันนี้', 'Today') +
+      icon('down') +
+      '</span></div>';
+    const metric = (label, used, max, unit) =>
+      '<div>' +
+      label +
+      '<br><b class="' +
+      (fmt(Math.abs(max - used)).length > 7
+        ? 'longer-value'
+        : fmt(Math.abs(max - used)).length > 5
+          ? 'long-value'
+          : '') +
+      '">' +
+      fmt(Math.abs(max - used)) +
+      '</b> ' +
+      unit +
+      '<div class="seg" style="--n:' +
+      Math.min(100, Math.round((used / max) * 100)) +
+      '%"></div><small>' +
+      fmt(used) +
+      ' / ' +
+      fmt(max) +
+      ' ' +
+      unit +
+      '</small></div>';
+    const sum =
+      '<div class="sum">' +
+      metric(
+        calories > 2200 ? t('เกินเป้า', 'Calories over') : t('แคลอรีที่เหลือ', 'Calories left'),
+        calories,
+        2200,
+        'kcal',
+      ) +
+      metric(spent > 300 ? t('เกินงบ', 'Over budget') : t('งบที่เหลือ', 'Budget left'), spent, 300, 'THB') +
+      '</div>';
+    const macros =
+      '<div class="macros">' +
+      [t('โปรตีน', 'Protein'), t('คาร์บ', 'Carbs'), t('ไขมัน', 'Fat')]
+        .map((n, i) => '<div>' + n + '<b>' + values[i] + ' / ' + [120, 270, 71][i] + ' ' + gr + '</b></div>')
+        .join('') +
+      '</div>';
+    const meal = (name, when, n, price, kcal, k, title) =>
+      '<div class="meal"><div class="between"><span><b>' +
+      name +
+      '</b> <small>' +
+      when +
+      '</small></span><div class="picture">' +
+      icon('camera') +
+      '</div></div><div class="between" style="margin-top:2cqw"><small>' +
+      n +
+      t(' รายการ', n === 1 ? ' food' : ' foods') +
+      '</small><b>' +
+      kcal +
+      ' kcal · ' +
+      money(price) +
+      '</b></div><div class="food row">' +
+      img(k) +
+      title +
+      '</div></div>';
+    const head = (title) => '<div class="appTop between"><span>' + icon('left') + title + '</span></div>';
+
+    if (!s.shot)
+      return (
+        main +
+        sum +
+        macros +
+        meal(t('มื้อเช้า', 'Breakfast'), '08:15', 3, 55, 465, 'banana-raw', t('กล้วยหอม', 'Banana')) +
+        (order.length
+          ? meal(
+              t('มื้อกลางวัน', 'Lunch'),
+              '12:15',
+              order.length,
+              price,
+              kcal,
+              items[order[0][0]][0],
+              foodName(order[0][0]),
+            )
+          : '')
+      );
+    if (s.shot === 1) {
+      const q = qtyOf(0) || 1;
+      return (
+        head(t('ปริมาณอาหาร', 'Food portion')) +
+        '<div class="row" style="margin:3cqw 0 6cqw">' +
+        pic(0) +
+        '<div><b>' +
+        foodName(0) +
+        '</b><br>' +
+        t('167 kcal ต่อ 100 กรัม', '167 kcal per 100 g') +
+        '</div></div><b>' +
+        t('เลือกหน่วย', 'Serving unit') +
+        '</b><div class="pBox"><span>' +
+        t('กรัม', 'Grams') +
+        '<small>' +
+        t('ตามน้ำหนัก', 'By weight') +
+        '</small></span><span><span class="between">' +
+        t('จาน', 'Plate') +
+        icon('check') +
+        '</span><small>' +
+        t('303 กรัมต่อจาน', '303 g per plate') +
+        '</small></span></div><div class="ruler"><div class="between"><span>' +
+        t('จำนวน', 'Quantity') +
+        ' · ' +
+        gram(q, 0) +
+        '</span><span class="step">' +
+        t('แก้ไข', 'Edit') +
+        '</span></div><span class="rNum">' +
+        fmt(q) +
+        '</span> ' +
+        unit(0, q) +
+        '<div class="ticks" style="--q:' +
+        q * 50 +
+        '%"></div><div class="between"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></div></div><b>' +
+        t('ราคาต่อจาน', 'Price per plate') +
+        '</b><div class="between" style="background:var(--plate);border-radius:3cqw;margin-top:2cqw;padding:3cqw">65 <span>THB</span></div>'
+      );
+    }
+    return (
+      head(t('สรุปวันนี้', 'Daily recap')) +
+      '<div class="recap"><div class="between"><span class="row">' +
+      logo +
+      brand() +
+      '</span><span>' +
+      t('วันนี้', 'Today') +
+      '</span></div>' +
+      img('evening') +
+      '<b>' +
+      t('มื้ออาหารวันนี้', 'Today’s meals') +
+      '</b><div class="big">' +
+      fmt(calories) +
+      ' kcal</div><b>' +
+      money(spent) +
+      ' · ' +
+      mealCount() +
+      '</b><div class="row">' +
+      dayFood() +
+      '</div><div style="padding:3cqw 0;border-top:1px dashed var(--peach)">' +
+      values.map((v, i) => 'PCF'[i] + ' ' + v + ' ' + gr).join(' · ') +
+      '</div></div>'
+    );
+  }
+  const mealCount = () => (s.order.length ? t('2 มื้อ', '2 meals') : t('1 มื้อ', '1 meal'));
+  const dayFood = () =>
+    [...new Set([4, 5, 1, ...s.order.map((r) => r[0])])]
+      .slice(-6)
+      .map((i) => pic(i))
+      .join('');
+  function balance() {
+    const titles = [
+      [t('กินไปเท่าไหร่', 'What you eat.'), t('จ่ายไปเท่าไหร่', 'What you spend.')],
+      [t('จานเล็กหรือใหญ่', 'One plate.'), t('ก็จดได้พอดี', 'Or just half.')],
+      [t('วันนี้กินอะไร', 'Your day,'), t('ดูได้ในรูปเดียว', 'in one picture.')],
     ];
-    const status='<div class="status"><span>9:41</span><span class="lens"></span><svg width="17%" viewBox="0 0 46 13" aria-hidden="true"><path d="M0 11 10 1v10zM14 4q6-5 12 0l-6 7zM29 2h14v9H29ZM44 5h1v3h-1z" fill="currentColor"/></svg></div>';
-    const fmt=n=>n.toLocaleString('en-US');
-    function lunch(){
-      const list=foodList(),order=s.foods.map(i=>list[i]);
-      return {list,order,kcal:order.reduce((n,f)=>n+f[2],0),sum:order.reduce((n,f)=>n+f[3],0)};
+    const copy = [
+      t(
+        'จดอาหารแต่ละมื้อ แล้วดูแคลอรี สารอาหาร และงบค่าอาหารที่เหลือได้ในที่เดียว',
+        'Log your meals and see calories, macros and your remaining food budget at a glance.',
+      ),
+      t(
+        'เลือกหน่วยที่คุ้นเคย เลื่อนให้ตรงกับที่กิน แล้วใส่ราคาได้ถ้าจำได้',
+        'Pick a plate, bowl or glass, slide to the amount you ate, then add the price if you know it.',
+      ),
+      t(
+        'ย้อนดูมื้ออาหารและค่าใช้จ่าย เลือกรูปที่ชอบแล้วแชร์สรุปได้เมื่ออยากแชร์',
+        'Look back at your meals and spending. Add a favorite photo and share a recap if you like.',
+      ),
+    ];
+    const strips = [
+      ['th-doh-1-6-20', t('ภาพรวมวันนี้', 'Daily balance'), t('แคลอรีและงบที่เหลือ', 'Calories and budget')],
+      ['egg-boiled', t('ปริมาณอาหาร', 'Portions'), t('เลือกหน่วยได้ตามมื้อ', 'Log by plate or gram')],
+      ['coffee-black', t('สรุปมื้ออาหาร', 'Recaps'), t('ดูย้อนหลังหรือแชร์', 'Look back or share')],
+    ];
+    return (
+      '<div class="explore cut"><div class="lead"><div class="eyebrow">' +
+      android +
+      t('เร็ว ๆ นี้ · ใช้ฟรีบน Android', 'Coming soon · Free on Android') +
+      '</div><div aria-live="polite"><h1 class="title">' +
+      titles[s.shot][0] +
+      '<br><span class="em">' +
+      titles[s.shot][1] +
+      swoop +
+      '</span></h1><p class="desc">' +
+      copy[s.shot] +
+      '</p></div>' +
+      link(
+        ['lunch', 'measure', 'recaps'][s.shot],
+        'primary',
+        [
+          t('ลองจดมื้อกลางวัน', 'Try logging lunch'),
+          t('ลองปรับปริมาณ', 'Try the slider'),
+          t('ดูสรุปของวันนี้', 'See today’s recap'),
+        ][s.shot] + icon('right'),
+      ) +
+      '<div class="row micro">' +
+      icon('shield') +
+      t('ไม่ต้องสมัครสมาชิก · จดได้แม้ออฟไลน์', 'No sign-up · Log meals offline') +
+      '</div></div>' +
+      '<div class="showcase" aria-hidden="true"><div class="disc"></div>' +
+      shines +
+      img('banana-raw', 'float f1') +
+      img('th-doh-1-6-20', 'float f2') +
+      '<div class="phone"><div class="display">' +
+      status +
+      '<div class="preview-content">' +
+      phone() +
+      '</div></div></div>' +
+      img(['morning', 'startLog', 'night'][s.shot], 'float f3') +
+      '</div></div>' +
+      '<div class="strip">' +
+      strips
+        .map(([k, a, b], i) =>
+          btn(
+            'shot' + i,
+            '',
+            img(k) + '<span><strong>' + a + '</strong><small>' + b + '</small></span>',
+            pressed(s.shot === i),
+          ),
+        )
+        .join('') +
+      '</div>'
+    );
+  }
+
+  const intro = (ic, eyebrow, head, tail, copy) =>
+    '<div class="story"><div class="eyebrow">' +
+    icon(ic) +
+    eyebrow +
+    '</div><h2 class="title">' +
+    head +
+    '<span class="accent">' +
+    tail +
+    '</span></h2><p class="desc">' +
+    copy +
+    '</p></div>';
+  // Editable lunch receipt.
+  function ticket() {
+    const { sum, kcal } = totals();
+    return (
+      '<div class="between"><h3>' +
+      t('มื้อกลางวัน', 'Lunch') +
+      '</h3>' +
+      btn('clear', 'clear', icon('reset') + t('ล้างรายการ', 'Clear'), s.order.length ? '' : 'disabled') +
+      '</div><div class="items">' +
+      (s.order
+        .map(
+          ([id, q]) =>
+            '<div class="between item"><span class="row">' +
+            pic(id) +
+            '<span>' +
+            foodName(id) +
+            (q !== 1 ? '<small> × ' + countText(q) + '</small>' : '') +
+            '</span></span><span class="item-end">' +
+            money(cost(id, q)) +
+            glyph('cut-' + id, 'cut-item', 'close', t('เอาออก ', 'Remove ') + foodName(id)) +
+            '</span></div>',
+        )
+        .join('') ||
+        '<p class="empty">' +
+          t('เลือกเมนูเพื่อดูยอดรวมของมื้อนี้', 'Choose a food to start your receipt.') +
+          '</p>') +
+      '</div><div class="total" aria-live="polite" aria-atomic="true"><div class="between"><b>' +
+      t('รวม', 'Total') +
+      '</b><b class="money">' +
+      money(sum) +
+      '</b></div><div class="between"><span>' +
+      t('พลังงานโดยประมาณ', 'Estimated calories') +
+      '</span><b>' +
+      fmt(kcal) +
+      ' kcal</b></div></div><div class="bar"></div><p class="smallnote">' +
+      t('ราคาตัวอย่าง · ไม่มีการบันทึกลงแอป', 'Sample prices · Nothing is logged in the app') +
+      '</p>'
+    );
+  }
+  function compactSum() {
+    const { kcal, sum } = totals();
+    return icon('book') + fmt(kcal) + ' kcal · ' + money(sum) + icon('down');
+  }
+  function market() {
+    return (
+      '<section class="market" id="kw-lunch"><div>' +
+      intro(
+        'lunch',
+        t('ลองจดมื้ออาหาร', 'Try the meal diary'),
+        t('มื้อนี้', 'What’s for '),
+        t('เท่าไหร่?', 'lunch?'),
+        t(
+          'แตะเมนูเพื่อเพิ่มหรือเอาออก ดูแคลอรีและค่าอาหารบนใบเสร็จได้ทันที',
+          'Tap a food to add or remove it. Watch the calories and cost change on your receipt.',
+        ),
+      ) +
+      '<div class="menu">' +
+      [0, 1, 2, 3, 4, 5]
+        .map((i) =>
+          btn(
+            'food-' + i,
+            '',
+            pic(i) +
+              '<span>' +
+              [
+                t('กะเพราไก่', 'Basil chicken'),
+                foodName(1),
+                foodName(2),
+                t('ไก่ย่างแดง', 'BBQ chicken'),
+                foodName(4),
+                foodName(5),
+              ][i] +
+              '</span><small>' +
+              money(items[i][3]) +
+              '</small><span class="add">' +
+              icon(qtyOf(i) ? 'check' : 'plus') +
+              '</span>',
+            pressed(!!qtyOf(i)),
+          ),
+        )
+        .join('') +
+      '</div>' +
+      btn('to-ticket', 'quick-sum', compactSum(), 'aria-controls="kw-ticket"') +
+      link('lookup', 'inline', icon('search') + t('ค้นหาเมนูอื่น', 'Find another dish') + icon('right')) +
+      '</div><div class="till" id="kw-ticket">' +
+      sparkle +
+      img('recentFood', 'clerk') +
+      '<div class="ticket">' +
+      ticket() +
+      '</div></div></section>'
+    );
+  }
+  // Local bilingual search.
+  function normalize(txt) {
+    return txt
+      .normalize('NFC')
+      .toLowerCase()
+      .replace(/[\s._'’–-]/g, '')
+      .replace(/กระเพรา|กะเพา|กระเพา|กะเพาะ/g, 'กะเพรา')
+      .replace(/krapow|gaprao|krapao|kaprao|kapow|kraprao|krapau/g, 'krapao')
+      .replace(/ผัดไท$/, 'ผัดไทย');
+  }
+  const sampleQueries = () => [
+    t('กะเพรา', 'Pad kra pao'),
+    t('ส้มตำ', 'Som tam'),
+    t('ผัดไทย', 'Pad Thai'),
+    t('ข้าวมันไก่', 'Chicken rice'),
+  ];
+  const query = () => s.q ?? sampleQueries()[0];
+  function results() {
+    const q = query(),
+      k = normalize(q),
+      thai = /[ก-ฮ]/.test(q),
+      eng = /[a-z]/i.test(q);
+    const matches = [],
+      parts = q.trim().split(/\s+/).map(normalize).filter(Boolean);
+    items.slice(0, last).forEach((d, i) => {
+      const a = [d[1], d[2], d[10]].map(normalize).join(' ');
+      if (
+        !k ||
+        a.includes(k) ||
+        (parts.length > 1 && parts.every((part) => a.includes(part))) ||
+        a.replace(/ข้าวกะเพรา/g, 'ผัดกะเพรา').includes(k) ||
+        (k === 'กะเพรา' && d[1].includes('กะเพรา'))
+      )
+        matches.push(i);
+    });
+    return (
+      '<div class="between found"><strong>' +
+      t('เมนูตัวอย่าง', 'Sample foods') +
+      '</strong><span>' +
+      matches.length +
+      ' ' +
+      t('รายการ', matches.length === 1 ? 'match' : 'matches') +
+      '</span></div>' +
+      (matches.length
+        ? matches
+            .slice(0, s.limit)
+            .map((i) =>
+              btn(
+                'choose-' + i,
+                'food-result',
+                pic(i) +
+                  '<span>' +
+                  (thai ? items[i][1] : eng ? items[i][2] : foodName(i)) +
+                  '<small>' +
+                  energy(i) +
+                  ' kcal / ' +
+                  unit(i) +
+                  ' · ' +
+                  gram(1, i) +
+                  '</small></span>' +
+                  icon('next'),
+              ),
+            )
+            .join('')
+        : '<p class="no-match">' +
+          t(
+            'ในตัวอย่างนี้ยังไม่มีเมนูนี้ ลองค้นหา “ข้าวผัด” หรือ “ไก่”',
+            'That dish isn’t in this sample. Try “chicken” or “fried rice”.',
+          ) +
+          '</p>') +
+      (matches.length > 3
+        ? btn(
+            'more-results',
+            'see-all',
+            s.limit >= matches.length ? t('แสดงน้อยลง', 'Show less') : t('ดูเพิ่ม', 'Show more') + icon('down'),
+          )
+        : '')
+    );
+  }
+  function lookup() {
+    return (
+      '<section class="chapter finder" id="kw-lookup"><div>' +
+      intro(
+        'search',
+        t('ค้นหาอาหารไทย', 'Thai food search'),
+        t('ชอบกะเพรา', 'Which pad kra pao'),
+        t('แบบไหน?', ' do you order?'),
+        t(
+          'ไก่ หมูกรอบ หรือกุ้ง? ลองค้นหาเป็นภาษาไทยหรืออังกฤษ แล้วแตะเมนูเพื่อปรับปริมาณ',
+          'Chicken, crispy pork or shrimp? Search in Thai or English, then pick a dish to adjust the portion.',
+        ),
+      ) +
+      '<div class="mosaic" aria-hidden="true">' +
+      [20, 25, 31, 39, 16, 35].map((i) => pic(i)).join('') +
+      '</div></div><div class="search-case panel"><div class="search-line">' +
+      icon('search') +
+      '<input type="search" id="dish-query" autocomplete="off" maxlength="80" aria-label="' +
+      t('ค้นหาอาหาร', 'Search foods') +
+      '" placeholder="' +
+      t('ค้นหาอาหาร', 'Search foods') +
+      '" value="' +
+      esc(query()) +
+      '">' +
+      glyph('clear-q', 'clear-q', 'close', t('ล้างคำค้น', 'Clear search')) +
+      '</div><div class="examples">' +
+      sampleQueries()
+        .map((x, i) => btn('example-' + i, '', x, pressed(query() === x)))
+        .join('') +
+      '</div><div class="results" aria-live="polite">' +
+      results() +
+      '</div><p class="caption">' +
+      t('ลองค้นหาจาก ' + last + ' เมนูในฐานข้อมูลจริง', 'Try ' + last + ' foods from the app’s catalog') +
+      '</p></div></section>'
+    );
+  }
+  // Simulate a barcode lookup followed by reading the nutrition label.
+  const labelFacts = () => [
+    [t('ปริมาณต่อกล่อง', 'Per carton'), '250 ' + weightUnit(last)],
+    [t('พลังงาน', 'Energy'), '140 kcal'],
+    ...labels().map((l, i) => [l, items[last][7 + i] + ' ' + t('ก.', 'g')]),
+  ];
+  function carton(back) {
+    const brandMark = '<div class="soy-brand">' + logo + '<b>KinSoy</b></div>';
+    return (
+      '<div class="carton" aria-hidden="true"><div class="pack-side"></div><div class="pack-top"></div><div class="pack-label">' +
+      brandMark +
+      (back
+        ? '<div class="panel-print"><b>' +
+          t('ข้อมูลโภชนาการ', 'Nutrition facts') +
+          '</b>' +
+          labelFacts()
+            .map(([n, v]) => '<div><span>' + n + '</span><strong>' + v + '</strong></div>')
+            .join('') +
+          '</div>'
+        : '<div class="soy-name">' +
+          t('นมถั่วเหลือง', 'Soy milk') +
+          '</div><div class="bean"><i></i><i></i><i></i></div><div class="barcode"><div></div><span>8 851234 567893</span></div>') +
+      '</div></div>'
+    );
+  }
+  const scanTitles = () => [
+    t('ลองสแกนกล่องนี้', 'Try scanning this carton'),
+    t('พบนมถั่วเหลือง', 'Soy milk found'),
+    t('กำลังอ่านฉลาก', 'Reading the label'),
+    t('อ่านครบแล้ว', 'Label captured'),
+    t('ตรวจข้อมูลต่อกล่อง', 'Review one carton'),
+    t('เพิ่มในมื้อกลางวันแล้ว', 'Added to lunch'),
+  ];
+  function scanner() {
+    const n = s.scan;
+    const actions = [
+      t('สแกนบาร์โค้ด', 'Scan barcode'),
+      t('พลิกกล่องเพื่ออ่านฉลาก', 'Flip to read the label'),
+      '',
+      t('ตรวจข้อมูล', 'Review values'),
+      t('เพิ่มในมื้อกลางวัน', 'Add to lunch'),
+      t('ดูใบเสร็จ', 'View receipt'),
+    ];
+    const field =
+      n === 4
+        ? '<div class="scan-review">' +
+          labelFacts()
+            .map(([k, v]) => '<div class="between"><span>' + k + '</span><b>' + v + '</b></div>')
+            .join('') +
+          '</div>'
+        : n === 5
+          ? '<div class="scan-success">' +
+            img('startLog') +
+            '<b>' +
+            foodName(last) +
+            '</b><span>140 kcal · 20 THB</span></div>'
+          : '<div class="viewfinder ' +
+            (n === 2 ? 'reading' : '') +
+            '"><span class="camera-tag">' +
+            icon('camera') +
+            t('ภาพจำลอง', 'Simulation') +
+            '</span><i class="crosshair"></i>' +
+            carton(n >= 2) +
+            (n === 2 ? '<span class="ray"></span>' : '') +
+            (n === 3 ? '<span class="scanned">' + icon('check') + '</span>' : '') +
+            '</div>';
+    const texts = [
+      t('ตัวอย่างนี้ไม่เปิดกล้อง', 'This demo keeps your camera off.'),
+      t('ยังไม่มีข้อมูลโภชนาการ ลองดูอีกด้านของกล่อง', 'Nutrition details are missing. Try the other side.'),
+      t('อยู่นิ่ง ๆ สักครู่', 'Hold still for a moment.'),
+      t('พบข้อมูลครบ 5 รายการ หยุดภาพไว้ให้แล้ว', 'All 5 values found. The scan is paused for review.'),
+      t('นมถั่วเหลือง 1 กล่อง · ราคาตัวอย่าง 20 THB', 'One carton of soy milk · Sample price 20 THB'),
+      t('ดูยอดรวมใหม่ของมื้อนี้ได้เลย', 'Your sample receipt now includes the drink.'),
+    ];
+    return (
+      field +
+      '<div class="scan-inner"><div class="between"><h3>' +
+      scanTitles()[n] +
+      '</h3>' +
+      (n !== 0 ? glyph('again', 'replay', 'reset', t('สแกนใหม่', 'Restart scan')) : '') +
+      '</div><p>' +
+      texts[n] +
+      '</p>' +
+      (n === 2
+        ? '<div class="capture-line"><i></i></div>'
+        : btn(
+            'progress',
+            'primary',
+            icon(['scan', 'reset', 'camera', 'file', 'plus', 'book'][n]) + actions[n],
+          )) +
+      '</div>'
+    );
+  }
+  function camera() {
+    return (
+      '<section id="kw-camera" class="chapter reverse scan-chapter">' +
+      intro(
+        'scan',
+        t('บาร์โค้ดและฉลาก', 'Barcodes & labels'),
+        t('สแกนบาร์โค้ด', 'Scan the barcode.'),
+        t(' พลิกกล่องอ่านฉลาก', ' Read the label.'),
+        t(
+          'สแกนบาร์โค้ดเพื่อค้นหาสินค้า ถ้าข้อมูลไม่ครบ แค่พลิกกล่องให้แอปอ่านฉลาก แล้วตรวจปริมาณ แคลอรี และสารอาหารก่อนจด ใช้ได้แม้ออฟไลน์',
+          'Scan a barcode to find a product. Missing nutrition details? Turn it around. KinTaoRai reads the serving size, calories and macros for you to check, even offline.',
+        ),
+      ) +
+      '<div class="scanner panel" aria-live="polite">' +
+      scanner() +
+      '</div></section>'
+    );
+  }
+  // Shared portion ruler for search results and the example menu.
+  function portionNumbers() {
+    const i = s.choice,
+      q = s.qty;
+    return (
+      '<div class="between"><strong>' +
+      fmt(nf(i, q, 6)) +
+      ' kcal</strong><strong>' +
+      money(cost(i, q)) +
+      '</strong></div>' +
+      figures([7, 8, 9].map((j) => nf(i, q, j)))
+    );
+  }
+  function actionForPortion() {
+    const logged = qtyOf(s.choice);
+    return logged === s.qty
+      ? btn('to-ticket', 'primary', t('ดูใบเสร็จ', 'View lunch receipt') + icon('right'))
+      : btn(
+          'save-portion',
+          'primary',
+          logged
+            ? t('อัปเดตมื้อกลางวัน', 'Update lunch')
+            : t('เพิ่มในมื้อกลางวัน', 'Add to lunch') + icon('plus'),
+        );
+  }
+  const portionLabels = () =>
+    s.byGram ? [gram(s.qty, s.choice), num(s.qty, s.choice)] : [num(s.qty, s.choice), gram(s.qty, s.choice)];
+  function planner() {
+    const i = s.choice,
+      w = items[i][5],
+      base = s.byGram ? w : 1;
+    const choices = [0, 25, 5, 3];
+    const options = Array.from(new Set([...(choices.includes(i) ? [] : [i]), ...choices]));
+    return (
+      '<div class="dish-pick"><label for="kt-dish">' +
+      pic(i) +
+      '</label><div><select id="kt-dish" aria-label="' +
+      t('เลือกเมนูตัวอย่าง', 'Choose an example food') +
+      '">' +
+      options
+        .map(
+          (x) => '<option value="' + x + '" ' + (x === i ? 'selected' : '') + '>' + foodName(x) + '</option>',
+        )
+        .join('') +
+      '</select><div class="food-label" aria-hidden="true">' +
+      foodName(i) +
+      icon('down') +
+      '</div><small>' +
+      money(items[i][3]) +
+      ' / ' +
+      unit(i) +
+      ' · ' +
+      gram(1, i) +
+      '</small></div></div><div class="units">' +
+      [unit(i), ['glass', 'carton'].includes(items[i][4]) ? t('มิลลิลิตร', 'Millilitres') : t('กรัม', 'Grams')]
+        .map((u, n) =>
+          btn('qty-unit-' + n, '', (n === +s.byGram ? icon('check') : '') + u, pressed(n === +s.byGram)),
+        )
+        .join('') +
+      '</div>' +
+      '<div class="slide-panel"><div class="between"><label for="qty-range">' +
+      t('จำนวน', 'Quantity') +
+      '</label><span id="other-unit">' +
+      portionLabels()[1] +
+      '</span></div><output for="qty-range" id="qty-main">' +
+      portionLabels()[0] +
+      '</output><div class="dial"><div class="rail" aria-hidden="true">' +
+      '<i></i>'.repeat(21) +
+      '</div><input id="qty-range" type="range" min="0" max="' +
+      2 * base +
+      '" step="' +
+      (s.byGram ? 1 : 0.05) +
+      '" value="' +
+      (s.byGram ? Math.round(s.qty * w) : s.qty) +
+      '" aria-valuetext="' +
+      portionLabels().join(' · ') +
+      '"></div><div class="dial-nums">' +
+      [0, 0.5, 1, 1.5, 2].map((x) => '<span>' + fmt(Math.round(x * base * 10) / 10) + '</span>').join('') +
+      '</div></div><div id="portion-values" aria-live="polite">' +
+      portionNumbers() +
+      '</div><div class="portion-action">' +
+      actionForPortion() +
+      '</div>'
+    );
+  }
+  function portion() {
+    return (
+      '<section id="kw-measure" class="chapter portion-chapter"><div>' +
+      intro(
+        'ruler',
+        t('ปริมาณและราคา', 'Portions & prices'),
+        t('กินครึ่งจาน', 'Half a plate?'),
+        t(' ก็จดครึ่งจาน', ' Log half a plate.'),
+        t(
+          'เลื่อนให้ตรงกับที่กินจริง จะนับเป็นจาน ชาม แก้ว หรือชั่งเป็นกรัมก็ได้ ดูแคลอรี สารอาหาร และราคาตามปริมาณที่เลือก',
+          'Slide to the amount you ate. Choose a plate, bowl or glass, or switch to grams or millilitres. Calories, macros and cost change together.',
+        ),
+      ) +
+      link('lookup', 'inline', icon('search') + t('เลือกเมนูอื่น', 'Choose a different food') + icon('right')) +
+      '</div><div class="planner panel">' +
+      planner() +
+      '</div></section>'
+    );
+  }
+  // Additional feature sections.
+  function budgeting() {
+    const row = (i) => {
+      const d = items[i],
+        p = nf(i, 1, 7),
+        v = rounded(d[3] / p);
+      return (
+        '<div class="compare-row">' +
+        pic(i) +
+        '<div><div class="between"><b>' +
+        foodName(i) +
+        '</b><strong>' +
+        money(d[3]) +
+        '</strong></div><div class="between"><span>' +
+        p +
+        ' ' +
+        t('ก. โปรตีน', 'g protein') +
+        '</span><span>' +
+        fmt(v) +
+        ' THB / ' +
+        t('ก.', 'g') +
+        '</span></div></div></div>'
+      );
+    };
+    return (
+      '<section class="chapter reverse budget">' +
+      intro(
+        'wallet',
+        t('โปรตีนกับงบอาหาร', 'Protein on a budget'),
+        t('มื้อไหนได้โปรตีน', 'Which meal gives you '),
+        t('คุ้มกว่า?', 'more protein per baht?'),
+        t(
+          'เทียบค่าอาหารต่อโปรตีนหนึ่งกรัมจากมื้อที่จดไว้ ตั้งงบวันทำงานกับวันหยุดแยกกัน หรือเลือกจดแค่ค่าอาหารก็ได้',
+          'Compare what you spent per gram of protein across meals. Set separate weekday and weekend budgets, or track spending on its own.',
+        ),
+      ) +
+      '<div class="compare panel"><div class="eyebrow">' +
+      icon('chart') +
+      t('เทียบสองมื้อตัวอย่าง', 'Two sample meals') +
+      '</div>' +
+      row(0) +
+      row(13) +
+      '<div class="finding">' +
+      icon('leaf') +
+      t('ข้าวมันไก่ให้โปรตีนมากกว่าในราคาที่ต่ำกว่า', 'Chicken rice gives you more protein for less.') +
+      '</div></div></section>'
+    );
+  }
+  function receiptArt() {
+    const { kcal, sum, calories, spent, values } = totals();
+    const line = (name, n, b) =>
+      '<div class="between journal"><span>' +
+      name +
+      '</span><b>' +
+      fmt(n) +
+      ' kcal · ' +
+      money(b) +
+      '</b></div>';
+    return (
+      '<div class="share-bg ' +
+      (s.share ? 'is-strip' : '') +
+      '"><div class="share-print"><div class="between"><span class="row">' +
+      logo +
+      brand() +
+      '</span>' +
+      t('วันนี้', 'Today') +
+      '</div>' +
+      (s.share
+        ? '<div class="tape-head">' +
+          t('สรุปมื้ออาหาร', 'Meal receipt') +
+          '</div>' +
+          line(t('มื้อเช้า', 'Breakfast'), 465, 55) +
+          (s.order.length ? line(t('มื้อกลางวัน', 'Lunch'), kcal, sum) : '') +
+          '<div class="foodline">' +
+          dayFood() +
+          '</div>'
+        : img('evening', 'journal-mascot')) +
+      '<strong>' +
+      fmt(calories) +
+      ' kcal</strong><b>' +
+      money(spent) +
+      ' · ' +
+      mealCount() +
+      '</b>' +
+      (!s.share ? '<div class="foodline">' + dayFood() + '</div>' : '') +
+      '<div class="last-line">' +
+      values.map((v, i) => 'PCF'[i] + ' ' + v + ' ' + t('ก.', 'g')).join(' · ') +
+      '</div></div></div>'
+    );
+  }
+  function recaps() {
+    return (
+      '<section class="chapter share" id="kw-recaps"><div>' +
+      intro(
+        'award',
+        t('สรุปและความสำเร็จ', 'Recaps & achievements'),
+        t('เรื่องราวของวันนี้', 'Your day,'),
+        t(' ในรูปเดียว', ' in one picture.'),
+        t(
+          'ย้อนดูรายวัน รายสัปดาห์ หรือรายเดือน เก็บสถิติใหม่และปลดล็อกเหรียญ เลือกแชร์สรุปบนรูปที่ชอบ หรือบันทึกเป็น PNG พื้นหลังใส',
+          'Look back at the day, week or month. Celebrate a personal best or unlock a badge. Share a recap over a favorite photo or save a transparent PNG.',
+        ),
+      ) +
+      '<div class="switcher">' +
+      [t('มาสคอต', 'Mascot'), t('ใบเสร็จ', 'Receipt')]
+        .map((a, i) => btn('style-' + i, '', a, pressed(i === s.share)))
+        .join('') +
+      '</div></div><div><div id="sample-recap">' +
+      receiptArt() +
+      '</div><p class="caption">' +
+      t('ตัวอย่างจากมื้อเช้าและมื้อที่คุณลองจด', 'A sample breakfast plus your lunch choices') +
+      '</p></div></section>'
+    );
+  }
+  function widgets() {
+    return (
+      '<section class="chapter reverse homescreen"><div>' +
+      intro(
+        'device',
+        t('วิดเจ็ต Android', 'Android widgets'),
+        t('วางไว้บนหน้าจอหลัก', 'Right on your '),
+        t(' จดได้ทันที', 'home screen.'),
+        t(
+          'ดูแคลอรีและงบที่เหลือด้วยวิดเจ็ตวันนี้ หรือแตะบันทึกด่วนเพื่อจดเมนูประจำ สแกนบาร์โค้ด ค้นหา ถ่ายรูป หรือจดมื้อเดิมอีกครั้ง',
+          'Check your remaining calories and budget with Today. Use Quick Log to reach your usual foods, scan, search, take a photo or repeat a meal.',
+        ),
+      ) +
+      '</div><div class="wallpaper">' +
+      wallpaper +
+      '<div class="native-previews">' +
+      ['today', 'quick']
+        .map((x, i) =>
+          widget(
+            x,
+            i
+              ? t('ตัวอย่างวิดเจ็ตบันทึกด่วน', 'Quick Log widget preview')
+              : t('ตัวอย่างวิดเจ็ตวันนี้', 'Today widget preview'),
+          ),
+        )
+        .join('') +
+      '</div></div></section>'
+    );
+  }
+  const wallpaper =
+    '<svg class="hills" viewBox="0 0 400 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ktr-sky" x2="0" y2="1"><stop stop-color="#6187ba"/><stop offset=".33" stop-color="#f9c89f"/><stop offset=".58" stop-color="#ee8c58"/><stop offset="1" stop-color="#854f7c"/></linearGradient></defs><path fill="url(#ktr-sky)" d="M0 0h400v540H0z"/><circle cx="76" cy="102" r="60" fill="#fff5d4"/><path fill="#fff2da" opacity=".53" d="M150 68q30-6 43-4 16-12 45-3 31 1 34 8zM16 152q18-9 49-6 13-6 23-1 29 3 31 7zM226 32q15-6 26-3 16-11 32-3 38 7 46 12z"/><path fill="#ad6974" d="M0 140l130 96 87-50 62-6 30-21 26-7 65-70v458H0z"/><path fill="#825a77" d="M0 212l80-34 96 77 135-62 89-23v370H0z"/><path fill="#5c5473" d="M400 208l-75 16-80 65-142-30L0 205v335h400z"/><path fill="#3d3b5c" d="M0 263q36 4 87 67l140 50 124-62 49-5v228H0z"/><path fill="#27243c" d="M400 328q-40 14-89 64l-155 80L0 396v144h400z"/><path fill="#141832" d="M0 451l130 39 35 18 22-3 33 9 22-17 29-8 56-29 36-6 37-41v127H0z"/></svg>';
+  const demos = () => [
+    ['lunch', 'lunch', t('จดมื้อกลางวัน', 'Build a lunch')],
+    ['lookup', 'search', t('ค้นหาอาหารไทย', 'Search Thai food')],
+    ['camera', 'scan', t('สแกนฉลาก', 'Scan a label')],
+    ['measure', 'ruler', t('ปรับปริมาณ', 'Adjust a portion')],
+  ];
+  function features() {
+    const all = [
+      [
+        'lunch',
+        t('จดมื้ออาหาร', 'Logging meals'),
+        t(
+          'ค้นหาทั้งภาษาไทยและอังกฤษ จดมื้อเดิมอีกครั้ง เพิ่มรูป สร้างเมนูส่วนตัว หรือวางแผนมื้อล่วงหน้า',
+          'Search in Thai or English, repeat a recent meal, attach photos, create a food or plan a meal ahead.',
+        ),
+      ],
+      [
+        'heart',
+        t('แคลอรีและสารอาหาร', 'Calories & macros'),
+        t(
+          'ให้แอปช่วยประเมินพลังงาน หรือตั้งเป้าหมายเอง กำหนดโปรตีน คาร์บ และไขมันเป็นกรัมหรือเปอร์เซ็นต์',
+          'Get a starting calorie estimate or set your own target. Choose protein, carbs and fat in grams or percentages.',
+        ),
+      ],
+      [
+        'wallet',
+        t('งบและค่าใช้จ่าย', 'Budget & spending'),
+        t(
+          'ใส่ราคาที่ซื้อจริง คำนวณค่าอาหารตามปริมาณที่กิน ดูงบย้อนหลัง และเปลี่ยนสกุลเงินได้',
+          'Enter the purchase price, calculate the cost of what you ate, review past budgets and switch currencies.',
+        ),
+      ],
+      [
+        'scan',
+        t('บาร์โค้ดและฉลากโภชนาการ', 'Barcode & nutrition scanning'),
+        t(
+          'สแกนบาร์โค้ด อ่านฉลากจากกล้องหรือรูปในเครื่อง ตรวจทานและแก้ไขข้อมูลก่อนจด',
+          'Look up barcodes and read nutrition labels from the camera or a saved photo. Check and correct the numbers before logging.',
+        ),
+      ],
+      [
+        'award',
+        t('ความก้าวหน้าและสรุป', 'Progress & recaps'),
+        t(
+          'ดูแนวโน้มน้ำหนัก สถิติส่วนตัว และเหรียญที่ได้รับ ย้อนดูและแชร์สรุปรายวัน รายสัปดาห์ หรือรายเดือน',
+          'Track weight, personal records and achievements. Revisit or share daily, weekly and monthly recaps.',
+        ),
+      ],
+      [
+        'bell',
+        t('ตั้งค่าให้เหมาะกับคุณ', 'Personal touches'),
+        t(
+          'ปรับโปรไฟล์ ตั้งเวลาเตือนมื้ออาหารและสรุป เลือกธีมสว่างหรือมืด เปลี่ยนภาษา และวางวิดเจ็ตบนหน้าจอหลัก',
+          'Personalize your profile, schedule meal and recap reminders, switch languages and themes, and add home screen widgets.',
+        ),
+      ],
+      [
+        'box',
+        t('ข้อมูลและการสำรอง', 'Your data'),
+        t(
+          'สำรองและกู้คืนข้อมูลด้วยไฟล์ ZIP ส่งออกรายการเป็น CSV หรือลบข้อมูลออกจากโทรศัพท์',
+          'Save or restore a ZIP backup, export meal records to CSV or clear your local data.',
+        ),
+      ],
+    ];
+    return (
+      '<section class="directory" id="kw-features"><div>' +
+      intro(
+        'book',
+        t('ฟีเจอร์ทั้งหมด', 'Features'),
+        t('มีอะไรให้ใช้', 'What else '),
+        t('อีกบ้าง?', 'can I do?'),
+        t('เลือกดูทีละเรื่องได้เลย', 'Explore the app by topic.'),
+      ) +
+      link('faq', 'inline', t('คำถามที่พบบ่อย', 'Frequently asked questions') + icon('right')) +
+      '</div><div class="folds">' +
+      all
+        .map(
+          ([ic, q, a]) =>
+            '<details><summary>' +
+            icon(ic) +
+            '<span>' +
+            q +
+            '</span>' +
+            icon('down') +
+            '</summary><div class="article">' +
+            a +
+            '</div></details>',
+        )
+        .join('') +
+      '</div></section>'
+    );
+  }
+  function endPage() {
+    return (
+      '<section class="trust">' +
+      img('startLog') +
+      '<div><h2>' +
+      t('ข้อมูลของคุณ อยู่กับคุณ', 'Your diary stays yours.') +
+      '</h2><p>' +
+      t(
+        'จดมื้ออาหาร ค้นหาและสแกนได้แม้ออฟไลน์ ไม่ต้องสมัครสมาชิก ข้อมูลมื้ออาหารเก็บอยู่ในโทรศัพท์ของคุณ',
+        'Log, search and scan offline without signing up. Your diary stays on your phone. You choose what to share.',
+      ) +
+      '</p>' +
+      link('privacy', 'inline', t('อ่านนโยบายความเป็นส่วนตัว', 'Read the privacy policy') + icon('right')) +
+      '</div></section>' +
+      features() +
+      '<section class="closing"><div class="eyebrow">' +
+      android +
+      t('เร็ว ๆ นี้ · ใช้ฟรีบน Android', 'Coming soon · Free on Android') +
+      '</div><h2 class="title">' +
+      t('พร้อมจดมื้อแรกหรือยัง?', 'Ready for your first meal?') +
+      '</h2>' +
+      link('lunch', 'primary', t('ลองจดมื้อกลางวัน', 'Try logging lunch') + icon('up')) +
+      '</section>'
+    );
+  }
+
+  function home() {
+    return [
+      '<div id="daily">' + balance() + '</div>',
+      market(),
+      lookup(),
+      camera(),
+      portion(),
+      budgeting(),
+      recaps(),
+      widgets(),
+      endPage(),
+    ].join('\n');
+  }
+  function setFood(id, q) {
+    const at = s.order.findIndex(([i]) => i === id);
+    if (at !== -1) {
+      if (q) s.order[at][1] = q;
+      else s.order.splice(at, 1);
+    } else if (q) s.order.push([id, q]);
+    if (!qtyOf(last) && s.scan === 5) s.scan = 0;
+  }
+  function choose(id) {
+    s.choice = id;
+    s.qty = qtyOf(id) || 1;
+    s.byGram = false;
+  }
+  function setQuantity(value) {
+    const step = s.byGram ? 1 : 0.05;
+    const amount = Math.min(2 * (s.byGram ? items[s.choice][5] : 1), Math.max(step, value));
+    s.qty = s.byGram ? amount / items[s.choice][5] : amount;
+    return amount;
+  }
+  // Save only predefined choices in this tab. Never store free-text search terms.
+  function snapshot() {
+    const { shot, order, choice, qty, byGram, scan, share } = s;
+    return {
+      shot,
+      order,
+      choice,
+      qty,
+      byGram,
+      scan: scan === 2 ? 3 : scan,
+      share,
+      example: sampleQueries().indexOf(query()),
+    };
+  }
+  function restore(saved) {
+    if (!saved || !Array.isArray(saved.order) || saved.order.length > items.length) return false;
+    const seen = new Set();
+    for (const pair of saved.order) {
+      if (!Array.isArray(pair) || pair.length !== 2) return false;
+      const [id, q] = pair;
+      if (
+        !Number.isInteger(id) ||
+        id < 0 ||
+        id > last ||
+        seen.has(id) ||
+        !Number.isFinite(q) ||
+        q <= 0 ||
+        q > 2
+      )
+        return false;
+      seen.add(id);
     }
-    function phone(){
-      const {list,order,kcal,sum:price}=lunch(),gr=t('ก.','g');
-      const calories=465+kcal,spent=55+price;
-      const grams=[[29,55,18],[6,1,5],[0,1,0],[15,6,6],[1,27,0],[6,10,7]];
-      const values=[19,71,13].map((base,j)=>s.foods.reduce((value,i)=>value+grams[i][j],base));
-      const main='<div class="appTop between"><span>'+logo+brand()+'</span><span>'+t('วันนี้','Today')+icon('down')+'</span></div>';
-      const metric=(label,used,max,unit)=>'<div>'+label+'<br><b>'+fmt(max-used)+'</b> '+unit+'<div class="seg" style="--n:'+Math.round(used/max*100)+'%"></div><small>'+fmt(used)+' / '+fmt(max)+' '+unit+'</small></div>';
-      const sum='<div class="sum">'+metric(t('แคลอรีที่เหลือ','Calories left'),calories,2200,'kcal')+metric(t('งบที่เหลือ','Budget left'),spent,300,'THB')+'</div>';
-      const macros='<div class="macros">'+[t('โปรตีน','Protein'),t('คาร์บ','Carbs'),t('ไขมัน','Fat')].map((n,i)=>'<div>'+n+'<b>'+values[i]+' / '+[120,270,71][i]+' '+gr+'</b></div>').join('')+'</div>';
-      const meal=(name,when,n,price,kcal,k,title)=>'<div class="meal"><div class="between"><span><b>'+name+'</b> <small>'+when+'</small></span><div class="picture">'+icon('camera')+'</div></div><div class="between" style="margin-top:2cqw"><small>'+n+t(' รายการ',n===1?' food':' foods')+'</small><b>'+kcal+' kcal · '+money(price)+'</b></div><div class="food row">'+img(k)+title+'</div></div>';
-      const head=title=>'<div class="appTop between"><span>'+icon('left')+title+'</span></div>';
-      if(!s.shot) return main+sum+macros+meal(t('มื้อเช้า','Breakfast'),'08:15',3,55,465,'banana-raw',t('กล้วยหอม','Banana'))+(order.length?meal(t('มื้อกลางวัน','Lunch'),'12:15',order.length,price,kcal,order[0][0],order[0][1]):'');
-      if(s.shot===1) return head(t('ปริมาณอาหาร','Food portion'))+'<div class="row" style="margin:3cqw 0 6cqw">'+img(list[0][0])+'<div><b>'+t('ข้าวกะเพราไก่','Chicken pad kra pao')+'</b><br>'+t('167 kcal ต่อ 100 กรัม','167 kcal per 100 g')+'</div></div><b>'+t('เลือกหน่วย','Serving unit')+'</b><div class="pBox"><span>'+t('กรัม','Grams')+'<small>'+t('ตามน้ำหนัก','By weight')+'</small></span><span><span class="between">'+t('จาน','Plate')+icon('check')+'</span><small>'+t('303 กรัมต่อจาน','303 g per plate')+'</small></span></div><div class="ruler"><div class="between"><span>'+t('จำนวน · 303 กรัม','Quantity · 303 g')+'</span><span class="step">'+t('แก้ไข','Edit')+'</span></div><span class="rNum">1</span> '+t('จาน','plate')+'<div class="ticks"></div><div class="between"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></div></div><b>'+t('ราคาต่อจาน','Price per plate')+'</b><div class="between" style="background:var(--plate);border-radius:3cqw;margin-top:2cqw;padding:3cqw">65 <span>THB</span></div>';
-      const mealCount=order.length?t('2 มื้อ','2 meals'):t('1 มื้อ','1 meal');
-      return head(t('สรุปวันนี้','Daily recap'))+'<div class="recap"><div class="between"><span class="row">'+logo+brand()+'</span><span>'+t('วันนี้','Today')+'</span></div>'+img('evening')+'<b>'+t('มื้ออาหารวันนี้','Today’s meals')+'</b><div class="big">'+fmt(calories)+' kcal</div><b>'+money(spent)+' · '+mealCount+'</b><div class="row">'+[...new Set([4,5,...s.foods])].map(i=>img(list[i][0])).join('')+'</div><div style="padding:3cqw 0;border-top:1px dashed var(--peach)">'+values.map((v,i)=>'PCF'[i]+' '+v+' '+gr).join(' · ')+'</div></div>';
-    }
-    function balance(){
-      const titles=[[t('กินไปเท่าไหร่','What you eat.'),t('จ่ายไปเท่าไหร่','What you spend.')],[t('จานเล็กหรือใหญ่','One plate.'),t('ก็จดได้พอดี','Or just half.')],[t('วันนี้กินอะไร','Your day,'),t('ดูได้ในรูปเดียว','in one picture.')]];
-      const copy=[
-        t('จดอาหารแต่ละมื้อ แล้วดูแคลอรี สารอาหาร และงบค่าอาหารที่เหลือได้ในที่เดียว','Log your meals and see calories, macros and your remaining food budget at a glance.'),
-        t('เลือกหน่วยที่คุ้นเคย เลื่อนให้ตรงกับที่กิน แล้วใส่ราคาได้ถ้าจำได้','Pick a plate, bowl or glass, slide to the amount you ate, then add the price if you know it.'),
-        t('ย้อนดูมื้ออาหารและค่าใช้จ่าย เลือกรูปที่ชอบแล้วแชร์สรุปได้เมื่ออยากแชร์','Look back at your meals and spending. Add a favorite photo and share a recap if you like.')];
-      const strips=[['th-doh-1-6-20',t('ภาพรวมวันนี้','Daily balance'),t('แคลอรีและงบที่เหลือ','Calories and budget')],['egg-boiled',t('ปริมาณอาหาร','Portions'),t('เลือกหน่วยได้ตามมื้อ','Log by plate or gram')],['coffee-black',t('สรุปมื้ออาหาร','Recaps'),t('ดูย้อนหลังหรือแชร์','Look back or share')]];
-      return '<div class="explore cut"><div class="lead"><div class="eyebrow">'+icon('book')+t('บันทึกอาหารและค่าใช้จ่าย','Food diary & budget')+'</div><div aria-live="polite"><h1 class="title">'+titles[s.shot][0]+'<br><span class="em">'+titles[s.shot][1]+swoop+'</span></h1><p class="desc">'+copy[s.shot]+'</p></div>'+
-        btn('lunch','primary',t('ลองจดมื้อกลางวัน','Try logging lunch')+icon('right'),'aria-controls="kw-lunch"')+
-        '<div class="row micro">'+icon('shield')+t('ไม่ต้องสมัครสมาชิก · จดได้แม้ออฟไลน์','No sign-up · Log meals offline')+'</div></div>'+
-        '<div class="showcase" aria-hidden="true"><div class="disc"></div>'+shines+img('banana-raw','float f1')+img('th-doh-1-6-20','float f2')+'<div class="phone"><div class="display">'+status+'<div class="preview-content">'+phone()+'</div></div></div>'+img(['morning','startLog','night'][s.shot],'float f3')+'</div></div>'+
-        '<div class="strip">'+strips.map(([k,a,b],i)=>btn('shot'+i,'',img(k)+'<span><strong>'+a+'</strong><small>'+b+'</small></span>',pressed(s.shot===i))).join('')+'</div>';
-    }
-    function market(){
-      const {list,order,kcal,sum}=lunch();
-      return '<section class="market" id="kw-lunch" aria-labelledby="lunch-heading"><div><div class="eyebrow">'+icon('lunch')+t('ลองจดมื้ออาหาร','Try the meal diary')+'</div><h2 class="title" id="lunch-heading">'+t('มื้อนี้','What’s for ' )+'<span class="accent">'+t('เท่าไหร่?','lunch?')+'</span></h2><p class="desc">'+t('แตะเมนูเพื่อเพิ่มหรือเอาออก แล้วดูว่าแคลอรีกับค่าอาหารเปลี่ยนไปเท่าไหร่','Tap a food to add or remove it. Watch the calories and cost change on your receipt.')+'</p><div class="menu">'+list.map(([k,name,cal,baht],i)=>{
-        const on=s.foods.includes(i);
-        return btn('food'+i,'',img(k)+'<span>'+name+'</span><small>'+money(baht)+'</small><span class="add">'+icon(on?'check':'plus')+'</span>',pressed(on));
-      }).join('')+'</div></div><div class="till">'+sparkle+img('recentFood','clerk')+'<div class="ticket"><div class="between"><h3>'+t('มื้อกลางวัน','Lunch')+'</h3>'+btn('clear','clear',icon('reset')+t('ล้างรายการ','Clear'),order.length?'':'disabled')+'</div><div class="items">'+
-        (order.map(([k,name,cal,baht])=>'<div class="between item"><span class="row">'+img(k)+name+'</span><span>'+money(baht)+'</span></div>').join('')||'<p class="empty">'+t('เลือกเมนูเพื่อดูยอดรวมของมื้อนี้','Choose a food to start your receipt.')+'</p>')+
-        '</div><div class="total" aria-live="polite" aria-atomic="true"><div class="between"><b>'+t('รวม','Total')+'</b><b class="money">'+money(sum)+'</b></div><div class="between"><span>'+t('พลังงานโดยประมาณ','Estimated calories')+'</span><b>'+fmt(kcal)+' kcal</b></div></div><div class="bar"></div><p class="smallnote">'+t('มื้อตัวอย่าง · ไม่บันทึกลงในแอป','Sample meal · Nothing is logged')+'</p></div></div></section>';
-    }
-    return {s,t,icon,logo,brand,btn,android,img,phone,balance,market};
+    s.order = saved.order.map(([id, q]) => [id, q]);
+    if ([0, 1, 2].includes(saved.shot)) s.shot = saved.shot;
+    if ([0, 1, 3, 4, 5].includes(saved.scan)) s.scan = saved.scan;
+    if (s.scan === 5 && !qtyOf(last)) s.scan = 0;
+    s.share = Number(saved.share === 1);
+    if (Number.isInteger(saved.choice) && saved.choice >= 0 && saved.choice < last) s.choice = saved.choice;
+    if (Number.isFinite(saved.qty) && saved.qty > 0 && saved.qty <= 2) s.qty = saved.qty;
+    s.byGram = saved.byGram === true;
+    if (Number.isInteger(saved.example)) s.q = sampleQueries()[saved.example] ?? null;
+    return true;
+  }
+  return {
+    s,
+    t,
+    icon,
+    brand,
+    logo,
+    android,
+    img,
+    home,
+    demos,
+    market,
+    balance,
+    phone,
+    ticket,
+    compactSum,
+    receiptArt,
+    planner,
+    scanner,
+    results,
+    sampleQueries,
+    query,
+    portionLabels,
+    portionNumbers,
+    actionForPortion,
+    qtyOf,
+    setFood,
+    choose,
+    setQuantity,
+    totals,
+    snapshot,
+    restore,
+    last,
+  };
 }
