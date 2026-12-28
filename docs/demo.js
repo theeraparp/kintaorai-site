@@ -154,6 +154,7 @@ export function createDemo(lang, base) {
     bowl.eyes +
     '" fill="white"/></svg>';
   const paths = {
+    download: 'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
     home: 'M3 10l9-7 9 7v11h-7v-7h-4v7H3z',
     search: 'M16 10a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 0 1 13.6 0Zm-1.7 5.1L21 22',
     close: 'M5 5l14 14M19 5 5 19',
@@ -200,6 +201,11 @@ export function createDemo(lang, base) {
     '<svg viewBox="0 0 290 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10Q100-5 279 6q17 2 3 4Q115 5 23 13Q-5 15 2 10" fill="currentColor"/></svg>';
   const android =
     '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17.8a9 9 0 0 1 18 0H3Z" fill="currentColor"/><path d="m5 5 3 5m11-5-3 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="14" r="1" fill="var(--paper)"/><circle cx="16" cy="14" r="1" fill="var(--paper)"/></svg>';
+  const earlyAccess = t('ทดลองใช้ฟรี · Android 10 ขึ้นไป', 'Free early access · Android 10+');
+  const releases = 'https://github.com/theeraparp/kintaorai-site/releases/latest';
+  const download =
+    '<a class="primary apk" href="' + releases + '/download/KinTaoRai.apk">' +
+    icon('download') + t('ดาวน์โหลดสำหรับ Android', 'Download for Android') + '</a>';
   const status =
     '<div class="status"><span>9:41</span><span class="lens"></span><svg width="17%" viewBox="0 0 46 13" aria-hidden="true"><path d="M0 11 10 1v10zM14 4q6-5 12 0l-6 7zM29 2h14v9H29ZM44 5h1v3h-1z" fill="currentColor"/></svg></div>';
   // Phone illustration, linked to the current lunch.
@@ -387,7 +393,7 @@ export function createDemo(lang, base) {
     return (
       '<div class="explore cut"><div class="lead"><div class="eyebrow">' +
       android +
-      t('เร็ว ๆ นี้ · ใช้ฟรีบน Android', 'Coming soon · Free on Android') +
+      earlyAccess +
       '</div><div aria-live="polite"><h1 class="title">' +
       titles[s.shot][0] +
       '<br><span class="em">' +
@@ -395,10 +401,13 @@ export function createDemo(lang, base) {
       swoop +
       '</span></h1><p class="desc">' +
       copy[s.shot] +
-      '</p></div>' +
+      '</p></div><div class="get-app">' +
+      download +
+      '<a class="setup-link" href="#install">' + t('วิธีติดตั้ง', 'How to install') + icon('down') + '</a></div>' +
+      '<div class="apk-meta">' + t('ไฟล์ APK จาก GitHub · ยังไม่มีใน Google Play', 'APK from GitHub · Not yet on Google Play') + '</div>' +
       link(
         ['lunch', 'measure', 'recaps'][s.shot],
-        'primary',
+        'inline try-demo',
         [
           t('ลองจดมื้อกลางวัน', 'Try logging lunch'),
           t('ลองปรับปริมาณ', 'Try the slider'),
@@ -1121,17 +1130,47 @@ export function createDemo(lang, base) {
       link('privacy', 'inline', t('อ่านนโยบายความเป็นส่วนตัว', 'Read the privacy policy') + icon('right')) +
       '</div></section>' +
       features() +
-      '<section class="closing"><div class="eyebrow">' +
+      '<section class="closing" id="install" aria-labelledby="get-title"><div class="eyebrow">' +
       android +
-      t('เร็ว ๆ นี้ · ใช้ฟรีบน Android', 'Coming soon · Free on Android') +
-      '</div><h2 class="title">' +
-      t('พร้อมจดมื้อแรกหรือยัง?', 'Ready for your first meal?') +
-      '</h2>' +
-      link('lunch', 'primary', t('ลองจดมื้อกลางวัน', 'Try logging lunch') + icon('up')) +
-      '</section>'
+      earlyAccess +
+      '</div><h2 class="title" id="get-title">' +
+      t('วิธีติดตั้งบน Android', 'How to install on Android') +
+      '</h2>' + download +
+      '<a class="build-link" href="' + releases + '">' +
+      t('ดูเวอร์ชันล่าสุดและรหัส SHA-256 บน GitHub', 'Check the latest version and SHA-256 on GitHub') + icon('right') + '</a>' +
+      '</section>' + installation()
     );
   }
 
+  function installation() {
+    const steps = [
+      [
+        t('เปิดไฟล์ที่ดาวน์โหลด', 'Open your download'),
+        t('ดาวน์โหลดจากหน้านี้บนโทรศัพท์ แล้วแตะไฟล์ KinTaoRai.apk ในโฟลเดอร์ดาวน์โหลด',
+          'Download the APK on your Android phone using the button above. Open KinTaoRai.apk in Downloads.'),
+      ],
+      [
+        t('ตรวจสอบสิทธิ์ติดตั้ง', 'Check the install permission'),
+        t('หาก Android ขอสิทธิ์ ให้แตะการตั้งค่า แล้วเปิด “อนุญาตจากแหล่งที่มานี้” เฉพาะเบราว์เซอร์หรือแอปจัดการไฟล์ที่ใช้เปิดไฟล์',
+          'If Android asks, tap Settings and turn on “Allow from this source” for the browser or file manager you used.'),
+      ],
+      [
+        t('กลับไปแตะติดตั้ง', 'Go back and tap Install'),
+        t('เมื่อติดตั้งเสร็จ ให้ปิดสิทธิ์ที่เพิ่งเปิดไว้ หาก Play Protect บล็อกไฟล์ ให้หยุดติดตั้ง',
+          'Once installed, turn that permission back off. Keep Play Protect on and stop if it blocks the file.'),
+      ],
+    ];
+    return '<section class="install-guide" aria-label="' + t('ขั้นตอนการติดตั้ง', 'Installation steps') + '">' +
+      '<ol>' + steps.map(([title, copy], i) =>
+        '<li><span aria-hidden="true">' + (i + 1) + '</span><h3>' + title + '</h3><p>' + copy + '</p></li>'
+      ).join('') + '</ol>' +
+      '<div class="install-note">' + icon('box') + '<div><h3>' + t('มีแอปอยู่แล้ว?', 'Already using KinTaoRai?') + '</h3>' +
+      '<p>' + t('อัปเดตด้วยไฟล์ล่าสุดจากหน้านี้ได้เลยโดยไม่ต้องถอนการติดตั้ง แนะนำให้สำรองข้อมูลเป็นไฟล์ ZIP ก่อนอัปเดต',
+        'For updates, download the latest APK here and install it over the public version. Save a ZIP backup first.') + '</p>' +
+      '<p>' + t('<strong>ถ้าใช้รุ่นทดสอบภายใน (QA)</strong> รุ่นนี้ติดตั้งทับไม่ได้ ไปที่ “ข้อมูลและการสำรองข้อมูล” แล้วเลือก “ไฟล์สำรองข้อมูลทั้งหมด (ZIP)” ตรวจดูว่าไฟล์ถูกเก็บไว้นอกแอปแล้วก่อนถอนการติดตั้งรุ่นเดิม เมื่อติดตั้งรุ่นสาธารณะแล้ว ให้เลือก “กู้คืนข้อมูลสำรอง”',
+        '<strong>Switching from a private QA build?</strong> The two versions use different signatures. In Data &amp; backup, choose Full backup (ZIP file). Check that the ZIP is saved outside the app before uninstalling the old version. Install the public version, then choose Restore a backup.') +
+      '</p></div></div></section>';
+  }
   function home() {
     return [
       '<div id="daily">' + balance() + '</div>',

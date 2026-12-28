@@ -19,6 +19,18 @@ for (const lang of ['th', 'en']) {
       assert.ok(html.includes('assets/anuphan-variable.ttf'));
       assert.doesNotMatch(html, /undefined|\[object Object\]|\/Users\/|window\.openai|localhost/);
       if (path === '') {
+        const latest = 'https://github.com/theeraparp/kintaorai-site/releases/latest';
+        assert.equal(html.split('href="' + latest + '/download/KinTaoRai.apk"').length - 1, 2);
+        assert.ok(html.includes('href="' + latest + '"'));
+        assert.ok(html.includes('href="#install"') && html.includes('id="install"'));
+        assert.doesNotMatch(html, /Coming soon|เร็ว ๆ นี้|android-qa-|\/releases\/download\//);
+        assert.ok(html.includes(lang === 'th' ? 'อนุญาตจากแหล่งที่มานี้' : 'Allow from this source'));
+        assert.ok(html.includes(lang === 'th' ? 'กู้คืนข้อมูลสำรอง' : 'Restore a backup'));
+        const preview = createDemo(lang, './');
+        for (const shot of [0, 1, 2]) {
+          preview.s.shot = shot;
+          assert.ok(preview.balance().includes('href="' + latest + '/download/KinTaoRai.apk"'));
+        }
         assert.equal([...html.matchAll(/<details>/g)].length, 7);
         assert.equal([...html.matchAll(/<picture data-widget=/g)].length, 2);
         for (const [demo] of createDemo(lang, './').demos()) {
@@ -43,7 +55,10 @@ for (const lang of ['th', 'en']) {
         assert.match(html, lang === 'th' ? /ผู้ควบคุมข้อมูลส่วนบุคคล/ : /data controller/);
         assert.ok(html.includes('href="' + (lang === 'th' ? '../en/privacy/' : '../../privacy/') + '"'));
       }
-      if (path === 'faq/') assert.equal([...html.matchAll(/<details /g)].length, 6);
+      if (path === 'faq/') {
+        assert.equal([...html.matchAll(/<details /g)].length, 6);
+        assert.ok(html.includes('href="../#install"'));
+      }
       for (const [, ref] of html.matchAll(/(?:src|href|srcset)="([^"]+)"/g)) {
         if (ref.startsWith('#')) assert.ok(html.includes('id="' + ref.slice(1) + '"'), ref);
         else if (ref.startsWith('mailto:')) assert.equal(ref, 'mailto:teerpap2538@gmail.com');

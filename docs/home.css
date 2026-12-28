@@ -215,6 +215,42 @@
 .kw .closing .primary{background:var(--color-neutral-0);color:var(--color-brand-700);margin-top:var(--spacing-3)}
 .kw .closing .eyebrow{color:var(--color-neutral-0);--paper:var(--brand)}
 .kw .closing h2{font-size:clamp(30px,4.2cqw,52px)}
+.kw .get-app{display:flex;align-items:center;flex-wrap:wrap;gap:var(--spacing-1) var(--spacing-loose)}
+.kw .lead .apk .ic{transform:none}
+.kw .apk{max-width:100%;text-align:center}
+.kw .apk .ic{flex:none}
+.kw .setup-link,.kw .build-link{display:inline-flex;align-items:center;justify-content:center;gap:var(--spacing-compact);min-height:44px}
+.kw .setup-link{color:var(--accent)}
+.kw .setup-link:hover,.kw .build-link:hover{text-decoration:underline;text-underline-offset:4px}
+.kw .apk-meta{margin-top:var(--spacing-3);font-size:var(--text-label);color:var(--mut);line-height:1.55}
+.kw .lead .try-demo{margin-top:var(--spacing-4)}
+.kw .lead .micro{margin-top:var(--spacing-2)}
+.kw .closing .build-link{display:flex;width:fit-content;margin:var(--spacing-3) auto 0;font-size:var(--text-label);color:inherit}
+.kw .closing .build-link .ic{flex:none}
+.kw .install-guide{padding:clamp(32px,5cqw,64px) var(--g) var(--section-space);font-size:var(--text-body)}
+.kw .install-guide ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-8)}
+.kw .install-guide li span{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-pill);background:var(--soft);color:var(--accent);font-weight:var(--font-weight-bold)}
+.kw .install-guide h3{font-size:clamp(18px,2cqw,22px);line-height:1.35;margin:var(--spacing-4) 0 var(--spacing-2)}
+.kw .install-guide p{line-height:1.62;color:var(--mut);overflow-wrap:anywhere}
+.kw .install-guide p+p{margin-top:var(--spacing-3)}
+.kw .install-note{display:flex;align-items:flex-start;gap:var(--spacing-4);margin-top:var(--spacing-8);background:var(--plate);border-radius:var(--radius-receipt);padding:var(--panel-space)}
+.kw .install-note .ic{width:24px;height:24px;flex:none;color:var(--accent)}
+.kw .install-note h3{margin-top:0}
+@container (max-width:760px){
+ .kw .get-app{justify-content:center}
+ .kw .install-guide ol{grid-template-columns:1fr;gap:var(--spacing-6)}
+ .kw .install-guide li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--spacing-1) var(--spacing-4)}
+ .kw .install-guide li span{grid-row:1/3;width:32px;height:32px}
+ .kw .install-guide li h3{margin:var(--spacing-1) 0}
+ .kw .install-note{gap:var(--spacing-3)}
+}
+@container (max-width:435px){
+ .kw .get-app{flex-direction:column}
+ .kw .get-app .apk{width:100%}
+ .kw .apk-meta{margin-top:0}
+ .kw .install-note{display:block}
+ .kw .install-note .ic{display:none}
+}
 @container kin (max-width:850px){
  .kw .chapter,.kw .directory{gap:5%}
  .kw .story .title{font-size:clamp(30px,4.45cqw,41px)}

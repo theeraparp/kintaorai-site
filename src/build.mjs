@@ -46,8 +46,8 @@ function render(lang, page) {
   };
   const desc = {
     home: t(
-      'ลองค้นหาอาหารไทย สแกนฉลาก และปรับปริมาณ ดูแคลอรี สารอาหาร และค่าอาหารได้ในที่เดียว ใช้ฟรีบน Android เร็ว ๆ นี้',
-      'Search Thai dishes, try scanning a label and adjust a portion. See calories, macros and spending together. Coming soon on Android, free and offline.',
+      'จดอาหาร ดูแคลอรี สารอาหาร และงบค่าอาหารที่เหลือในที่เดียว ดาวน์โหลด APK รุ่นทดลองใช้ก่อนใครได้ฟรีสำหรับ Android 10 ขึ้นไป',
+      'Track calories, macros and food spending together. Try the demos or download the free early access APK for Android 10 and later.',
     ),
     faq: t(
       'เรื่องที่ควรรู้ก่อนจดมื้อแรกกับกินเท่าไหร่',
@@ -184,8 +184,8 @@ function render(lang, page) {
   <script src="${base}theme.js?tour=1"></script>
   <link rel="stylesheet" href="${base}paper.css?v=1">
   <link rel="stylesheet" href="${base}site.css?tour=3">
-  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=3">' : ''}
-${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=2"></script>\n  <script type="module" src="' + base + 'motion.js?tour=2"></script>' : ''}
+  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=4">' : ''}
+${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=3"></script>\n  <script type="module" src="' + base + 'motion.js?tour=2"></script>' : ''}
 </head>
 <body id="top">
   <div class="kw" lang="${lang}" data-base="${base}">
