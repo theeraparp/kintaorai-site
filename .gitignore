@@ -1,1 +1,9 @@
 .DS_Store
+*.apk
+*.aab
+*.jks
+*.p12
+*.keystore
+*.key
+*.pem
+__pycache__/

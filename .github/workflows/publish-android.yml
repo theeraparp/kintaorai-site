@@ -1,0 +1,93 @@
+name: Verify and publish Android
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Approved build number
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 of the signed APK
+        required: true
+        type: string
+
+concurrency:
+  group: android-public-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      BUILD: ${{ inputs.build }}
+      EXPECTED: ${{ inputs.sha256 }}
+      REPO: ${{ github.repository }}
+      SIGNER: 92811110102419e8666af6fa36f2aa875ad8a72866be0e0c3112d32e338f477b
+    steps:
+      - name: Fetch one approved draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BUILD" =~ ^[1-9][0-9]{0,9}$ && "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          gh api "repos/$REPO/releases?per_page=100" > releases.json
+          jq -e --arg tag "android-$BUILD" --arg digest "sha256:$EXPECTED" '
+            [.[] | select(.tag_name == $tag and .draft and (.prerelease | not))] |
+            select(length == 1) | .[0] |
+            select((.assets | length) == 1 and .assets[0].name == "KinTaoRai.apk"
+              and .assets[0].digest == $digest and .assets[0].state == "uploaded")
+          ' releases.json > draft.json
+          id=$(jq -r '.assets[0].id' draft.json)
+          gh api -H 'Accept: application/octet-stream' "repos/$REPO/releases/assets/$id" > KinTaoRai.apk
+          echo "$EXPECTED  KinTaoRai.apk" | sha256sum --check
+      - name: Check Android signature, package, alignment and version
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          if [[ ! -x "$tools/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'
+          fi
+          "$tools/zipalign" -c -P 16 4 KinTaoRai.apk
+          "$tools/apksigner" verify --print-certs KinTaoRai.apk > cert.txt
+          test "$(grep -c 'certificate SHA-256 digest:' cert.txt)" = 1
+          grep -Fx "Signer #1 certificate SHA-256 digest: $SIGNER" cert.txt
+          "$tools/aapt" dump badging KinTaoRai.apk > manifest.txt
+          grep -F "package: name='app.kintaorai.tracker' versionCode='$BUILD'" manifest.txt
+          grep -Fx "sdkVersion:'29'" manifest.txt
+          "$tools/aapt" dump xmltree KinTaoRai.apk AndroidManifest.xml > manifest-tree.txt
+          if grep -E 'application-debuggable|android:testOnly' manifest*.txt; then exit 1; fi
+      - name: Publish only if newer, with the verified asset intact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/releases?per_page=100" --paginate --slurp > before.json
+          jq -e --argjson n "$BUILD" '
+            all(.[][] | select((.draft or .prerelease) | not); (.tag_name | test("^android-[0-9]+$"))
+              and (.tag_name[8:] | tonumber) < $n)
+          ' before.json
+          release=$(jq -r '.id' draft.json)
+          gh api "repos/$REPO/releases/$release" > current.json
+          jq -e --slurpfile old draft.json '
+            .draft and (.prerelease | not) and .tag_name == $old[0].tag_name and
+            (.assets | length) == 1 and .assets[0].id == $old[0].assets[0].id and
+            .assets[0].digest == $old[0].assets[0].digest
+          ' current.json
+          gh api --method PATCH "repos/$REPO/releases/$release" -F draft=false -f make_latest=true --jq .html_url
+          for wait in 1 3 5 10 20; do
+            sleep "$wait"
+            if gh api "repos/$REPO/releases/latest" | jq -e --arg tag "android-$BUILD" --arg sha "sha256:$EXPECTED" \
+                '.tag_name == $tag and .assets[0].digest == $sha'; then
+              echo "[Download build $BUILD](https://github.com/$REPO/releases/latest/download/KinTaoRai.apk)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          exit 1

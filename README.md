@@ -35,3 +35,11 @@ To refresh `docs/paper.css`, save the current KinTaoRai token collection as a CS
 The homepage plays six of the app's original vector animations, using the shared Motion Lab timings for smaller interactions. The clips in `docs/assets/motion/moments.json` come from KinTaoRai's `assets/Lottie` at revision `f6a24570`. Each entry has a matching SVG of its final frame. When replacing artwork, keep both versions at the same bounds so the image stays in place.
 
 `docs/motion.js` loads the player and one shared collection when the first mascot comes into view. Reduced motion skips both downloads and uses the stills. No camera or third-party animation service is involved. The SVG player is the light build of [lottie-web 5.13.0](https://www.npmjs.com/package/lottie-web/v/5.13.0), distributed under the [MIT license](docs/vendor/lottie-LICENSE.md).
+
+## Android early access
+
+The public download uses the latest published release of this repository, with a fixed asset name of `KinTaoRai.apk`. The app code and signing credentials stay separate. Releases have a single APK and a SHA-256 digest in their notes. Do not publish unrelated releases here.
+
+On the signing Mac, run `kintaorai-release BUILD` to prepare a local test or `kintaorai-release BUILD --publish` to approve the corresponding successful Android workflow run. The installed release client is a reviewed copy of [scripts/promote.py](scripts/promote.py). It uses Python 3.9+, the authenticated GitHub CLI, JDK 17, Android build tools 36 and the original signing identity from Keychain. It only accepts a successful main build with a matching artifact digest. The unsigned artifact expires after one day. If it has expired, run Android QA on main again and approve the new build number.
+
+The client signs locally, verifies the package and uploads a draft. [Verify and publish Android](.github/workflows/publish-android.yml) independently checks the signature, content digest, build number and package before promoting the draft. An unsuccessful check leaves the existing public download alone. Check the run summary and test the public link without signing in. A matching unpublished draft can be retried with the same command. Never replace a published APK.
