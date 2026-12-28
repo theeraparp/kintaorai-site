@@ -33,6 +33,11 @@ export function createDemo(lang, base) {
   const foodName = (id) => items[id][t(1, 2)];
   const pic = (id, c = '') => img(items[id][0], c);
 
+  // The still is the final frame. It also reserves space before the player is available.
+  function mascot(clip, classes) {
+    return `<ktr-mascot class="${classes}" data-clip="${clip}" aria-hidden="true"><img alt="" draggable="false" src="${base}assets/motion/${clip}.svg"></ktr-mascot>`;
+  }
+
   function img(key, c = '', alt = '') {
     // A single sprite covers every additional food, regardless of the visitor's search.
     if (spriteKeys.has(key))
@@ -413,7 +418,7 @@ export function createDemo(lang, base) {
       '<div class="preview-content">' +
       phone() +
       '</div></div></div>' +
-      img(['morning', 'startLog', 'night'][s.shot], 'float f3') +
+      mascot(['morning', 'nutrition-route', 'next-step'][s.shot], 'float f3') +
       '</div></div>' +
       '<div class="strip">' +
       strips
@@ -527,7 +532,7 @@ export function createDemo(lang, base) {
       link('lookup', 'inline', icon('search') + t('ค้นหาเมนูอื่น', 'Find another dish') + icon('right')) +
       '</div><div class="till" id="kw-ticket">' +
       sparkle +
-      img('recentFood', 'clerk') +
+      mascot('receipt-keeper', 'clerk') +
       '<div class="ticket">' +
       ticket() +
       '</div></div></section>'
@@ -700,7 +705,7 @@ export function createDemo(lang, base) {
           '</div>'
         : n === 5
           ? '<div class="scan-success">' +
-            img('startLog') +
+            mascot('midday', 'lunch-mascot') +
             '<b>' +
             foodName(last) +
             '</b><span>140 kcal · 20 THB</span></div>'
@@ -939,7 +944,7 @@ export function createDemo(lang, base) {
           '<div class="foodline">' +
           dayFood() +
           '</div>'
-        : img('evening', 'journal-mascot')) +
+        : mascot('evening', 'journal-mascot')) +
       '<strong>' +
       fmt(calories) +
       ' kcal</strong><b>' +

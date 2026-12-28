@@ -6,7 +6,7 @@ KinTaoRai is an Android food diary for tracking meals and spending. This reposit
 
 ## Development
 
-The site uses HTML, CSS, JavaScript and locally bundled graphics and fonts. It has no external runtime dependencies. With Node 22 or later and Python 3 installed, run the following from the repository root.
+The site uses HTML, CSS, JavaScript and locally bundled graphics and fonts. All runtime assets are served from this site. With Node 22 or later and Python 3 installed, run the following from the repository root.
 
 ```sh
 node src/build.mjs
@@ -23,3 +23,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 - Anuphan font files are distributed under the [SIL Open Font License](docs/assets/Anuphan-OFL.txt).
 
 The demo uses sample data only. Please keep private information and health records out of public issues.
+
+## Homepage motion
+
+The homepage plays six of the app's original vector animations, using the shared Motion Lab timings for smaller interactions. The clips in `docs/assets/motion/moments.json` come from KinTaoRai's `assets/Lottie` at revision `f6a24570`. Each entry has a matching SVG of its final frame. When replacing artwork, keep both versions at the same bounds so the image stays in place.
+
+`docs/motion.js` loads the player and one shared collection when the first mascot comes into view. Reduced motion skips both downloads and uses the stills. No camera or third-party animation service is involved. The SVG player is the light build of [lottie-web 5.13.0](https://www.npmjs.com/package/lottie-web/v/5.13.0), distributed under the [MIT license](docs/vendor/lottie-LICENSE.md).

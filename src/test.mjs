@@ -159,3 +159,34 @@ for (const lang of ['th', 'en']) {
       assert.equal(next.restore({ order }), false);
   });
 }
+
+test('all six app moments have self-contained vectors and matching static fallbacks in both languages', () => {
+  const clips = JSON.parse(readFileSync(new URL('assets/motion/moments.json', site), 'utf8'));
+  assert.equal(Object.keys(clips).length, 6);
+  for (const lang of ['th', 'en']) {
+    const base = lang === 'th' ? './' : '../';
+    const d = createDemo(lang, base);
+    const screens = [d.home()];
+    for (const shot of [1, 2]) {
+      d.s.shot = shot;
+      screens.push(d.balance());
+    }
+    d.s.scan = 5;
+    screens.push(d.scanner());
+    const seen = new Set();
+    for (const [, name, src] of screens
+      .join('')
+      .matchAll(/<ktr-mascot [^>]*data-clip="([^"]+)"[^>]*><img [^>]*src="([^"]+)"/g)) {
+      seen.add(name);
+      const clip = clips[name];
+      assert.ok(clip && clip.op > clip.ip && clip.fr > 0);
+      assert.deepEqual(clip.assets, []);
+      assert.equal(src, base + 'assets/motion/' + name + '.svg');
+      const still = readFileSync(new URL(src, new URL(lang === 'en' ? 'en/' : './', site)), 'utf8');
+      assert.ok(still.includes(`viewBox="0 0 ${clip.w} ${clip.h}"`));
+      assert.match(still, /<path /);
+      assert.doesNotMatch(still, /NaN|<script|<image|href=/);
+    }
+    assert.deepEqual(seen, new Set(Object.keys(clips)));
+  }
+});

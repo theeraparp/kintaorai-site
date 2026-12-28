@@ -1,4 +1,4 @@
-import { createDemo } from './demo.js?tour=1';
+import { createDemo } from './demo.js?tour=2';
 
 const root = document.querySelector('.kw');
 const get = (sel) => root.querySelector(sel);
@@ -66,6 +66,14 @@ function refreshRecap() {
 function refreshOrder(animate = true) {
   const receipt = document.createElement('template');
   receipt.innerHTML = ticket();
+  const items = get('.ticket .items');
+  if (animate) {
+    for (const row of receipt.content.querySelectorAll('.item')) {
+      const action = row.querySelector('.cut-item').dataset.do;
+      const old = items.querySelector('[data-do="' + action + '"]')?.closest('.item');
+      if (old?.textContent !== row.textContent) row.classList.add('added');
+    }
+  }
   // Keep the live region and the clear button mounted while the totals change.
   for (const name of ['.items', '.total']) {
     get('.ticket ' + name).replaceChildren(...receipt.content.querySelector(name).childNodes);
@@ -77,18 +85,28 @@ function refreshOrder(animate = true) {
   get('.portion-action').innerHTML = actionForPortion();
   root.querySelectorAll('.menu button').forEach((b, i) => {
     const active = !!qtyOf(i);
+    if (b.getAttribute('aria-pressed') === String(active)) return;
     b.setAttribute('aria-pressed', String(active));
     b.querySelector('.add').innerHTML = icon(active ? 'check' : 'plus');
   });
   if (s.scan === 0 && get('.scan-success')) get('.scanner').innerHTML = scanner();
-  if (animate && !still())
-    get('.total .money').animate?.([{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], {
-      duration: 210,
-      easing: 'ease-out',
-    });
+  if (animate) {
+    pulse(get('.total .money'));
+    pulse(get('.quick-sum .ic'));
+    if (items.querySelector('.added')) get('.clerk').replay?.();
+  }
 }
-function refreshResults() {
+function pulse(el) {
+  if (!el || still()) return;
+  el.getAnimations?.().forEach((a) => a.cancel());
+  el.animate?.([{ scale: '1' }, { scale: '1.07', offset: 0.35 }, { scale: '1' }], {
+    duration: 260,
+    easing: 'cubic-bezier(.28,.04,.22,1)',
+  });
+}
+function refreshResults(enter = false) {
   get('.results').innerHTML = results();
+  get('.results').classList.toggle('show-matches', enter);
   root
     .querySelectorAll('.examples button')
     .forEach((b, i) => b.setAttribute('aria-pressed', String(sampleQueries()[i] === query())));
@@ -143,6 +161,7 @@ root.addEventListener('change', (e) => {
     get('.planner').innerHTML = planner();
     get('#kt-dish').focus({ preventScroll: true });
   }
+  if (e.target.id === 'qty-range') pulse(get('#qty-main'));
   if (['kt-dish', 'qty-range', 'dish-query'].includes(e.target.id)) remember();
 });
 root.addEventListener('click', (e) => {
@@ -173,7 +192,7 @@ root.addEventListener('click', (e) => {
     s.q = a === 'clear-q' ? '' : sampleQueries()[ix];
     s.limit = 3;
     get('#dish-query').value = s.q;
-    refreshResults();
+    refreshResults(true);
     if (a === 'clear-q') get('#dish-query').focus({ preventScroll: true });
   } else if (a === 'more-results') {
     s.limit = s.limit === 3 ? last : 3;

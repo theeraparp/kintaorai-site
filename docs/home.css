@@ -132,7 +132,7 @@ html[data-tone=dark] .kw .page{--mat:#37120f}
 .kw .scan-review .between{width:100%;padding:5px 0}
 .kw .scan-review .between+.between{border-top:1px dashed var(--hair)}
 .kw .scan-success{align-content:center;gap:6px}
-.kw .scan-success img{width:36%}
+.kw .scan-success .lunch-mascot{width:42%}
 .kw .capture-line{height:48px;margin-top:14px;display:grid;align-items:center}
 .kw .capture-line i{height:7px;background:var(--brand);border-radius:99px;animation:ktr-track 1.35s linear}
 @keyframes ktr-track{from{width:0}to{width:100%}}
@@ -185,7 +185,7 @@ html[data-tone=dark] .kw .page{--mat:#37120f}
 .kw .share-print .between{font-size:.85em;font-weight:600}
 .kw .share-print .row svg{width:1.8em}
 .kw .share-print .row{font-size:1.2em;gap:4px;font-weight:700}
-.kw .journal-mascot{width:45%;height:6.85em;object-fit:contain;margin:14px auto 6px}
+.kw .journal-mascot{height:7em;margin:14px auto 6px}
 .kw .share-print strong{display:block;letter-spacing:-.05em;font-size:2.25em;line-height:1.22;margin:5px auto}
 .kw .foodline{display:flex;justify-content:center;gap:3px;margin:12px auto}
 .kw .foodline :is(img,.food-pixel){width:14%;max-width:38px;aspect-ratio:1;image-rendering:pixelated}
@@ -293,3 +293,57 @@ html[data-tone=dark] .kw .page{--mat:#37120f}
  .kw .dial-nums span:last-child{transform:translateX(-62%)}
  .kw .chapter .story .desc{font-size:15px}
 }
+
+/* The app's Lottie scenes include their own overscan. Reserve identical bounds for still and player. */
+.kw ktr-mascot{display:block;position:relative;aspect-ratio:1;flex:none;pointer-events:none}
+.kw ktr-mascot>img,.kw ktr-mascot>span{display:block;position:absolute;inset:0;width:100%;height:100%}
+.kw ktr-mascot>span+img{visibility:hidden}
+.kw ktr-mascot.float.f3{width:34%;bottom:3%}
+.kw ktr-mascot.clerk{position:absolute;height:clamp(104px,12cqw,132px);top:-10px}
+.kw ktr-mascot.journal-mascot{width:7em}
+.kw .journal-mascot,:root[data-tone=dark] .kw ktr-mascot{background:#ffc7ba;border-radius:50%}
+@media (prefers-color-scheme:dark){:root:not([data-tone]) .kw ktr-mascot{background:#ffc7ba;border-radius:50%}}
+@container kin (max-width:660px){
+  .kw ktr-mascot.float.f3{width:29%;bottom:4%}
+  .kw .market .till{padding-top:63px}
+  .kw ktr-mascot.clerk{height:84px;top:-13px}
+}
+
+/* Motion Lab, Balanced. One-shot cues leave controls and final values available immediately. */
+@media (prefers-reduced-motion:no-preference){
+  .kw{--ease:cubic-bezier(.2,0,0,1);--figure:cubic-bezier(.28,.04,.22,1)}
+  .kw :is(a,button){transition-duration:165ms;transition-timing-function:var(--ease)}
+  .kw :is(a,button):active{transition-duration:85ms}
+  .kw .lead .em svg{animation:kw-ink 420ms var(--figure) 100ms backwards}
+  .kw .showcase .phone{animation:kw-land 560ms var(--figure) backwards}
+  .kw .showcase .f1,.kw .showcase .f2{animation:kw-hop 420ms var(--figure) 120ms backwards}
+  .kw .showcase .f2{animation-delay:200ms}
+  .kw .showcase .shine,.kw .arrived .shine{animation:kw-twinkle 650ms var(--figure) 270ms backwards}
+  .kw .showcase .sh2{animation-delay:400ms}
+  .kw .sum .seg{position:relative;overflow:hidden;background:#ffffff55}
+  .kw .sum .seg::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--n);background:white;transform-origin:left;animation:kw-fill 560ms var(--figure) 130ms backwards}
+  .kw .sum .seg::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 1.1cqw,var(--brand) 1.1cqw 1.7cqw)}
+  .kw .ticket .added,.kw .show-matches .food-result:nth-child(-n+4),.kw .scan-review .between{animation:kw-in 190ms var(--ease) backwards}
+  .kw .menu [aria-pressed=true] .add svg,.kw .scanned{animation:kw-seal 300ms var(--figure)}
+  .kw .menu [aria-pressed=true] img{animation:kw-hop 260ms var(--figure)}
+  .kw .till.arrived .ticket{animation:kw-print 340ms var(--ease)}
+  .kw .mosaic.arrived>*,.kw .native-previews.arrived picture{animation:kw-in 270ms var(--figure) backwards}
+  .kw :is(.scan-review,.mosaic,.show-matches)>:nth-child(2){animation-delay:26ms}
+  .kw :is(.scan-review,.mosaic,.show-matches)>:nth-child(3){animation-delay:52ms}
+  .kw :is(.scan-review,.mosaic,.show-matches)>:nth-child(4){animation-delay:78ms}
+  .kw :is(.scan-review,.mosaic)>:nth-child(5),.kw .native-previews.arrived picture+picture{animation-delay:104ms}
+  .kw .mosaic.arrived>:nth-child(6){animation-delay:130ms}
+  .kw .planner.arrived .rail i{animation:kw-ticks 260ms var(--figure)}
+  .kw .planner.arrived .rail i:nth-child(5n+1){animation-delay:52ms}
+  .kw .units [aria-pressed=true] .ic{animation:kw-seal 190ms var(--figure)}
+  .kw .share-print{animation:kw-print 270ms var(--figure)}
+}
+@keyframes kw-ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -5% 0 0)}}
+@keyframes kw-land{from{translate:0 25px;rotate:2deg}to{translate:0 0;rotate:0deg}}
+@keyframes kw-hop{0%,100%{translate:0 0}42%{translate:0 -7px;rotate:4deg}72%{translate:0 1px;rotate:-1deg}}
+@keyframes kw-twinkle{0%{scale:.24;rotate:-28deg}56%{scale:1.16;rotate:10deg}100%{scale:1;rotate:0deg}}
+@keyframes kw-fill{from{transform:scaleX(0)}}
+@keyframes kw-in{from{opacity:.62;translate:0 7px}}
+@keyframes kw-print{from{translate:0 -10px;rotate:-1.4deg;opacity:.8}}
+@keyframes kw-seal{0%{scale:.4;rotate:-12deg}60%{scale:1.12;rotate:2deg}100%{scale:1;rotate:0deg}}
+@keyframes kw-ticks{from{scale:1 .55}60%{scale:1 1.08}}
