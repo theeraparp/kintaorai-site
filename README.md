@@ -2,7 +2,7 @@
 
 [ภาษาไทย](https://theeraparp.github.io/kintaorai-site/) · [English](https://theeraparp.github.io/kintaorai-site/en/)
 
-KinTaoRai is an Android food diary for tracking meals and spending. This repository contains the public product website, an interactive sample lunch, FAQs and a draft privacy notice in Thai and English.
+KinTaoRai is an Android food diary for tracking meals and spending. This repository contains the public product website, an interactive sample lunch, FAQs and the privacy policy in [Thai](https://theeraparp.github.io/kintaorai-site/privacy/) and [English](https://theeraparp.github.io/kintaorai-site/en/privacy/).
 
 ## Development
 

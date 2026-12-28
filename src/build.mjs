@@ -16,7 +16,7 @@ function render(lang,page){
   const base='../'.repeat(dir.split('/').length-1)||'./';
   const other=lang==='th'?'en':'th';
   const {t,icon,brand,logo,android,balance,market,img}=createDemo(lang,base);
-  const {faq,privacy,paras}=sections(t);
+  const {faq,privacy,policyDetails,paras}=sections(t);
   const url=(p,l=lang)=>base+path(l,p);
   const labels={
     home:t('หน้าแรก','Home'),
@@ -39,15 +39,16 @@ function render(lang,page){
     .map(p=>'<a href="'+url(p)+'">'+(p==='privacy'?labels[p]:short[p])+'</a>').join('\n');
   function info(){
     const isFaq=page==='faq';
-    const top='<div class="subhead"><div><div class="eyebrow">'+icon(isFaq?'book':'shield')+(isFaq?t('เริ่มใช้งาน','Getting started'):t('ฉบับร่าง · แอป Android และเว็บไซต์','Draft · Android app and website'))+'</div><h1 class="title">'+labels[page]+'</h1><p class="desc">'+desc[page]+'</p></div>'+img(isFaq?'morning':'startLog')+'</div>';
+    const top='<div class="subhead"><div><div class="eyebrow">'+icon(isFaq?'book':'shield')+(isFaq?t('เริ่มใช้งาน','Getting started'):t('KinTaoRai · แอป Android และเว็บไซต์','KinTaoRai · Android app and website'))+'</div><h1 class="title">'+labels[page]+'</h1><p class="desc">'+desc[page]+'</p></div>'+img(isFaq?'morning':'startLog')+'</div>';
     if(isFaq){
       const questions=faq().map((x,i)=>'<details name="help" '+(i===0?'open':'')+'><summary>'+icon(x[0])+'<span>'+x[1]+'</span>'+icon('down')+'</summary><div class="article">'+paras(x)+'</div></details>').join('\n');
       return '<div class="info">'+top+'<div class="folds">'+questions+'</div></div>';
     }
+    const details=policyDetails().map(([term,value])=>'<div><dt>'+term+'</dt><dd>'+value+'</dd></div>').join('');
     const topics=privacy();
     const anchors=topics.map((x,i)=>'<a href="#'+topicIDs[i]+'">'+icon(x[0])+'<span>'+x[1]+'</span>'+icon('next')+'</a>').join('\n');
     const articles=topics.map((x,i)=>'<article id="'+topicIDs[i]+'" class="article topic"><span class="stamp">'+icon(x[0])+x[1]+'</span><h2>'+x[2]+'</h2>'+paras(x)+'</article>').join('\n');
-    return '<div class="info">'+top+'<div class="pgrid"><nav class="pnav" aria-label="'+t('หัวข้อในนโยบาย','Policy topics')+'">'+anchors+'</nav><div class="topics">'+articles+'<div class="next"><a href="#top">'+icon('left')+t('กลับด้านบน','Back to top')+'</a></div></div></div></div>';
+    return '<div class="info">'+top+'<dl class="policy-details">'+details+'</dl><div class="pgrid"><nav class="pnav" aria-label="'+t('หัวข้อในนโยบาย','Policy topics')+'">'+anchors+'</nav><div class="topics">'+articles+'<div class="next"><a href="#top">'+icon('left')+t('กลับด้านบน','Back to top')+'</a></div></div></div></div>';
   }
   const html=`<!doctype html>
 <html lang="${lang}">

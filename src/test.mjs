@@ -17,10 +17,21 @@ for(const lang of ['th','en']){
       if(path==='privacy/') {
         assert.equal([...html.matchAll(/<article /g)].length,9);
         assert.match(html,/GitHub Pages/);
+        assert.doesNotMatch(html,/\bdraft\b|ฉบับร่าง|will identify the publisher|เราจะระบุชื่อผู้เผยแพร่/i);
+        const date=lang==='th'?'29 ธันวาคม 2569':'29 December 2026';
+        assert.ok(html.includes('<time datetime="2026-12-29">'+date+'</time>'));
+        for(const block of [html.match(/<dl class="policy-details">([\s\S]*?)<\/dl>/)?.[1],html.match(/<article id="contact"[^>]*>([\s\S]*?)<\/article>/)?.[1]]){
+          assert.match(block,/Theeraparp Realmbuppha/);
+          assert.ok(block.includes('<a href="mailto:teerpap2538@gmail.com">teerpap2538@gmail.com</a>'));
+        }
+        assert.match(html,/Gmail/);
+        assert.match(html,lang==='th'?/ผู้ควบคุมข้อมูลส่วนบุคคล/:/data controller/);
+        assert.ok(html.includes('href="'+(lang==='th'?'../en/privacy/':'../../privacy/')+'"'));
       }
       if(path==='faq/') assert.equal([...html.matchAll(/<details /g)].length,6);
       for(const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
         if(ref.startsWith('#'))assert.ok(html.includes('id="'+ref.slice(1)+'"'),ref);
+        else if(ref.startsWith('mailto:'))assert.equal(ref,'mailto:teerpap2538@gmail.com');
         else if(!ref.startsWith('https:')){
           const resolved=new URL(ref.endsWith('/')?ref+'index.html':ref,page);
           assert.ok(resolved.href.startsWith(site.href),ref);
