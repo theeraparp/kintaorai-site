@@ -1,0 +1,9 @@
+{
+  "name": "kintaorai-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test src/test.mjs"
+  }
+}
