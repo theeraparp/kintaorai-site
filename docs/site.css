@@ -256,15 +256,22 @@ html[data-tone="day"]{color-scheme:light}html[data-tone="dark"]{color-scheme:dar
   .kw .short{display:inline}
   .kw .word{font-size:clamp(18px,4.9cqw,24px);gap:var(--spacing-1)}
   .kw .explore{display:flex;flex-direction:column;padding:0 var(--g);min-height:calc(var(--content) + 4px)}
-  .kw .lead{padding:26px 0 0;text-align:center}
+  .kw .lead{width:100%;padding:26px 0 0;text-align:center}
   .kw .lead h1{font-size:clamp(35px,9.8cqw,52px);margin-top:var(--spacing-4)}
-  .kw .lead .desc{margin:24px auto 22px;max-width:364px;font-size:clamp(15px,3.85cqw,17px)}
+  .kw .lead .em svg{left:1%}
+  .kw .lead .desc{margin:24px auto 22px;max-width:364px;font-size:clamp(15px,3.85cqw,17px);text-wrap:balance}
+  .kw .lead .desc span{display:inline-block}
   .kw .lead .micro{margin-top:15px;justify-content:center}
   .kw .lead .primary{height:50px}
   .kw .showcase{width:min(94%,425px);margin:0 auto;flex:1 0 285px}
-  .kw .disc{width:102%;left:0;top:13%}
-  .kw .phone{width:min(68%,265px);top:8%;left:55%}
-  .kw .float.f3{width:26%;left:-5%}
+  /* Align the phone with the headline and keep the food icons equally far from its center. */
+  .kw .disc{width:100%;left:0;top:13%}
+  .kw .phone{width:min(68%,265px);top:8%;left:50%;transform:translateX(-50%)}
+  .kw .float.f1{width:20%;left:-4%}
+  .kw .float.f2{right:-3%}
+  .kw .float.f3{left:-7%}
+  .kw .sh1{left:3%}
+  .kw .sh2{right:3%}
   .kw .strip{height:95px;gap:var(--spacing-1);padding-inline:3cqw}
   .kw .strip button{flex-direction:column;gap:5px;font-size:clamp(12px,3.7cqw,15px);text-align:center;padding:8px 2px}
   .kw .strip button small{display:none}

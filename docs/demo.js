@@ -373,7 +373,7 @@ export function createDemo(lang, base) {
     ];
     const copy = [
       t(
-        'จดอาหารแต่ละมื้อ แล้วดูแคลอรี สารอาหาร และงบค่าอาหารที่เหลือได้ในที่เดียว',
+        '<span>จดอาหารแต่ละมื้อ แล้วดูแคลอรี สารอาหาร</span> <span>และงบค่าอาหารที่เหลือได้ในที่เดียว</span>',
         'Log your meals and see calories, macros and your remaining food budget at a glance.',
       ),
       t(

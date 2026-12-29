@@ -338,7 +338,7 @@
 .kw .journal-mascot,:root[data-tone=dark] .kw ktr-mascot{background:var(--color-brand-200);border-radius:50%}
 @media (prefers-color-scheme:dark){:root:not([data-tone]) .kw ktr-mascot{background:var(--color-brand-200);border-radius:50%}}
 @container kin (max-width:660px){
-  .kw ktr-mascot.float.f3{width:29%;bottom:4%}
+  .kw ktr-mascot.float.f3{width:26%;bottom:4%}
   .kw .market .till{padding-top:63px}
   .kw ktr-mascot.clerk{height:84px;top:-13px}
 }
