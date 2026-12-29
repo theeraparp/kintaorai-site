@@ -25,659 +25,184 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
   <link rel="apple-touch-icon" href="../../assets/mascot.png">
   <link rel="preload" href="../../assets/anuphan-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <script src="../../theme.js?tour=2"></script>
+  <script src="../../theme.js?tour=3"></script>
   <link rel="stylesheet" href="../../paper.css?v=1">
   <link rel="stylesheet" href="../../site.css?tour=9">
 
 
-  <link rel="stylesheet" href="../../features.css?v=1">
-  <script type="module" src="../../features.js?v=1"></script>
+  <link rel="stylesheet" href="../../features.css?v=2">
+  <script type="module" src="../../features.js?v=2"></script>
 </head>
 <body id="top">
+  <div id="kin-launch" lang="en" class="complete">
+  <nav class="kn-bar" aria-label="Main menu">
+    <div class="kn-in">
+      <a class="kn-logo" href="../../en/"><img src="../../assets/icon.svg" alt=""><span>KinTaoRai</span></a>
+      <div class="kn-nav">
+        <button type="button" class="nav-index" data-do="index" aria-expanded="false" aria-controls="kin-topics"><span>Features</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
+        <a class="nav-locale" href="../../features/" lang="th" hreflang="th" aria-label="ภาษาไทย">ไทย</a>
+        <button type="button" class="nav-tone" id="theme" aria-pressed="false" aria-label="Dark mode"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20.7 14a9 9 0 0 1-10.9-11 9.1 9.1 0 1 0 10.9 11Z"/></svg><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
+        <a class="nav-get" href="../../en/#install">Download</a>
+      </div>
+    </div>
+    <div id="kin-topics" hidden>
+      <label class="kn-find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.25"/><path d="m15.6 15.6 6 6"/></svg><input type="search" autocomplete="off" placeholder="Search features" aria-label="Search features"></label>
+      <div class="kn-links"><a href="#meals" data-do="topic" data-i="0"><span>01</span>Meal diary</a><a href="#search" data-do="topic" data-i="1"><span>02</span>Search &amp; My Foods</a><a href="#scan" data-do="topic" data-i="2"><span>03</span>Barcodes &amp; labels</a><a href="#portions" data-do="topic" data-i="3"><span>04</span>Portions &amp; prices</a><a href="#today" data-do="topic" data-i="4"><span>05</span>Daily balance</a><a href="#budget" data-do="topic" data-i="5"><span>06</span>Budget &amp; currency</a><a href="#goals" data-do="topic" data-i="6"><span>07</span>Profile &amp; goals</a><a href="#recaps" data-do="topic" data-i="7"><span>08</span>Recaps &amp; insights</a><a href="#sharing" data-do="topic" data-i="8"><span>09</span>Create &amp; share</a><a href="#progress" data-do="topic" data-i="9"><span>10</span>Records &amp; badges</a><a href="#widgets" data-do="topic" data-i="10"><span>11</span>Widgets &amp; reminders</a><a href="#data" data-do="topic" data-i="11"><span>12</span>Settings &amp; data</a></div>
+      <p class="not-found" role="status" hidden>No results. Try “budget” or “price”.</p>
+      <div class="kn-other"><a href="../../en/" class="plain">Home</a><a href="../../en/features/" class="plain" aria-current="page">Features</a><a href="../../en/faq/" class="plain">FAQ</a><a href="../../en/privacy/" class="plain">Privacy</a><a href="../../en/#install">Download</a></div>
+    </div>
+  </nav>
+  <section class="kn-stage landing" aria-labelledby="launch-heading">
+    <div class="kn-silk" aria-hidden="true">
+      <svg viewBox="0 0 1600 1050" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="kl-trail" gradientUnits="userSpaceOnUse" x1="180" y1="230" x2="610" y2="932">
+            <stop stop-color="#ffca93"/><stop offset=".16" stop-color="#ff8f5f"/><stop offset=".32" stop-color="#fff6b8"/><stop offset=".51" stop-color="#ff7633"/><stop offset=".77" stop-color="#ff4b42"/><stop offset="1" stop-color="#99003d"/>
+          </linearGradient>
+          <linearGradient id="kl-sunset" gradientUnits="userSpaceOnUse" x1="1190" y1="485" x2="1500" y2="974">
+            <stop stop-color="#ffa598"/><stop offset=".25" stop-color="#ff5654"/><stop offset=".46" stop-color="#fff1b7"/><stop offset=".61" stop-color="#ff8624"/><stop offset=".76" stop-color="#fe3d20"/><stop offset="1" stop-color="#b81544"/>
+          </linearGradient>
+          <radialGradient id="kl-orange" cx=".15" cy=".12" r=".93">
+            <stop stop-color="#fff5bc"/><stop offset=".2" stop-color="#ffbb4d"/><stop offset=".42" stop-color="#ff6b31"/><stop offset=".66" stop-color="#f82131"/><stop offset="1" stop-color="#890742"/>
+          </radialGradient>
+          <radialGradient id="kl-cherry" cx=".7" cy=".52" r=".75">
+            <stop stop-color="#7d074d"/><stop offset=".52" stop-color="#d80037"/><stop offset=".73" stop-color="#ff5247"/><stop offset=".88" stop-color="#ffb279"/><stop offset="1" stop-color="#ffe8ba"/>
+          </radialGradient>
+          <linearGradient id="kl-ray" x1="0" x2=".18" y1=".35" y2=".97"><stop stop-color="#ffedab"/><stop offset=".25" stop-color="#ffb57d"/><stop offset=".62" stop-color="#fd5c4a"/><stop offset=".87" stop-color="#fc3739"/><stop offset="1" stop-color="#c7093f"/></linearGradient>
+          <linearGradient id="kl-white"><stop stop-color="#fff8ed" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity=".75"/><stop offset=".73" stop-color="#ffeeeb" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="kl-aura" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".45" stop-color="#fff2c8" stop-opacity=".25"/><stop offset=".9" stop-color="#ff313a" stop-opacity=".1"/></linearGradient>
+          <linearGradient id="kl-honey" x1="0" y1=".7" x2="1" y2=".45"><stop stop-color="#fa0b4b"/><stop offset=".4" stop-color="#f6231b"/><stop offset=".71" stop-color="#ffb432"/><stop offset=".88" stop-color="#ffd87a"/><stop offset="1" stop-color="#ff6945"/></linearGradient>
+          <filter id="kl-haze" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="46"/></filter>
+          <filter id="kl-frost" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="15"/></filter>
+        </defs>
+        <g filter="url(#kl-haze)" opacity=".85">
+          <path d="M-280 158C203 534 447 709 859 578C1389 411 1624 83 1830 178V1210H-248Z" fill="url(#kl-ray)"/>
+          <path d="M56 1029Q943 899 1730 200L1770 1029Z" fill="url(#kl-sunset)"/>
+        </g>
+        <path d="M-96 196C190 279 315 614 652 665C1033 723 1500 595 1770 716V1140H-150Z" fill="url(#kl-trail)" opacity=".87"/>
+        <path d="M-100 199C190 285 316 620 648 668C1033 723 1500 595 1770 716" stroke="url(#kl-white)" stroke-width="13" fill="none"/>
+        <path d="M-114 198C273 481 224 900 871 884L955 1110H-130Z" fill="url(#kl-orange)"/>
+        <path d="M-40 260C168 428 222 708 530 826C144 777 251 550 -40 457Z" fill="url(#kl-aura)"/>
+        <path d="M-65 310Q75 382 301 666T960 993" fill="none" stroke="#fff0b6" opacity=".62" stroke-width="19" filter="url(#kl-frost)"/>
+        <path d="M1823 135C1422 210 1494 535 1054 656C837 717 253 714 -125 909V1130H1820Z" fill="url(#kl-sunset)"/>
+        <path d="M1753 152C1435 228 1494 535 1054 656C912 700 716 695 444 746" fill="none" stroke="#fffbea" stroke-width="3" opacity=".75"/>
+        <path d="M1760 138C1435 225 1537 524 1253 707C1000 874 491 832 50 1067L1740 1110Z" fill="url(#kl-cherry)"/>
+        <path d="M1717 190C1456 255 1607 691 1157 781C1451 698 1440 427 1717 190" fill="url(#kl-aura)"/>
+        <path d="M1643 275C1434 491 1510 739 1066 775" fill="none" stroke="#ff414e" stroke-width="54" filter="url(#kl-frost)"/>
+        <path d="M-181 501C125 817 315 849 648 866S1334 862 1776 517V1210H-150Z" fill="url(#kl-honey)"/>
+        <path d="M-65 615Q310 999 1003 870T1768 542V1100H-141Z" fill="url(#kl-cherry)"/>
+        <path d="M-145 884C360 578 1056 1193 1769 640V1140H-145Z" fill="url(#kl-sunset)"/>
+      </svg>
+
+    </div>
+    <div class="kn-poster">
+      <div class="kn-intro">
+        <h1 id="launch-heading"><span>Every bite.</span> <em>Every baht.</em></h1>
+        <p>Log a meal. See the calories, macros and cost together.</p>
+        <div class="kn-actions">
+          <button class="kn-watch" data-do="watch" type="button"><svg viewBox="0 0 24 24"><path d="M6 4c0-1 1-1.7 2-1.1l13 8c.8.5.8 1.7 0 2.2L8 21c-1 .6-2-.1-2-1.1Z" fill="currentColor" stroke="none"/></svg><span>Watch highlights</span></button>
+          <a class="kn-jump" href="#all-features"><span>All features</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></a>
+        </div>
+      </div>
+      <div class="kn-runway"><div class="kn-phone flank flank-a"><button class="kn-device" type="button" data-do="shot" data-key="browse" aria-label="Enlarge · Browse categories"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/browse-en-dark.webp"><img src="../../assets/screens/browse-en-day.webp" width="780" height="1828" fetchpriority="high" decoding="async" alt="Browse categories"></picture></span></span></button></div><div class="kn-phone mid"><button class="kn-device" type="button" data-do="shot" data-key="diary" aria-label="Enlarge · Today’s diary"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/diary-en-dark.webp"><img src="../../assets/screens/diary-en-day.webp" width="780" height="1828" fetchpriority="high" decoding="async" alt="Today’s diary"></picture></span></span></button></div><div class="kn-phone flank flank-b"><button class="kn-device" type="button" data-do="shot" data-key="sticker" aria-label="Enlarge · Mascot sticker"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/sticker-en-dark.webp"><img src="../../assets/screens/sticker-en-day.webp" width="780" height="1828" fetchpriority="high" decoding="async" alt="Mascot sticker"></picture></span></span></button></div></div>
+    </div>
+    <div class="kn-presentation" role="group" hidden>
+      <button type="button" class="kn-exit" data-do="end" aria-label="Close highlights"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <div class="kn-scene"></div>
+      <div class="kn-transport">
+        <button type="button" data-do="toggle"></button><div class="kn-track"></div>
+        <button type="button" data-do="forward"><svg viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <main class="kn-body" id="all-features"><section class="kn-group"><div class="kn-sequence"><h2>Log a meal. <em>Your way.</em></h2><div class="kn-grid"><article id="kl-part-1" data-item="1" class="kn-piece lead"><div class="kn-words"><div class="kn-caption">Search &amp; My Foods</div><h3 class="kn-title">Find a dish in Thai or English</h3><p>Search for “กะเพรา” or “pad kra pao” and pick the chicken, pork or beef version. Both languages work offline.</p><a href="#search" class="kn-read" data-do="topic" data-i="1">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><button class="kn-device" type="button" data-do="shot" data-key="lookup" aria-label="Enlarge · Search for pad kra pao"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/lookup-en-dark.webp"><img src="../../assets/screens/lookup-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Search for pad kra pao"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="1" aria-label="Explore · Search &amp; My Foods"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article><article id="kl-part-0" data-item="0" class="kn-piece minor"><div class="kn-words"><div class="kn-caption">Meal diary</div><h3 class="kn-title">Log a meal or plan one ahead</h3><p>Keep photos and prices with each meal, repeat a favorite or plan a few days ahead.</p><a href="#meals" class="kn-read" data-do="topic" data-i="0">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><button class="kn-device" type="button" data-do="shot" data-key="diary" aria-label="Enlarge · Today’s diary"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/diary-en-dark.webp"><img src="../../assets/screens/diary-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Today’s diary"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="0" aria-label="Explore · Meal diary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article><article id="kl-part-2" data-item="2" class="kn-piece minor"><div class="kn-words"><div class="kn-caption">Barcodes &amp; labels</div><h3 class="kn-title">Scan the barcode, then the label if needed</h3><p>Missing nutrition details? Turn the pack around. The camera reads the label and pauses so you can check the numbers.</p><a href="#scan" class="kn-read" data-do="topic" data-i="2">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><button class="kn-device" type="button" data-do="shot" data-key="read" aria-label="Enlarge · Label scan complete"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/read-en-dark.webp"><img src="../../assets/screens/read-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Label scan complete"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="2" aria-label="Explore · Barcodes &amp; labels"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article></div></div></section><section class="kn-group"><div class="kn-sequence"><h2>A closer look <em>at what’s left.</em></h2><div class="kn-grid"><article id="kl-part-5" data-item="5" class="kn-piece lead"><div class="kn-words"><div class="kn-caption">Budget &amp; currency</div><h3 class="kn-title">Make your budget fit your week</h3><p>Set different budgets for weekdays and weekends. Move a little to tomorrow or see which day cost the most.</p><a href="#budget" class="kn-read" data-do="topic" data-i="5">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><div class="kn-graph"><button class="kn-device" type="button" data-do="shot" data-key="history" aria-label="Enlarge · Spending history"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/history-en-dark.webp"><img src="../../assets/screens/history-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Spending history"></picture></span></span></button><button class="kn-magnify" type="button" data-do="shot" data-key="history" aria-label="Enlarge · Spending history" style="aspect-ratio:0.916/0.7921333333333335;--lens-width:109.17030567685589%;--lens-y:-71.30177514792898%;--lens-x:-4.585152838427947%"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/history-en-dark.webp"><img src="../../assets/screens/history-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Spending history"></picture></button></div></div><button type="button" class="kn-open" data-do="topic" data-i="5" aria-label="Explore · Budget &amp; currency"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article><article id="kl-part-3" data-item="3" class="kn-piece minor"><div class="kn-words"><div class="kn-caption">Portions &amp; prices</div><h3 class="kn-title">Bought the whole pack? Log just your share</h3><p>Half a glass, a plate or exactly 45 grams. Slide the ruler or type the amount you ate.</p><a href="#portions" class="kn-read" data-do="topic" data-i="3">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><button class="kn-device" type="button" data-do="shot" data-key="pack" aria-label="Enlarge · Part of a pack"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/pack-en-dark.webp"><img src="../../assets/screens/pack-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Part of a pack"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="3" aria-label="Explore · Portions &amp; prices"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article><article id="kl-part-4" data-item="4" class="kn-piece minor"><div class="kn-words"><div class="kn-caption">Daily balance</div><h3 class="kn-title">See what’s left for today</h3><p>See your remaining calories and budget at the top, even as you scroll back through meals.</p><a href="#today" class="kn-read" data-do="topic" data-i="4">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><button class="kn-device" type="button" data-do="shot" data-key="home" aria-label="Enlarge · Today’s balance"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/home-en-dark.webp"><img src="../../assets/screens/home-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Today’s balance"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="4" aria-label="Explore · Daily balance"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article></div></div></section><section class="kn-group"><div class="kn-sequence"><h2>See your habits <em>take shape.</em></h2><div class="kn-grid"><article id="kl-part-8" data-item="8" class="kn-piece lead"><div class="kn-words"><div class="kn-caption">Create &amp; share</div><h3 class="kn-title">Turn your meal diary into a picture</h3><p>Lay your numbers over a favorite meal photo or make a transparent sticker. You choose whether to include the price.</p><a href="#sharing" class="kn-read" data-do="topic" data-i="8">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><div class="kn-sides first"><button class="kn-device" type="button" data-do="shot" data-key="timeline" aria-label="Enlarge · Meal timeline"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/timeline-en-dark.webp"><img src="../../assets/screens/timeline-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Meal timeline"></picture></span></span></button></div><div class="kn-sides last"><button class="kn-device" type="button" data-do="shot" data-key="rings" aria-label="Enlarge · Progress rings"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/rings-en-dark.webp"><img src="../../assets/screens/rings-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Progress rings"></picture></span></span></button></div><button class="kn-device" type="button" data-do="shot" data-key="sticker" aria-label="Enlarge · Mascot sticker"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/sticker-en-dark.webp"><img src="../../assets/screens/sticker-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Mascot sticker"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="8" aria-label="Explore · Create &amp; share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article><article id="kl-part-6" data-item="6" class="kn-piece minor"><div class="kn-words"><div class="kn-caption">Profile &amp; goals</div><h3 class="kn-title">Choose what you want to track</h3><p>Start with an estimate, enter your own numbers or just keep an eye on spending.</p><a href="#goals" class="kn-read" data-do="topic" data-i="6">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><button class="kn-device" type="button" data-do="shot" data-key="target" aria-label="Enlarge · Starting goal"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/target-en-dark.webp"><img src="../../assets/screens/target-en-day.webp" width="780" height="1834" loading="lazy" decoding="async" alt="Starting goal"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="6" aria-label="Explore · Profile &amp; goals"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article><article id="kl-part-7" data-item="7" class="kn-piece minor"><div class="kn-words"><div class="kn-caption">Recaps &amp; insights</div><h3 class="kn-title">Look back at a day, a week or a month</h3><p>See what you usually spend on lunch and which meals gave you the most protein for your money.</p><a href="#recaps" class="kn-read" data-do="topic" data-i="7">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><button class="kn-device" type="button" data-do="shot" data-key="insights" aria-label="Enlarge · Recaps and discoveries"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/insights-en-dark.webp"><img src="../../assets/screens/insights-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Recaps and discoveries"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="7" aria-label="Explore · Recaps &amp; insights"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article></div></div></section><section class="kn-group"><div class="kn-sequence"><h2>Your diary. <em>On your phone.</em></h2><div class="kn-grid"><article id="kl-part-10" data-item="10" class="kn-piece lead"><div class="kn-words"><div class="kn-caption">Widgets &amp; reminders</div><h3 class="kn-title">Log from your Android home screen</h3><p>Check your balance with Today. Use Quick Log to add a usual food or scan a barcode from your home screen.</p><a href="#widgets" class="kn-read" data-do="topic" data-i="10">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><div class="kn-pair"><button class="kn-widget" type="button" data-do="shot" data-key="today" aria-label="Enlarge · Today widget"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/today-en-dark.png"><img src="../../assets/today-en-day.png" width="704" height="370" loading="lazy" decoding="async" alt="Today widget"></picture></button><button class="kn-widget" type="button" data-do="shot" data-key="quick" aria-label="Enlarge · Quick Log widget"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/quick-en-dark.png"><img src="../../assets/quick-en-day.png" width="704" height="370" loading="lazy" decoding="async" alt="Quick Log widget"></picture></button></div></div><button type="button" class="kn-open" data-do="topic" data-i="10" aria-label="Explore · Widgets &amp; reminders"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article><article id="kl-part-9" data-item="9" class="kn-piece minor"><div class="kn-words"><div class="kn-caption">Records &amp; badges</div><h3 class="kn-title">See the meals behind your milestones</h3><p>Revisit a logging streak, celebrate a personal best and collect 30 achievements.</p><a href="#progress" class="kn-read" data-do="topic" data-i="9">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><button class="kn-device" type="button" data-do="shot" data-key="badges" aria-label="Enlarge · Unlocked badges"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/badges-en-dark.webp"><img src="../../assets/screens/badges-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Unlocked badges"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="9" aria-label="Explore · Records &amp; badges"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article><article id="kl-part-11" data-item="11" class="kn-piece minor"><div class="kn-words"><div class="kn-caption">Settings &amp; data</div><h3 class="kn-title">Keep your diary when you change phones</h3><p>Log without an account. Back up your diary before switching phones or export your meals as a spreadsheet.</p><a href="#data" class="kn-read" data-do="topic" data-i="11">Learn more<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></a></div><div class="kn-exhibit"><button class="kn-device" type="button" data-do="shot" data-key="backup" aria-label="Enlarge · Data and backup"><span class="kn-key"></span><span class="kn-rim"><span class="kn-frame"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/backup-en-dark.webp"><img src="../../assets/screens/backup-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Data and backup"></picture></span></span></button></div><button type="button" class="kn-open" data-do="topic" data-i="11" aria-label="Explore · Settings &amp; data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></article></div></div></section></main>
+  <div class="kn-library"><article class="guide-chapter" id="meals" data-tags="breakfast lunch dinner snack repeat photo camera มื้อเช้า มื้อกลางวัน มื้อเย็น ของว่าง ถ่ายรูป" data-name="Meal diary" data-cover="diary">
+    <h2>Log a meal or plan one ahead</h2>
+    <div class="guide-copy"><section><h3>Start with what you ate</h3><p>Tap + and choose breakfast, lunch, dinner or a snack. Pick the date and time, add several foods together, then check the calories, macros and total price before saving.</p></section><section><h3>Repeat a favorite</h3><p>Start with a recent meal or food. Reuse the last amount and a compatible price, then adjust what changed. Had half the rice today? Change just that item.</p></section><section><h3>Start with a photo</h3><p>Take a picture or attach several from your gallery. Use them as a reference while you choose the foods and amounts yourself. Swipe between photos, press and hold for a full-screen view, or remove a photo and keep the meal.</p></section><section><h3>Fix a saved meal</h3><p>Open a meal from Home or the daily recap. If you logged lunch twice, pick the time you want. Add or remove foods, change the price, portion, time or meal, or delete the entry.</p></section><section><h3>Plan several days at once</h3><p>Choose several dates for the same meal. When the day comes, check what you actually ate and confirm it. Planned meals stay out of your logged totals until then.</p></section></div>
+    <div class="guide-more"><a class="kn-demo-link" href="../../en/#kw-lunch">Try logging lunch</a></div>
+    <div class="guide-images"><a href="../../assets/screens/diary-en-day.webp" data-screen-key="diary"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/diary-en-dark.webp"><img src="../../assets/screens/diary-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Today’s diary"></picture></a><a href="../../assets/screens/review-en-day.webp" data-screen-key="review"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/review-en-dark.webp"><img src="../../assets/screens/review-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Review a meal"></picture></a><a href="../../assets/screens/photos-en-day.webp" data-screen-key="photos"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/photos-en-dark.webp"><img src="../../assets/screens/photos-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Meal photos"></picture></a><a href="../../assets/screens/details-en-day.webp" data-screen-key="details"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/details-en-dark.webp"><img src="../../assets/screens/details-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Breakfast details"></picture></a><a href="../../assets/screens/plan-en-day.webp" data-screen-key="plan"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/plan-en-dark.webp"><img src="../../assets/screens/plan-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="A planned meal"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="search" data-tags="catalog catalogue offline category database Thai search กะเพรา ฐานข้อมูล ออฟไลน์ หมวดหมู่" data-name="Search &amp; My Foods" data-cover="lookup">
+    <h2>Find a dish in Thai or English</h2>
+    <div class="guide-copy"><section><h3>Look up the right version</h3><p>Try “กะเพรา” or “pad kra pao” and choose chicken, minced pork, crispy pork, beef or shrimp. Search in either language without changing the menus. Tap View all for more matches.</p></section><section><h3>Browse the offline catalog</h3><p>Browse 7,410 foods in 15 categories, including 2,047 Thai recipes. Pixel illustrations help distinguish similar dishes. Recipe nutrition is an estimate and can vary with ingredients and preparation.</p></section><section><h3>Search your own diary</h3><p>Look for a food or a date. Type “yesterday” to find earlier meals, or pick directly from recent foods and meals.</p></section><section><h3>Keep your own foods</h3><p>If a food is missing, give it a name, choose what the nutrition values refer to and enter the numbers. Save it in My Foods alongside products you’ve checked against a label.</p></section></div>
+    <div class="guide-more"><a class="kn-demo-link" href="../../en/#kw-lookup">Search for pad kra pao</a></div>
+    <div class="guide-images"><a href="../../assets/screens/lookup-en-day.webp" data-screen-key="lookup"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/lookup-en-dark.webp"><img src="../../assets/screens/lookup-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Search for pad kra pao"></picture></a><a href="../../assets/screens/browse-en-day.webp" data-screen-key="browse"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/browse-en-dark.webp"><img src="../../assets/screens/browse-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Browse categories"></picture></a><a href="../../assets/screens/recent-en-day.webp" data-screen-key="recent"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/recent-en-dark.webp"><img src="../../assets/screens/recent-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Recent foods and meals"></picture></a><a href="../../assets/screens/identify-en-day.webp" data-screen-key="identify"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/identify-en-dark.webp"><img src="../../assets/screens/identify-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Match food to a photo"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="scan" data-tags="scan scanner barcode EAN UPC OCR camera nutrition facts package product chart สแกน กล้อง ตารางโภชนาการ อ่านฉลาก" data-name="Barcodes &amp; labels" data-cover="read">
+    <h2>Scan the barcode, then the label if needed</h2>
+    <div class="guide-copy"><section><h3>Start with a product code</h3><p>Scan an EAN or UPC barcode from Search or Add food, or type the code. The app checks saved products and 8,984 packaged products from Open Food Facts for Thailand, right on your phone. If the details are complete, go straight to quantity and price.</p></section><section><h3>Turn the package around</h3><p>If details are missing, turn the package to show the nutrition panel. The app keeps the information it has and reads Thai or English text on your phone. You can also skip the barcode or use a label photo from your gallery.</p></section><section><h3>Check the numbers as they appear</h3><p>Stop after the first reading to fill in the rest yourself. Once the scanner has the serving reference, calories, protein, carbs and fat, it freezes the image. You can put the package down without losing the numbers.</p></section><section><h3>Check which column you’re reading</h3><p>Move around a curved label for another view. Compare competing readings with the photo and choose the right column, such as per serving, per 100 g or per 100 ml. Correct any value before confirming.</p></section><section><h3>Use once or remember it</h3><p>If several products match, check the name and pack size. For an unknown code, name a new product or link an existing food. Use it once or save it to My Foods. When a recipe changes, you can keep earlier meals as logged or review which matching entries to update.</p></section><section><h3>Scan the next item</h3><p>Keep adding products to the same meal. If you’re interrupted, return to an unfinished scan within 24 hours.</p></section></div>
+    <div class="guide-more"><a class="kn-demo-link" href="../../en/#kw-camera">Try the scanner demo</a></div>
+    <div class="guide-images"><a href="../../assets/screens/read-en-day.webp" data-screen-key="read"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/read-en-dark.webp"><img src="../../assets/screens/read-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Label scan complete"></picture></a><a href="../../assets/screens/found-en-day.webp" data-screen-key="found"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/found-en-dark.webp"><img src="../../assets/screens/found-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Barcode match"></picture></a><a href="../../assets/screens/check-en-day.webp" data-screen-key="check"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/check-en-dark.webp"><img src="../../assets/screens/check-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Check nutrition facts"></picture></a><a href="../../assets/screens/compare-en-day.webp" data-screen-key="compare"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/compare-en-dark.webp"><img src="../../assets/screens/compare-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Two possible readings"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="portions" data-tags="portion grams ml unit servings packs discount free price น้ำหนัก กรัม หน่วย จาน ขวด โปรโมชั่น" data-name="Portions &amp; prices" data-cover="pack">
+    <h2>Bought the whole pack? Log just your share</h2>
+    <div class="guide-copy"><section><h3>Slide or type an exact amount</h3><p>Use grams or milliliters, or pick a unit that fits the food, like a plate, bowl, egg, glass, bottle or pack. Slide the ruler in that unit or type 0.5 for half. Calories, macros and cost update together.</p></section><section><h3>Use your own bowl or glass</h3><p>Save how many grams fit on your plate or how many milliliters your glass holds. For packaged foods, open product details to check the full pack size against a single serving.</p></section><section><h3>Leave unknown prices blank</h3><p>Enter the price per item or for the amount eaten. The currency comes from Settings. Leave the price blank if you don’t know it. Enter 0 for something free. You can see when a meal total is missing prices.</p></section><section><h3>Split a multipack or promotion</h3><p>Enter what you paid, how many items you received including any extras, and the size of each. Next time you can reuse a recent price for a matching pack size or enter a new one. Calculations keep fractions even when the display rounds the price.</p></section></div>
+    <div class="guide-more"><a class="kn-demo-link" href="../../en/#kw-measure">Try changing a portion</a></div>
+    <div class="guide-images"><a href="../../assets/screens/pack-en-day.webp" data-screen-key="pack"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/pack-en-dark.webp"><img src="../../assets/screens/pack-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Part of a pack"></picture></a><a href="../../assets/screens/dish-en-day.webp" data-screen-key="dish"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/dish-en-dark.webp"><img src="../../assets/screens/dish-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="One plate of noodles"></picture></a><a href="../../assets/screens/glass-en-day.webp" data-screen-key="glass"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/glass-en-dark.webp"><img src="../../assets/screens/glass-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Set the glass size"></picture></a><a href="../../assets/screens/egg-en-day.webp" data-screen-key="egg"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/egg-en-dark.webp"><img src="../../assets/screens/egg-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Change the egg count"></picture></a><a href="../../assets/screens/coffee-en-day.webp" data-screen-key="coffee"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/coffee-en-dark.webp"><img src="../../assets/screens/coffee-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Part of a glass"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="today" data-tags="home balance calories macros protein carbs fat progress calendar หน้าแรก ปฏิทิน สารอาหาร ค่าใช้จ่าย" data-name="Daily balance" data-cover="home">
+    <h2>See what’s left for today</h2>
+    <div class="guide-copy"><section><h3>Read your balance at a glance</h3><p>Home shows your remaining calories and budget, or how far you’ve gone over. With no target, you still see your totals. Scroll through your meals and a compact summary stays in view.</p></section><section><h3>See where the calories came from</h3><p>Tap the calorie total to see a breakdown by meal or by protein, carbs and fat. Compare grams with your goals and see cost per gram when the relevant nutrition and price data are available.</p></section><section><h3>Move between dates</h3><p>Tap the date to revisit a day, plan ahead or return to today. Home suggests a next meal based on the time and what you’ve logged. Choose another meal whenever you like.</p></section></div>
+
+    <div class="guide-images"><a href="../../assets/screens/home-en-day.webp" data-screen-key="home"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/home-en-dark.webp"><img src="../../assets/screens/home-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Today’s balance"></picture></a><a href="../../assets/screens/breakdown-en-day.webp" data-screen-key="breakdown"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/breakdown-en-dark.webp"><img src="../../assets/screens/breakdown-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Calories by macro"></picture></a><a href="../../assets/screens/date-en-day.webp" data-screen-key="date"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/date-en-dark.webp"><img src="../../assets/screens/date-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Pick a date"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="budget" data-tags="money cost budget carryover transfer exchange rate THB USD history บาท เงิน ย้ายงบ ยกยอด อัตราแลกเปลี่ยน" data-name="Budget &amp; currency" data-cover="history">
+    <h2>Make your budget fit your week</h2>
+    <div class="guide-copy"><section><h3>Give weekends a different budget</h3><p>Use one daily amount, split weekdays and weekends, or set a different amount for each day of the week. Choose no limit to track spending alone. A zero budget means you plan to spend nothing that day.</p></section><section><h3>Move money between days</h3><p>Tap the budget on Home to change one date without changing your weekly routine. Preview a transfer between eligible dates in the same currency, or turn on automatic carryover to move unused budget to tomorrow.</p></section><section><h3>Trace a change in spending</h3><p>Choose a time period in spending history. Check weekly or monthly trends, averages and your highest-spending day. Open individual meals to see which prices are still missing.</p></section><section><h3>Change currency when you travel</h3><p>Choose from 155 currencies for new entries in Settings. Keep earlier amounts in their original currencies or preview a conversion and your new budget. Use a cached rate or type one offline. Fetching a fresh rate needs internet access. Records and exports keep the original values.</p></section></div>
+
+    <div class="guide-images"><a href="../../assets/screens/history-en-day.webp" data-screen-key="history"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/history-en-dark.webp"><img src="../../assets/screens/history-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Spending history"></picture></a><a href="../../assets/screens/daily-en-day.webp" data-screen-key="daily"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/daily-en-dark.webp"><img src="../../assets/screens/daily-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Daily budget"></picture></a><a href="../../assets/screens/transfer-en-day.webp" data-screen-key="transfer"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/transfer-en-dark.webp"><img src="../../assets/screens/transfer-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Move money between days"></picture></a><a href="../../assets/screens/carry-en-day.webp" data-screen-key="carry"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/carry-en-dark.webp"><img src="../../assets/screens/carry-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Automatic carryover"></picture></a><a href="../../assets/screens/currency-en-day.webp" data-screen-key="currency"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/currency-en-dark.webp"><img src="../../assets/screens/currency-en-day.webp" width="780" height="1834" loading="lazy" decoding="async" alt="Choose a currency"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="goals" data-tags="profile onboarding target calories estimate percentage macro weight measurements โปรไฟล์ น้ำหนัก เปอร์เซ็นต์ คำนวณ เป้าหมาย" data-name="Profile &amp; goals" data-cover="target">
+    <h2>Choose what you want to track</h2>
+    <div class="guide-copy"><section><h3>Start with as much detail as you like</h3><p>Set up a local profile without signing up. Add a name, crop a picture and write a short bio. Choose guided estimates, enter your own targets, set just a budget or skip goals entirely. Replay the first-meal tour from Profile.</p></section><section><h3>Tell the app about your routine</h3><p>Choose fat loss, weight maintenance, muscle gain, building muscle while losing fat, or general health. Pick an activity level and add your strength-training routine. A target weight is optional.</p></section><section><h3>Adjust the starting estimate</h3><p>Eligible adults aged 19–64 can estimate calories alone or include macros. The estimate starts with the calories to maintain your weight. Slide, type a different amount or reset the estimate. Choosing a target weight doesn’t automatically change your calories.</p></section><section><h3>Choose percentages or grams</h3><p>Use personalized macros, pick Balanced, High protein, Lower carb or Endurance, or set custom percentages and preview the grams. In manual mode, set individual gram targets and leave others blank.</p></section><section><h3>Review before changing your goals</h3><p>Use metric or imperial units and type or slide to set height and weight. Body fat is optional. Pause setup and compare the draft with your current goals later. Update or remove personal details from Profile, and choose whether to recalculate after a change.</p></section></div>
+
+    <div class="guide-images"><a href="../../assets/screens/target-en-day.webp" data-screen-key="target"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/target-en-dark.webp"><img src="../../assets/screens/target-en-day.webp" width="780" height="1834" loading="lazy" decoding="async" alt="Starting goal"></picture></a><a href="../../assets/screens/activity-en-day.webp" data-screen-key="activity"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/activity-en-dark.webp"><img src="../../assets/screens/activity-en-day.webp" width="780" height="1834" loading="lazy" decoding="async" alt="Weekly activity"></picture></a><a href="../../assets/screens/macros-en-day.webp" data-screen-key="macros"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/macros-en-dark.webp"><img src="../../assets/screens/macros-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Macro percentages"></picture></a><a href="../../assets/screens/profile-en-day.webp" data-screen-key="profile"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/profile-en-dark.webp"><img src="../../assets/screens/profile-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Goals in your profile"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="recaps" data-tags="recap daily weekly monthly history report protein cost meals spending trend สรุป ประวัติ รายสัปดาห์ รายเดือน แนวโน้ม โปรตีน" data-name="Recaps &amp; insights" data-cover="insights">
+    <h2>Look back at a day, a week or a month</h2>
+    <div class="guide-copy"><section><h3>Open a daily receipt</h3><p>Review meals, nutrition, spending and incomplete prices for a day. Tap a meal to inspect it or edit the original entry from a live recap. Pick an earlier date to revisit it.</p></section><section><h3>Compare longer periods</h3><p>Review weekly totals and averages for days you logged. The monthly calendar also shows days without entries. Save a dated snapshot to revisit or share later. Removing a saved copy leaves your diary intact.</p></section><section><h3>Compare the cost of protein</h3><p>Protein on a Budget compares meals with known protein and complete prices in the same currency. Open the comparison to see the entries behind it.</p></section><section><h3>Spot your habits</h3><p>As you log more meals, look for frequent foods, combinations you order together, average lunch prices and the share of spending that goes toward dinner. What appears depends on your entries.</p></section></div>
+
+    <div class="guide-images"><a href="../../assets/screens/insights-en-day.webp" data-screen-key="insights"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/insights-en-dark.webp"><img src="../../assets/screens/insights-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Recaps and discoveries"></picture></a><a href="../../assets/screens/day-en-day.webp" data-screen-key="day"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/day-en-dark.webp"><img src="../../assets/screens/day-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Daily recap"></picture></a><a href="../../assets/screens/cost-en-day.webp" data-screen-key="cost"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/cost-en-dark.webp"><img src="../../assets/screens/cost-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Lunch price history"></picture></a><a href="../../assets/screens/saved-en-day.webp" data-screen-key="saved"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/saved-en-dark.webp"><img src="../../assets/screens/saved-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Saved recaps"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="sharing" data-tags="photo collage instagram stories LINE share image export png sticker mascot รูปภาพ แชร์ สติกเกอร์ มาสคอต" data-name="Create &amp; share" data-cover="sticker">
+    <h2>Turn your meal diary into a picture</h2>
+    <div class="guide-copy"><section><h3>Pick up to eight photos</h3><p>Open a recap and choose Share. Use meal photos from that period, take a new one or pick from your gallery. Drag the stats to a clear spot, pinch to resize and undo a change if you need to.</p></section><section><h3>Choose what to highlight</h3><p>For a day, choose a meal timeline, mini receipt, daily stats, progress rings or a mascot sticker. Show a week as bars or seven individual days, and a month as a calendar or dots. Weekly and monthly receipts work well for totals.</p></section><section><h3>Decide which details to share</h3><p>Pick light or dark lettering, add the mascot or hide spending where the layout allows it. Export a transparent PNG to put the lettering and graphics over your own background.</p></section><section><h3>Save a copy or send it to friends</h3><p>Save the finished image to your phone. To share it, choose an available app such as LINE or Instagram Stories from Android’s sharing options. You decide when to post.</p></section></div>
+    <div class="guide-more"><a class="kn-demo-link" href="../../en/#kw-recaps">Try the recap demo</a></div>
+    <div class="guide-images"><a href="../../assets/screens/sticker-en-day.webp" data-screen-key="sticker"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/sticker-en-dark.webp"><img src="../../assets/screens/sticker-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Mascot sticker"></picture></a><a href="../../assets/screens/timeline-en-day.webp" data-screen-key="timeline"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/timeline-en-dark.webp"><img src="../../assets/screens/timeline-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Meal timeline"></picture></a><a href="../../assets/screens/rings-en-day.webp" data-screen-key="rings"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/rings-en-dark.webp"><img src="../../assets/screens/rings-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Progress rings"></picture></a><a href="../../assets/screens/weekly-en-day.webp" data-screen-key="weekly"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/weekly-en-dark.webp"><img src="../../assets/screens/weekly-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Weekly receipt"></picture></a><a href="../../assets/screens/calendar-en-day.webp" data-screen-key="calendar"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/calendar-en-dark.webp"><img src="../../assets/screens/calendar-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Monthly calendar"></picture></a><a href="../../assets/screens/arrange-en-day.webp" data-screen-key="arrange"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/arrange-en-dark.webp"><img src="../../assets/screens/arrange-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Pick photos to share"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="progress" data-tags="badges achievements records progress streaks personal best trophy profile สถิติ รางวัล เหรียญ ต่อเนื่อง โปรไฟล์" data-name="Records &amp; badges" data-cover="badges">
+    <h2>See the meals behind your milestones</h2>
+    <div class="guide-copy"><section><h3>Check your progress</h3><p>Open Progress in your profile to see the days and meals you’ve logged, the different foods you’ve tried and the photos you’ve kept. Check your longest streak in personal records.</p></section><section><h3>Find a highlight from your diary</h3><p>Your daily highlight comes from 60 possible records, depending on what you’ve logged. It stays in place while you read. A new personal best gets priority on your next visit.</p></section><section><h3>Revisit a personal best</h3><p>Which lunch gave you the most protein? Open that record to find the date and meal behind it. You can also turn a record or discovery into a shareable image.</p></section><section><h3>Collect 30 achievements</h3><p>See your progress, the date you earned each badge and its mascot animation. Eight badges stay secret until you tap to reveal them. Revisit an earned badge in your profile to save or share its card.</p></section></div>
+
+    <div class="guide-images"><a href="../../assets/screens/badges-en-day.webp" data-screen-key="badges"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/badges-en-dark.webp"><img src="../../assets/screens/badges-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Unlocked badges"></picture></a><a href="../../assets/screens/first-en-day.webp" data-screen-key="first"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/first-en-dark.webp"><img src="../../assets/screens/first-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="First Bite badge"></picture></a><a href="../../assets/screens/streak-en-day.webp" data-screen-key="streak"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/streak-en-dark.webp"><img src="../../assets/screens/streak-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Logging streak"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="widgets" data-tags="widgets quick log shortcuts alarm alerts notification reminders วิดเจ็ต เตือน แจ้งเตือน ทางลัด" data-name="Widgets &amp; reminders" data-cover="today">
+    <h2>Log from your Android home screen</h2>
+    <div class="guide-copy"><section><h3>Glance at Today</h3><p>Long-press an empty spot on your home screen, open Widgets and look for KinTaoRai. Today shows calories, budget and macros. Tap the meal button to start logging.</p></section><section><h3>Start with Quick Log</h3><p>Pick a usual food or jump straight to scanning, search, a photo or a repeat meal. Both widgets start at 4 × 2 and adapt as you resize them. Smaller layouts show fewer shortcuts.</p></section><section><h3>Set reminders around your day</h3><p>Choose different days and times for breakfast, lunch, dinner and snacks. Tap a current reminder to log that meal. Pause reminders without losing your schedule.</p></section><section><h3>Know when a recap is ready</h3><p>Choose a local time for recap alerts. Weekly recaps are due on Sunday and monthly ones on the last day of the month. An orange dot marks unread recaps and discoveries even if you turn off phone alerts.</p></section></div>
+
+    <div class="guide-images"><a href="../../assets/today-en-day.png" data-screen-key="today"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/today-en-dark.png"><img src="../../assets/today-en-day.png" width="704" height="370" loading="lazy" decoding="async" alt="Today widget"></picture></a><a href="../../assets/quick-en-day.png" data-screen-key="quick"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/quick-en-dark.png"><img src="../../assets/quick-en-day.png" width="704" height="370" loading="lazy" decoding="async" alt="Quick Log widget"></picture></a><a href="../../assets/screens/reminders-en-day.webp" data-screen-key="reminders"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/reminders-en-dark.webp"><img src="../../assets/screens/reminders-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Meal reminders"></picture></a><a href="../../assets/screens/alerts-en-day.webp" data-screen-key="alerts"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/alerts-en-dark.webp"><img src="../../assets/screens/alerts-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Recap schedule"></picture></a></div>
+  </article>
+<article class="guide-chapter" id="data" data-tags="backup storage restore privacy export csv zip spreadsheet offline transfer language dark mode ข้อมูลส่วนตัว สำรอง กู้คืน ส่งออก ภาษา โหมดมืด ออฟไลน์" data-name="Settings &amp; data" data-cover="backup">
+    <h2>Keep your diary when you change phones</h2>
+    <div class="guide-copy"><section><h3>Make the app yours</h3><p>Switch between Thai and English during setup or in Settings. Choose light, dark or your device theme. The app respects your system’s reduced motion preference.</p></section><section><h3>Keep logging offline</h3><p>Your diary and photos stay on your phone. Search, barcode lookup and label reading work on the device without an account. Open About to see food sources, check your app version or save a copy of the barcode database.</p></section><section><h3>Make a backup before you switch</h3><p>In Settings, open Data &amp; backup. Review the contents and save a ZIP with meals, photos, profile, goals, custom foods and settings. Keep it somewhere private. The file has no password.</p></section><section><h3>Check before you restore</h3><p>Move the ZIP to your new phone and open it during setup or in Settings. Review what will change. Restoring replaces the diary on that device, so back it up first if you want to keep it.</p></section><section><h3>Open your meals in a spreadsheet</h3><p>Export all dates or a date range as a ZIP containing separate CSV files for meals and individual foods. They leave out photos and profile details. Use the backup ZIP to restore the app.</p></section><section><h3>Remove your data</h3><p>Clear app data in Android settings to erase the local diary. If you also want to remove saved images, exports or backup files, delete those copies separately.</p></section></div>
+    <div class="guide-more"><a class="kn-demo-link" href="../../en/privacy/">Read the privacy policy</a></div>
+    <div class="guide-images"><a href="../../assets/screens/backup-en-day.webp" data-screen-key="backup"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/backup-en-dark.webp"><img src="../../assets/screens/backup-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Data and backup"></picture></a><a href="../../assets/screens/zip-en-day.webp" data-screen-key="zip"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/zip-en-dark.webp"><img src="../../assets/screens/zip-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Inside a backup"></picture></a><a href="../../assets/screens/restore-en-day.webp" data-screen-key="restore"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/restore-en-dark.webp"><img src="../../assets/screens/restore-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Review before restoring"></picture></a><a href="../../assets/screens/csv-en-day.webp" data-screen-key="csv"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/csv-en-dark.webp"><img src="../../assets/screens/csv-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Export a spreadsheet"></picture></a><a href="../../assets/screens/appearance-en-day.webp" data-screen-key="appearance"><picture data-screen><source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/appearance-en-dark.webp"><img src="../../assets/screens/appearance-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Appearance settings"></picture></a></div>
+  </article></div>
+  <div class="kn-end">
+   <strong><span>Ready for</span> <span class="kn-closer">your first meal?</span></strong>
+   <div><a href="../../en/#kw-lunch">Try the lunch demo</a>
+   <a href="../../en/#install">How to install on Android</a></div>
+   <p>Android screens and widgets show sample data from different days.</p>
+  </div>
+  <dialog class="kn-popup">
+    <div class="kn-popup-top"><strong></strong><button type="button" data-do="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+    <div class="kn-view" tabindex="0"></div>
+  </dialog>
+</div>
+
   <div class="kw" lang="en" data-base="../../">
     <div class="page">
-      <header class="head">
-        <a class="word row" href="../../en/" aria-label="KinTaoRai home"><svg aria-hidden="true" viewBox="-39 0 512 512"><ellipse fill="#ffc7ba" cx="217" cy="472" rx="170" ry="32"/><path d="M240.525 407.793C259.005 405.325 273.216 400.944 290.039 393.328L281.422 456.685C283.549 458.95 284.179 459.982 285.998 462.288C286.122 462.938 286.803 464.632 287.075 465.35C291.648 476.193 284.543 490.2 272.521 491.586C261.286 492.879 243.708 493.423 236.075 483.404C230.601 476.221 232.4 467.15 233.348 459.042C234.034 456.547 235.299 445.257 235.723 442.098C237.239 430.804 239.254 419.063 240.525 407.793ZM167.509 399.297C180.195 404.764 200.819 408.173 214.521 408.717C211.4 420.576 207.495 432.377 204.012 444.136C202.582 448.966 200.891 454.068 199.707 458.93C196.546 469.119 194.968 484.286 184.326 489.121C166.43 497.252 135.975 490.152 144.318 464.732C144.546 464.036 144.78 463.346 145.021 462.66C152.396 441.494 159.892 420.374 167.509 399.297ZM315.808 378.252C329.155 368.145 335.707 362.018 346.933 349.518C349.737 351.677 352.518 354.234 355.133 356.225C365.913 365.766 383.963 383.139 384.957 398.332C385.374 404.728 383.244 411.034 379.032 415.865C370.483 425.618 355.112 426.819 345.291 418.094C339.47 412.918 335.562 405.039 330.965 398.803C326.167 392.021 321.091 384.657 315.808 378.252ZM60.877 294.017C67.238 292.002 70.78 291.958 77.089 294.011C83.731 297.659 86.684 300.23 90.54 306.958C93.012 311.269 95.858 315.81 98.627 319.929C106.644 331.76 115.678 342.87 125.627 353.13C129.233 356.876 132.833 360.352 136.618 363.838C138.912 365.95 142.799 368.968 144.26 371.444C146.909 375.941 143.276 379.814 138.932 380.87C137.777 381.152 136.281 381.497 135.264 381.894C134.802 381.702 125.883 382.237 124.054 382.137C117.598 381.773 111.364 380.486 105.211 378.447C82.429 370.888 61.31 351.787 50.096 330.739C46.465 323.923 45.052 315.704 47.643 308.363C50.138 301.295 54.213 297.233 60.877 294.017Z" fill="var(--leg)"/><path d="M187.86 107.351C200.173 90.51 218.781 79.375 239.441 76.487C258.827 73.591 278.558 78.654 294.156 90.526C303.969 97.864 308.85 104.414 315.083 114.639C319.579 115.221 324.623 115.617 328.944 116.88C356.357 124.893 373.254 147.23 376.858 174.977C391.364 181.955 400.756 191.007 405.99 206.751Q418 222 399 232L72 271Q45 266 47.119 252.761L47.257 252.392C48.745 248.275 48.255 243.193 49.478 238.639C51.027 232.874 54.114 228.984 56.167 223.65C56.834 221.92 56.482 217.754 56.841 215.824C59.013 192.103 74.96 169.801 96.132 159.184C100.06 157.215 104.4 156.011 108.413 154.433C110.814 149.557 113.319 144.37 116.305 139.824C125.485 126.079 138.94 115.745 154.586 110.423C165.908 106.558 176.105 106.133 187.86 107.351Z" fill="white"/><path d="M245.516 94.584C254.042 93.402 267.412 96.261 275.051 100.195C290.217 108.008 298.615 118.29 304.017 134.085C309.735 133.002 315.61 133.027 321.319 134.158C333.622 136.694 344.413 144.018 351.315 154.515C355.864 161.448 358.663 169.382 359.47 177.636C360.396 186.399 358.52 186.3 351.507 187.101C339.967 188.419 342.99 185.539 340.381 177.007C339.544 174.289 338.405 171.673 336.985 169.208C328.569 154.682 312.995 148.633 297.42 152.81C295.151 153.345 290.903 153.994 289.876 151.158C287.835 145.52 286.714 140.52 283.585 135.201C277.858 125.25 268.336 118.054 257.201 115.262C239.428 110.824 218.937 120.428 210.117 135.628C198.035 156.448 205.037 150.218 185.307 144.719C163.103 139.529 144.727 153.713 138.268 174.562C136.596 178.597 137.837 187.441 132.062 188.3C129.234 188.72 126.219 188.386 123.115 188.936C109.438 191.359 97.697 200.851 92.946 213.976C91.253 218.653 92.688 224.752 85.736 225.13C72.97 227.884 72.928 220.838 75.757 210.992C82.194 188.581 99.13 174.017 122.083 170.982C122.44 169.281 122.883 167.598 123.41 165.941C128.271 150.769 138.997 138.172 153.199 130.956C166.717 124.207 180.631 123.948 194.795 128.655C205.981 108.81 222.454 96.519 245.516 94.584ZM309.874 0.146C319.169 0.263 325.89 6.005 325.242 15.662C324.197 30.244 322.248 44.785 320.574 59.308C320.169 62.826 319.707 67.493 317.84 70.556C315.879 73.779 312.41 75.802 308.824 76.644C307.386 76.775 305.789 76.932 304.363 76.699C291.185 74.545 293.501 61.76 293.962 52.071L294.93 32.937C295.166 28.506 295.536 23.697 295.678 19.295C296.033 8.452 298.737 2.447 309.874 0.146ZM35.148 246.501C42.936 241.408 44.634 246.337 47.12 252.76C48.709 257.169 52.524 265.918 52.626 270.291C51.131 273.164 47.422 276.143 44.365 274.149C38.957 270.622 37.74 258.528 34.427 252.952C33.209 250.902 34.312 248.198 35.148 246.501ZM378.919 17.678C381.836 17.488 384.368 17.7 387.054 18.925C390.551 20.542 393.24 23.508 394.509 27.144C397.313 35.396 391.681 41.217 387.229 47.499L375.281 64.243L363.62 80.631C359.697 86.082 358.082 89.899 351.391 92.161C348.545 92.893 343.886 92.406 341.475 90.722C334.373 85.762 334.26 78.563 338.446 71.914C348.856 55.372 358.863 38.686 369.734 22.491C371.435 19.956 376.174 18.395 378.919 17.678ZM13.601 259.29C14.094 259.263 16.083 259.308 16.477 259.559C22.726 263.778 28.801 269.237 34.582 274.166C39.569 278.418 37.558 283.376 31.965 285.403C31.189 285.415 29.652 285.361 28.969 284.953C23.404 281.879 18.694 276.666 13.569 273.092C7.949 269.172 4.726 261.722 13.601 259.29ZM418.97 71.49C421.479 71.469 423.321 71.704 425.623 72.774C429.053 74.359 431.673 77.289 432.866 80.87C434.569 85.8 432.709 92.855 428.515 95.858C422.93 99.853 416.41 103.499 410.535 107.11C402.333 112.153 394.14 117.143 385.862 122.05C384.86 122.645 383.484 123.099 382.372 123.455C378.647 123.956 375.19 123.668 372.066 121.353C369.519 119.467 367.809 116.725 367.389 113.568C366.999 110.611 367.705 107.031 369.572 104.67C372.096 101.474 409.19 74.895 413.376 72.827C415.038 72.003 417.142 71.72 418.97 71.49ZM4.58 290.973C8.997 290.372 20.199 292.961 25.158 293.425C31.617 294.029 33.72 301.547 26.73 305.358C24.426 305.603 18.703 304.89 16.204 304.405C10.309 303.257 -1.506 304.399 0.74 294.985C1.252 292.84 2.864 291.911 4.58 290.973Z" fill="#de3525"/><path d="M346.933 349.518C335.708 362.018 329.155 368.146 315.808 378.252C306.437 384.205 300.411 388.374 290.04 393.326C273.216 400.942 259.006 405.324 240.526 407.791C230.486 408.608 224.697 408.883 214.522 408.717C200.82 408.173 180.195 404.765 167.509 399.297C165.269 398.187 160.797 396.584 158.118 395.353C150.032 391.714 142.369 387.199 135.264 381.894C106 360 88 328 77.088 294.011C74.001 285.661 62.938 255.037 66.047 247.768C67.9 243.9 71.7 243.8 77.471 243.156L148.32 234.251L288.808 217.209L376.526 206.483C385.3 205.5 389.2 210.6 390.222 216.24C396.068 239.392 388.773 272.279 380.449 293.777C376.68 303.437 372.125 312.768 366.826 321.683C361.005 331.512 354.349 340.825 346.933 349.518Z" fill="#de3525" stroke="#fffcfa" stroke-width="5"/><path d="M260.88 298.728C264.261 298.19 267.779 300.915 268.125 304.24C270.778 329.939 251.583 357.895 224.025 341.433C223.736 341.232 223.448 341.031 223.164 340.824C216.769 336.196 212.718 328.439 211.644 320.752C211.042 316.444 210.121 310.279 212.993 306.648C213.778 305.498 215.953 304.566 217.271 304.311C222.043 303.397 227.072 302.882 231.896 302.273C241.549 301.015 251.21 299.835 260.88 298.728ZM187.469 259.588C197.538 258.638 201.656 266.298 202.19 274.967C202.853 285.739 208.188 299.701 193.805 303.991C180.112 305.441 178.879 293.917 177.994 283.943C177.091 273.757 174.39 263.043 187.469 259.588ZM279.292 248.971C293.426 247.624 294.322 258.738 295.254 268.999C296.142 278.78 298.763 289.955 286.046 293.256C273.379 294.825 271.264 283.685 270.642 274.265C269.956 263.933 266.273 253.327 279.292 248.971Z" fill="white"/></svg>KinTaoRai</a>
-        <nav class="row main-nav" aria-label="Main menu">
-          <button class="plain nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu>Try it<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-          <a href="../../en/features/" class="plain" aria-current="page">Features</a><a href="../../en/faq/" class="plain">FAQ</a><a href="../../en/privacy/" class="plain">Privacy</a>
-        </nav>
-        <div class="settings row">
-          <a href="../../features/" lang="th" hreflang="th" aria-label="ภาษาไทย"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21.7 12a9.7 9.7 0 1 1-19.4 0 9.7 9.7 0 1 1 19.4 0M2.3 12h19.4M12 2.3c6 5.5 6 13.9 0 19.4-6-5.5-6-13.9 0-19.4"/></svg>ไทย</a>
-          <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20.7 14a9 9 0 0 1-10.9-11 9.1 9.1 0 1 0 10.9 11Z"/></svg><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button>
-          <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="site-menu" data-menu aria-label="Menu"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
-        </div>
-        <nav class="pop-nav" id="site-menu" aria-label="Try the demos" hidden>
-          <a href="../../en/#kw-lunch"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18M20 3q-5 3-5 11h5M20 3v18"/></svg>Build a lunch</a>
-<a href="../../en/#kw-lookup"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M16 10a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 0 1 13.6 0Zm-1.7 5.1L21 22"/></svg>Search Thai food</a>
-<a href="../../en/#kw-camera"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 7V3h4m10 0h4v4M3 17v4h4m10 0h4v-4M7 8v8m3-8v8m3-8v8m4-8v8"/></svg>Scan a label</a>
-<a href="../../en/#kw-measure"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 6h18v12H3ZM7 6v5m5-5v3m5-3v5"/></svg>Adjust a portion</a>
-          <hr>
-          <a href="../../en/"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3z"/></svg>Home</a>
-          <a href="../../en/features/" aria-current="page"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All features</a>
-          <a href="../../en/faq/"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2.5 6.4 6 .3 12 6.5c6-6.2 14.5-.1 8.2 6.5Z"/></svg>FAQ</a>
-          <a href="../../en/privacy/"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10ZM8.5 12l2.2 2.2L16 9"/></svg>Privacy</a>
-        </nav>
-      </header>
-      <main><div class="guide">
-    <div class="guide-intro">
-      <div><div class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Android guide</div>
-        <h1 class="title">All features</h1>
-        <p class="desc">See how KinTaoRai works before you download it. Browse real Android screens with sample meals and tap any image to enlarge it.</p>
-      </div><img alt="" draggable="false" class="" src="../../assets/startLog.svg">
-    </div>
-    <div class="guide-layout">
-      <aside class="guide-tools" aria-label="Topics">
-        <div class="guide-filter" data-enhanced>
-          <div class="guide-field"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M16 10a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 0 1 13.6 0Zm-1.7 5.1L21 22"/></svg>
-            <input id="guide-query" type="search" placeholder="Search features" aria-label="Search features" autocomplete="off" aria-controls="guide-content">
-            <button type="button" hidden data-clear aria-label="Clear search"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-          </div>
-          <button type="button" class="guide-toggle" aria-controls="guide-topics" aria-expanded="false">Topics<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-        </div>
-        <nav id="guide-topics" aria-label="Topics"><a href="#meals"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18M20 3q-5 3-5 11h5M20 3v18"/></svg><span>Meal diary</span></a>
-<a href="#search"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M16 10a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 0 1 13.6 0Zm-1.7 5.1L21 22"/></svg><span>Search &amp; My Foods</span></a>
-<a href="#scan"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 7V3h4m10 0h4v4M3 17v4h4m10 0h4v-4M7 8v8m3-8v8m3-8v8m4-8v8"/></svg><span>Barcodes &amp; labels</span></a>
-<a href="#portions"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 6h18v12H3ZM7 6v5m5-5v3m5-3v5"/></svg><span>Portions &amp; prices</span></a>
-<a href="#today"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3z"/></svg><span>Daily balance</span></a>
-<a href="#budget"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 9H6a3 3 0 0 1 0-6h12v6M3 6v12q0 3 3 3h14V9m0 4h-6v4h6"/></svg><span>Budget &amp; currency</span></a>
-<a href="#goals"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2.5 6.4 6 .3 12 6.5c6-6.2 14.5-.1 8.2 6.5Z"/></svg><span>Profile &amp; goals</span></a>
-<a href="#recaps"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-8"/></svg><span>Recaps &amp; insights</span></a>
-<a href="#sharing"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 6.5h5L10 4h4l2 2.5h5v13H3z M15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0"/></svg><span>Create &amp; share</span></a>
-<a href="#progress"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M17 9a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM9 14l-1 8 4-3 4 3-1-8"/></svg><span>Records &amp; badges</span></a>
-<a href="#widgets"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 9a7 7 0 1 1 14 0c0 5 2 7 2 8H3c0-1 2-3 2-8M10 21h4"/></svg><span>Widgets &amp; reminders</span></a>
-<a href="#data"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10ZM8.5 12l2.2 2.2L16 9"/></svg><span>Settings &amp; data</span></a></nav>
-        <span class="guide-results" aria-live="polite" aria-atomic="true"></span>
-      </aside>
-      <div id="guide-content">
-        <div class="guide-empty" hidden><h2>No matching features</h2>
-          <p>Try “price”, “scan” or “backup”.</p>
-          <button type="button" class="ghost" data-clear>Show all topics</button>
-        </div>
-        <article class="guide-chapter" id="meals" data-tags="breakfast lunch dinner snack repeat photo camera มื้อเช้า มื้อกลางวัน มื้อเย็น ของว่าง ถ่ายรูป" aria-labelledby="meals-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18M20 3q-5 3-5 11h5M20 3v18"/></svg>Meal diary</span>
-        <h2 id="meals-title">Log a meal or plan one ahead</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Meal diary">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/diary-en-day.webp" data-label="Today’s diary" aria-label="Tap to enlarge · Meal diary · Today’s diary">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/diary-en-dark.webp">
-          <img src="../../assets/screens/diary-en-day.webp" width="780" height="1828" fetchpriority="high" decoding="async" alt="Meal diary · Today’s diary">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/review-en-day.webp" data-label="Review a meal" aria-label="Tap to enlarge · Meal diary · Review a meal">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/review-en-dark.webp">
-          <img src="../../assets/screens/review-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Meal diary · Review a meal">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/photos-en-day.webp" data-label="Meal photos" aria-label="Tap to enlarge · Meal diary · Meal photos">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/photos-en-dark.webp">
-          <img src="../../assets/screens/photos-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Meal diary · Meal photos">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/details-en-day.webp" data-label="Breakfast details" aria-label="Tap to enlarge · Meal diary · Breakfast details">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/details-en-dark.webp">
-          <img src="../../assets/screens/details-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Meal diary · Breakfast details">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/plan-en-day.webp" data-label="A planned meal" aria-label="Tap to enlarge · Meal diary · A planned meal">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/plan-en-dark.webp">
-          <img src="../../assets/screens/plan-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Meal diary · A planned meal">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Today’s diary</strong><small>1 / 5</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Start with what you ate</h3><p>Tap + and choose breakfast, lunch, dinner or a snack. Pick the date and time, add several foods together, then check the calories, macros and total price before saving.</p></section>
-        <section><h3>Repeat a favorite</h3><p>Start with a recent meal or food. Reuse the last amount and a compatible price, then adjust what changed. Had half the rice today? Change just that item.</p></section>
-        <section><h3>Start with a photo</h3><p>Take a picture or attach several from your gallery. Use them as a reference while you choose the foods and amounts yourself. Swipe between photos, press and hold for a full-screen view, or remove a photo and keep the meal.</p></section>
-        <section><h3>Fix a saved meal</h3><p>Open a meal from Home or the daily recap. If you logged lunch twice, pick the time you want. Add or remove foods, change the price, portion, time or meal, or delete the entry.</p></section>
-        <section><h3>Plan several days at once</h3><p>Choose several dates for the same meal. When the day comes, check what you actually ate and confirm it. Planned meals stay out of your logged totals until then.</p></section>
-        <a class="guide-link" href="../../en/#kw-lunch">Try logging lunch<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-    </article>
-<article class="guide-chapter" id="search" data-tags="catalog catalogue offline category database Thai search กะเพรา ฐานข้อมูล ออฟไลน์ หมวดหมู่" aria-labelledby="search-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M16 10a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 0 1 13.6 0Zm-1.7 5.1L21 22"/></svg>Search &amp; My Foods</span>
-        <h2 id="search-title">Find a dish in Thai or English</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Search &amp; My Foods">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/lookup-en-day.webp" data-label="Search for pad kra pao" aria-label="Tap to enlarge · Search &amp; My Foods · Search for pad kra pao">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/lookup-en-dark.webp">
-          <img src="../../assets/screens/lookup-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Search &amp; My Foods · Search for pad kra pao">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/browse-en-day.webp" data-label="Browse categories" aria-label="Tap to enlarge · Search &amp; My Foods · Browse categories">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/browse-en-dark.webp">
-          <img src="../../assets/screens/browse-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Search &amp; My Foods · Browse categories">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/recent-en-day.webp" data-label="Recent foods and meals" aria-label="Tap to enlarge · Search &amp; My Foods · Recent foods and meals">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/recent-en-dark.webp">
-          <img src="../../assets/screens/recent-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Search &amp; My Foods · Recent foods and meals">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/identify-en-day.webp" data-label="Match food to a photo" aria-label="Tap to enlarge · Search &amp; My Foods · Match food to a photo">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/identify-en-dark.webp">
-          <img src="../../assets/screens/identify-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Search &amp; My Foods · Match food to a photo">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Search for pad kra pao</strong><small>1 / 4</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Look up the right version</h3><p>Try “กะเพรา” or “pad kra pao” and choose chicken, minced pork, crispy pork, beef or shrimp. Search in either language without changing the menus. Tap View all for more matches.</p></section>
-        <section><h3>Browse the offline catalog</h3><p>Browse 7,410 foods in 15 categories, including 2,047 Thai recipes. Pixel illustrations help distinguish similar dishes. Recipe nutrition is an estimate and can vary with ingredients and preparation.</p></section>
-        <section><h3>Search your own diary</h3><p>Look for a food or a date. Type “yesterday” to find earlier meals, or pick directly from recent foods and meals.</p></section>
-        <section><h3>Keep your own foods</h3><p>If a food is missing, give it a name, choose what the nutrition values refer to and enter the numbers. Save it in My Foods alongside products you’ve checked against a label.</p></section>
-        <a class="guide-link" href="../../en/#kw-lookup">Search for pad kra pao<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-    </article>
-<article class="guide-chapter" id="scan" data-tags="barcode EAN UPC OCR camera nutrition facts package product chart สแกน กล้อง ตารางโภชนาการ อ่านฉลาก" aria-labelledby="scan-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 7V3h4m10 0h4v4M3 17v4h4m10 0h4v-4M7 8v8m3-8v8m3-8v8m4-8v8"/></svg>Barcodes &amp; labels</span>
-        <h2 id="scan-title">Scan the barcode, then the label if needed</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Barcodes &amp; labels">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/read-en-day.webp" data-label="Label scan complete" aria-label="Tap to enlarge · Barcodes &amp; labels · Label scan complete">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/read-en-dark.webp">
-          <img src="../../assets/screens/read-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Barcodes &amp; labels · Label scan complete">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/found-en-day.webp" data-label="Barcode match" aria-label="Tap to enlarge · Barcodes &amp; labels · Barcode match">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/found-en-dark.webp">
-          <img src="../../assets/screens/found-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Barcodes &amp; labels · Barcode match">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/check-en-day.webp" data-label="Check nutrition facts" aria-label="Tap to enlarge · Barcodes &amp; labels · Check nutrition facts">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/check-en-dark.webp">
-          <img src="../../assets/screens/check-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Barcodes &amp; labels · Check nutrition facts">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/compare-en-day.webp" data-label="Two possible readings" aria-label="Tap to enlarge · Barcodes &amp; labels · Two possible readings">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/compare-en-dark.webp">
-          <img src="../../assets/screens/compare-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Barcodes &amp; labels · Two possible readings">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Label scan complete</strong><small>1 / 4</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Start with a product code</h3><p>Scan an EAN or UPC barcode from Search or Add food, or type the code. The app checks saved products and 8,984 packaged products from Open Food Facts for Thailand, right on your phone. If the details are complete, go straight to quantity and price.</p></section>
-        <section><h3>Turn the package around</h3><p>If details are missing, turn the package to show the nutrition panel. The app keeps the information it has and reads Thai or English text on your phone. You can also skip the barcode or use a label photo from your gallery.</p></section>
-        <section><h3>Check the numbers as they appear</h3><p>Stop after the first reading to fill in the rest yourself. Once the scanner has the serving reference, calories, protein, carbs and fat, it freezes the image. You can put the package down without losing the numbers.</p></section>
-        <section><h3>Check which column you’re reading</h3><p>Move around a curved label for another view. Compare competing readings with the photo and choose the right column, such as per serving, per 100 g or per 100 ml. Correct any value before confirming.</p></section>
-        <section><h3>Use once or remember it</h3><p>If several products match, check the name and pack size. For an unknown code, name a new product or link an existing food. Use it once or save it to My Foods. When a recipe changes, you can keep earlier meals as logged or review which matching entries to update.</p></section>
-        <section><h3>Scan the next item</h3><p>Keep adding products to the same meal. If you’re interrupted, return to an unfinished scan within 24 hours.</p></section>
-        <a class="guide-link" href="../../en/#kw-camera">Try the scanner demo<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-    </article>
-<article class="guide-chapter" id="portions" data-tags="portion grams ml unit servings packs discount free price น้ำหนัก กรัม หน่วย จาน ขวด โปรโมชั่น" aria-labelledby="portions-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 6h18v12H3ZM7 6v5m5-5v3m5-3v5"/></svg>Portions &amp; prices</span>
-        <h2 id="portions-title">Bought the whole pack? Log just your share</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Portions &amp; prices">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/pack-en-day.webp" data-label="Part of a pack" aria-label="Tap to enlarge · Portions &amp; prices · Part of a pack">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/pack-en-dark.webp">
-          <img src="../../assets/screens/pack-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Portions &amp; prices · Part of a pack">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/dish-en-day.webp" data-label="One plate of noodles" aria-label="Tap to enlarge · Portions &amp; prices · One plate of noodles">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/dish-en-dark.webp">
-          <img src="../../assets/screens/dish-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Portions &amp; prices · One plate of noodles">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/glass-en-day.webp" data-label="Set the glass size" aria-label="Tap to enlarge · Portions &amp; prices · Set the glass size">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/glass-en-dark.webp">
-          <img src="../../assets/screens/glass-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Portions &amp; prices · Set the glass size">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/egg-en-day.webp" data-label="Change the egg count" aria-label="Tap to enlarge · Portions &amp; prices · Change the egg count">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/egg-en-dark.webp">
-          <img src="../../assets/screens/egg-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Portions &amp; prices · Change the egg count">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/coffee-en-day.webp" data-label="Part of a glass" aria-label="Tap to enlarge · Portions &amp; prices · Part of a glass">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/coffee-en-dark.webp">
-          <img src="../../assets/screens/coffee-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Portions &amp; prices · Part of a glass">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Part of a pack</strong><small>1 / 5</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Slide or type an exact amount</h3><p>Use grams or milliliters, or pick a unit that fits the food, like a plate, bowl, egg, glass, bottle or pack. Slide the ruler in that unit or type 0.5 for half. Calories, macros and cost update together.</p></section>
-        <section><h3>Use your own bowl or glass</h3><p>Save how many grams fit on your plate or how many milliliters your glass holds. For packaged foods, open product details to check the full pack size against a single serving.</p></section>
-        <section><h3>Leave unknown prices blank</h3><p>Enter the price per item or for the amount eaten. The currency comes from Settings. Leave the price blank if you don’t know it. Enter 0 for something free. You can see when a meal total is missing prices.</p></section>
-        <section><h3>Split a multipack or promotion</h3><p>Enter what you paid, how many items you received including any extras, and the size of each. Next time you can reuse a recent price for a matching pack size or enter a new one. Calculations keep fractions even when the display rounds the price.</p></section>
-        <a class="guide-link" href="../../en/#kw-measure">Try changing a portion<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-    </article>
-<article class="guide-chapter" id="today" data-tags="home balance calories macros protein carbs fat progress calendar หน้าแรก ปฏิทิน สารอาหาร ค่าใช้จ่าย" aria-labelledby="today-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3z"/></svg>Daily balance</span>
-        <h2 id="today-title">See what’s left for today</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Daily balance">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/home-en-day.webp" data-label="Today’s balance" aria-label="Tap to enlarge · Daily balance · Today’s balance">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/home-en-dark.webp">
-          <img src="../../assets/screens/home-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Daily balance · Today’s balance">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/breakdown-en-day.webp" data-label="Calories by macro" aria-label="Tap to enlarge · Daily balance · Calories by macro">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/breakdown-en-dark.webp">
-          <img src="../../assets/screens/breakdown-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Daily balance · Calories by macro">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/date-en-day.webp" data-label="Pick a date" aria-label="Tap to enlarge · Daily balance · Pick a date">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/date-en-dark.webp">
-          <img src="../../assets/screens/date-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Daily balance · Pick a date">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Today’s balance</strong><small>1 / 3</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Read your balance at a glance</h3><p>Home shows your remaining calories and budget, or how far you’ve gone over. With no target, you still see your totals. Scroll through your meals and a compact summary stays in view.</p></section>
-        <section><h3>See where the calories came from</h3><p>Tap the calorie total to see a breakdown by meal or by protein, carbs and fat. Compare grams with your goals and see cost per gram when the relevant nutrition and price data are available.</p></section>
-        <section><h3>Move between dates</h3><p>Tap the date to revisit a day, plan ahead or return to today. Home suggests a next meal based on the time and what you’ve logged. Choose another meal whenever you like.</p></section>
 
-      </div>
-    </article>
-<article class="guide-chapter" id="budget" data-tags="money cost budget carryover transfer exchange rate THB USD history บาท เงิน ย้ายงบ ยกยอด อัตราแลกเปลี่ยน" aria-labelledby="budget-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 9H6a3 3 0 0 1 0-6h12v6M3 6v12q0 3 3 3h14V9m0 4h-6v4h6"/></svg>Budget &amp; currency</span>
-        <h2 id="budget-title">Make your budget fit your week</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Budget &amp; currency">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/history-en-day.webp" data-label="Spending history" aria-label="Tap to enlarge · Budget &amp; currency · Spending history">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/history-en-dark.webp">
-          <img src="../../assets/screens/history-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Budget &amp; currency · Spending history">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/daily-en-day.webp" data-label="Daily budget" aria-label="Tap to enlarge · Budget &amp; currency · Daily budget">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/daily-en-dark.webp">
-          <img src="../../assets/screens/daily-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Budget &amp; currency · Daily budget">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/transfer-en-day.webp" data-label="Move money between days" aria-label="Tap to enlarge · Budget &amp; currency · Move money between days">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/transfer-en-dark.webp">
-          <img src="../../assets/screens/transfer-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Budget &amp; currency · Move money between days">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/carry-en-day.webp" data-label="Automatic carryover" aria-label="Tap to enlarge · Budget &amp; currency · Automatic carryover">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/carry-en-dark.webp">
-          <img src="../../assets/screens/carry-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Budget &amp; currency · Automatic carryover">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/currency-en-day.webp" data-label="Choose a currency" aria-label="Tap to enlarge · Budget &amp; currency · Choose a currency">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/currency-en-dark.webp">
-          <img src="../../assets/screens/currency-en-day.webp" width="780" height="1834" loading="lazy" decoding="async" alt="Budget &amp; currency · Choose a currency">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Spending history</strong><small>1 / 5</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Give weekends a different budget</h3><p>Use one daily amount, split weekdays and weekends, or set a different amount for each day of the week. Choose no limit to track spending alone. A zero budget means you plan to spend nothing that day.</p></section>
-        <section><h3>Move money between days</h3><p>Tap the budget on Home to change one date without changing your weekly routine. Preview a transfer between eligible dates in the same currency, or turn on automatic carryover to move unused budget to tomorrow.</p></section>
-        <section><h3>Trace a change in spending</h3><p>Choose a time period in spending history. Check weekly or monthly trends, averages and your highest-spending day. Open individual meals to see which prices are still missing.</p></section>
-        <section><h3>Change currency when you travel</h3><p>Choose from 155 currencies for new entries in Settings. Keep earlier amounts in their original currencies or preview a conversion and your new budget. Use a cached rate or type one offline. Fetching a fresh rate needs internet access. Records and exports keep the original values.</p></section>
-
-      </div>
-    </article>
-<article class="guide-chapter" id="goals" data-tags="profile onboarding target calories estimate percentage macro weight measurements โปรไฟล์ น้ำหนัก เปอร์เซ็นต์ คำนวณ เป้าหมาย" aria-labelledby="goals-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2.5 6.4 6 .3 12 6.5c6-6.2 14.5-.1 8.2 6.5Z"/></svg>Profile &amp; goals</span>
-        <h2 id="goals-title">Choose what you want to track</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Profile &amp; goals">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/target-en-day.webp" data-label="Starting goal" aria-label="Tap to enlarge · Profile &amp; goals · Starting goal">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/target-en-dark.webp">
-          <img src="../../assets/screens/target-en-day.webp" width="780" height="1834" loading="lazy" decoding="async" alt="Profile &amp; goals · Starting goal">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/activity-en-day.webp" data-label="Weekly activity" aria-label="Tap to enlarge · Profile &amp; goals · Weekly activity">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/activity-en-dark.webp">
-          <img src="../../assets/screens/activity-en-day.webp" width="780" height="1834" loading="lazy" decoding="async" alt="Profile &amp; goals · Weekly activity">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/macros-en-day.webp" data-label="Macro percentages" aria-label="Tap to enlarge · Profile &amp; goals · Macro percentages">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/macros-en-dark.webp">
-          <img src="../../assets/screens/macros-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Profile &amp; goals · Macro percentages">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/profile-en-day.webp" data-label="Goals in your profile" aria-label="Tap to enlarge · Profile &amp; goals · Goals in your profile">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/profile-en-dark.webp">
-          <img src="../../assets/screens/profile-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Profile &amp; goals · Goals in your profile">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Starting goal</strong><small>1 / 4</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Start with as much detail as you like</h3><p>Set up a local profile without signing up. Add a name, crop a picture and write a short bio. Choose guided estimates, enter your own targets, set just a budget or skip goals entirely. Replay the first-meal tour from Profile.</p></section>
-        <section><h3>Tell the app about your routine</h3><p>Choose fat loss, weight maintenance, muscle gain, building muscle while losing fat, or general health. Pick an activity level and add your strength-training routine. A target weight is optional.</p></section>
-        <section><h3>Adjust the starting estimate</h3><p>Eligible adults aged 19–64 can estimate calories alone or include macros. The estimate starts with the calories to maintain your weight. Slide, type a different amount or reset the estimate. Choosing a target weight doesn’t automatically change your calories.</p></section>
-        <section><h3>Choose percentages or grams</h3><p>Use personalized macros, pick Balanced, High protein, Lower carb or Endurance, or set custom percentages and preview the grams. In manual mode, set individual gram targets and leave others blank.</p></section>
-        <section><h3>Review before changing your goals</h3><p>Use metric or imperial units and type or slide to set height and weight. Body fat is optional. Pause setup and compare the draft with your current goals later. Update or remove personal details from Profile, and choose whether to recalculate after a change.</p></section>
-
-      </div>
-    </article>
-<article class="guide-chapter" id="recaps" data-tags="recap daily weekly monthly history report protein cost meals spending trend สรุป ประวัติ รายสัปดาห์ รายเดือน แนวโน้ม โปรตีน" aria-labelledby="recaps-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-8"/></svg>Recaps &amp; insights</span>
-        <h2 id="recaps-title">Look back at a day, a week or a month</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Recaps &amp; insights">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/insights-en-day.webp" data-label="Recaps and discoveries" aria-label="Tap to enlarge · Recaps &amp; insights · Recaps and discoveries">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/insights-en-dark.webp">
-          <img src="../../assets/screens/insights-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Recaps &amp; insights · Recaps and discoveries">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/day-en-day.webp" data-label="Daily recap" aria-label="Tap to enlarge · Recaps &amp; insights · Daily recap">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/day-en-dark.webp">
-          <img src="../../assets/screens/day-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Recaps &amp; insights · Daily recap">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/cost-en-day.webp" data-label="Lunch price history" aria-label="Tap to enlarge · Recaps &amp; insights · Lunch price history">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/cost-en-dark.webp">
-          <img src="../../assets/screens/cost-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Recaps &amp; insights · Lunch price history">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/saved-en-day.webp" data-label="Saved recaps" aria-label="Tap to enlarge · Recaps &amp; insights · Saved recaps">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/saved-en-dark.webp">
-          <img src="../../assets/screens/saved-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Recaps &amp; insights · Saved recaps">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Recaps and discoveries</strong><small>1 / 4</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Open a daily receipt</h3><p>Review meals, nutrition, spending and incomplete prices for a day. Tap a meal to inspect it or edit the original entry from a live recap. Pick an earlier date to revisit it.</p></section>
-        <section><h3>Compare longer periods</h3><p>Review weekly totals and averages for days you logged. The monthly calendar also shows days without entries. Save a dated snapshot to revisit or share later. Removing a saved copy leaves your diary intact.</p></section>
-        <section><h3>Compare the cost of protein</h3><p>Protein on a Budget compares meals with known protein and complete prices in the same currency. Open the comparison to see the entries behind it.</p></section>
-        <section><h3>Spot your habits</h3><p>As you log more meals, look for frequent foods, combinations you order together, average lunch prices and the share of spending that goes toward dinner. What appears depends on your entries.</p></section>
-
-      </div>
-    </article>
-<article class="guide-chapter" id="sharing" data-tags="photo collage instagram stories LINE share image export png sticker mascot รูปภาพ แชร์ สติกเกอร์ มาสคอต" aria-labelledby="sharing-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 6.5h5L10 4h4l2 2.5h5v13H3z M15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0"/></svg>Create &amp; share</span>
-        <h2 id="sharing-title">Turn your meal diary into a picture</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Create &amp; share">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/sticker-en-day.webp" data-label="Mascot sticker" aria-label="Tap to enlarge · Create &amp; share · Mascot sticker">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/sticker-en-dark.webp">
-          <img src="../../assets/screens/sticker-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Create &amp; share · Mascot sticker">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/timeline-en-day.webp" data-label="Meal timeline" aria-label="Tap to enlarge · Create &amp; share · Meal timeline">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/timeline-en-dark.webp">
-          <img src="../../assets/screens/timeline-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Create &amp; share · Meal timeline">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/rings-en-day.webp" data-label="Progress rings" aria-label="Tap to enlarge · Create &amp; share · Progress rings">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/rings-en-dark.webp">
-          <img src="../../assets/screens/rings-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Create &amp; share · Progress rings">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/weekly-en-day.webp" data-label="Weekly receipt" aria-label="Tap to enlarge · Create &amp; share · Weekly receipt">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/weekly-en-dark.webp">
-          <img src="../../assets/screens/weekly-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Create &amp; share · Weekly receipt">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/calendar-en-day.webp" data-label="Monthly calendar" aria-label="Tap to enlarge · Create &amp; share · Monthly calendar">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/calendar-en-dark.webp">
-          <img src="../../assets/screens/calendar-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Create &amp; share · Monthly calendar">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/arrange-en-day.webp" data-label="Pick photos to share" aria-label="Tap to enlarge · Create &amp; share · Pick photos to share">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/arrange-en-dark.webp">
-          <img src="../../assets/screens/arrange-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Create &amp; share · Pick photos to share">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Mascot sticker</strong><small>1 / 6</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Pick up to eight photos</h3><p>Open a recap and choose Share. Use meal photos from that period, take a new one or pick from your gallery. Drag the stats to a clear spot, pinch to resize and undo a change if you need to.</p></section>
-        <section><h3>Choose what to highlight</h3><p>For a day, choose a meal timeline, mini receipt, daily stats, progress rings or a mascot sticker. Show a week as bars or seven individual days, and a month as a calendar or dots. Weekly and monthly receipts work well for totals.</p></section>
-        <section><h3>Decide which details to share</h3><p>Pick light or dark lettering, add the mascot or hide spending where the layout allows it. Export a transparent PNG to put the lettering and graphics over your own background.</p></section>
-        <section><h3>Save a copy or send it to friends</h3><p>Save the finished image to your phone. To share it, choose an available app such as LINE or Instagram Stories from Android’s sharing options. You decide when to post.</p></section>
-        <a class="guide-link" href="../../en/#kw-recaps">Try the recap demo<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-    </article>
-<article class="guide-chapter" id="progress" data-tags="badges achievements records progress streaks personal best trophy profile สถิติ รางวัล เหรียญ ต่อเนื่อง โปรไฟล์" aria-labelledby="progress-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M17 9a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM9 14l-1 8 4-3 4 3-1-8"/></svg>Records &amp; badges</span>
-        <h2 id="progress-title">See the meals behind your milestones</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Records &amp; badges">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/badges-en-day.webp" data-label="Unlocked badges" aria-label="Tap to enlarge · Records &amp; badges · Unlocked badges">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/badges-en-dark.webp">
-          <img src="../../assets/screens/badges-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Records &amp; badges · Unlocked badges">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/first-en-day.webp" data-label="First Bite badge" aria-label="Tap to enlarge · Records &amp; badges · First Bite badge">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/first-en-dark.webp">
-          <img src="../../assets/screens/first-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Records &amp; badges · First Bite badge">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/streak-en-day.webp" data-label="Logging streak" aria-label="Tap to enlarge · Records &amp; badges · Logging streak">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/streak-en-dark.webp">
-          <img src="../../assets/screens/streak-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Records &amp; badges · Logging streak">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Unlocked badges</strong><small>1 / 3</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Check your progress</h3><p>Open Progress in your profile to see the days and meals you’ve logged, the different foods you’ve tried and the photos you’ve kept. Check your longest streak in personal records.</p></section>
-        <section><h3>Find a highlight from your diary</h3><p>Your daily highlight comes from 60 possible records, depending on what you’ve logged. It stays in place while you read. A new personal best gets priority on your next visit.</p></section>
-        <section><h3>Revisit a personal best</h3><p>Which lunch gave you the most protein? Open that record to find the date and meal behind it. You can also turn a record or discovery into a shareable image.</p></section>
-        <section><h3>Collect 30 achievements</h3><p>See your progress, the date you earned each badge and its mascot animation. Eight badges stay secret until you tap to reveal them. Revisit an earned badge in your profile to save or share its card.</p></section>
-
-      </div>
-    </article>
-<article class="guide-chapter" id="widgets" data-tags="widgets quick log shortcuts alarm alerts notification reminders วิดเจ็ต เตือน แจ้งเตือน ทางลัด" aria-labelledby="widgets-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 9a7 7 0 1 1 14 0c0 5 2 7 2 8H3c0-1 2-3 2-8M10 21h4"/></svg>Widgets &amp; reminders</span>
-        <h2 id="widgets-title">Log from your Android home screen</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Widgets &amp; reminders">
-        <div class="guide-stage"><a class="guide-shot guide-widget" href="../../assets/today-en-day.png" data-label="Today and Quick Log" aria-label="Tap to enlarge · Widgets &amp; reminders · Today and Quick Log">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/today-en-dark.png">
-          <img src="../../assets/today-en-day.png" width="704" height="370" loading="lazy" decoding="async" alt="Widgets &amp; reminders · Today widget">
-        </picture>
-<picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/quick-en-dark.png">
-          <img src="../../assets/quick-en-day.png" width="704" height="370" loading="lazy" decoding="async" alt="Widgets &amp; reminders · Quick Log widget">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/reminders-en-day.webp" data-label="Meal reminders" aria-label="Tap to enlarge · Widgets &amp; reminders · Meal reminders">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/reminders-en-dark.webp">
-          <img src="../../assets/screens/reminders-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Widgets &amp; reminders · Meal reminders">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/alerts-en-day.webp" data-label="Recap schedule" aria-label="Tap to enlarge · Widgets &amp; reminders · Recap schedule">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/alerts-en-dark.webp">
-          <img src="../../assets/screens/alerts-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Widgets &amp; reminders · Recap schedule">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Today and Quick Log</strong><small>1 / 3</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Glance at Today</h3><p>Long-press an empty spot on your home screen, open Widgets and look for KinTaoRai. Today shows calories, budget and macros. Tap the meal button to start logging.</p></section>
-        <section><h3>Start with Quick Log</h3><p>Pick a usual food or jump straight to scanning, search, a photo or a repeat meal. Both widgets start at 4 × 2 and adapt as you resize them. Smaller layouts show fewer shortcuts.</p></section>
-        <section><h3>Set reminders around your day</h3><p>Choose different days and times for breakfast, lunch, dinner and snacks. Tap a current reminder to log that meal. Pause reminders without losing your schedule.</p></section>
-        <section><h3>Know when a recap is ready</h3><p>Choose a local time for recap alerts. Weekly recaps are due on Sunday and monthly ones on the last day of the month. An orange dot marks unread recaps and discoveries even if you turn off phone alerts.</p></section>
-
-      </div>
-    </article>
-<article class="guide-chapter" id="data" data-tags="backup storage restore privacy export csv zip spreadsheet offline transfer language dark mode ข้อมูลส่วนตัว สำรอง กู้คืน ส่งออก ภาษา โหมดมืด ออฟไลน์" aria-labelledby="data-title">
-      <div class="guide-heading">
-        <span class="eyebrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10ZM8.5 12l2.2 2.2L16 9"/></svg>Settings &amp; data</span>
-        <h2 id="data-title">Keep your diary when you change phones</h2>
-      </div>
-      <div class="guide-gallery" role="group" aria-label="Settings &amp; data">
-        <div class="guide-stage"><a class="guide-shot" href="../../assets/screens/backup-en-day.webp" data-label="Data and backup" aria-label="Tap to enlarge · Settings &amp; data · Data and backup">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/backup-en-dark.webp">
-          <img src="../../assets/screens/backup-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Settings &amp; data · Data and backup">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/zip-en-day.webp" data-label="Inside a backup" aria-label="Tap to enlarge · Settings &amp; data · Inside a backup">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/zip-en-dark.webp">
-          <img src="../../assets/screens/zip-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Settings &amp; data · Inside a backup">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/restore-en-day.webp" data-label="Review before restoring" aria-label="Tap to enlarge · Settings &amp; data · Review before restoring">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/restore-en-dark.webp">
-          <img src="../../assets/screens/restore-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Settings &amp; data · Review before restoring">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/csv-en-day.webp" data-label="Export a spreadsheet" aria-label="Tap to enlarge · Settings &amp; data · Export a spreadsheet">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/csv-en-dark.webp">
-          <img src="../../assets/screens/csv-en-day.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Settings &amp; data · Export a spreadsheet">
-        </picture>
-      </a>
-<a class="guide-shot" href="../../assets/screens/appearance-en-day.webp" data-label="Appearance settings" aria-label="Tap to enlarge · Settings &amp; data · Appearance settings">
-        <picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="../../assets/screens/appearance-en-dark.webp">
-          <img src="../../assets/screens/appearance-en-day.webp" width="780" height="1828" loading="lazy" decoding="async" alt="Settings &amp; data · Appearance settings">
-        </picture>
-      </a></div>
-        <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong>Data and backup</strong><small>1 / 5</small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-        <button type="button" class="guide-zoom" data-enhanced><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Tap to enlarge</button>
-      </div>
-      <div class="guide-copy">
-        <section><h3>Make the app yours</h3><p>Switch between Thai and English during setup or in Settings. Choose light, dark or your device theme. The app respects your system’s reduced motion preference.</p></section>
-        <section><h3>Keep logging offline</h3><p>Your diary and photos stay on your phone. Search, barcode lookup and label reading work on the device without an account. Open About to see food sources, check your app version or save a copy of the barcode database.</p></section>
-        <section><h3>Make a backup before you switch</h3><p>In Settings, open Data &amp; backup. Review the contents and save a ZIP with meals, photos, profile, goals, custom foods and settings. Keep it somewhere private. The file has no password.</p></section>
-        <section><h3>Check before you restore</h3><p>Move the ZIP to your new phone and open it during setup or in Settings. Review what will change. Restoring replaces the diary on that device, so back it up first if you want to keep it.</p></section>
-        <section><h3>Open your meals in a spreadsheet</h3><p>Export all dates or a date range as a ZIP containing separate CSV files for meals and individual foods. They leave out photos and profile details. Use the backup ZIP to restore the app.</p></section>
-        <section><h3>Remove your data</h3><p>Clear app data in Android settings to erase the local diary. If you also want to remove saved images, exports or backup files, delete those copies separately.</p></section>
-        <a class="guide-link" href="../../en/privacy/">Read the privacy policy<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-    </article>
-      </div>
-    </div>
-    <div class="guide-end">
-      <h2>Ready to log a meal?</h2>
-      <div><a class="primary" href="../../en/#kw-lunch">Try the lunch demo<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        <a class="ghost" href="../../en/#install">How to install on Android</a></div>
-    </div>
-    <dialog class="guide-lightbox" aria-label="App screenshots">
-      <div class="guide-modal-head"><strong></strong><button type="button" data-dismiss aria-label="Close"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-      <div class="guide-enlarged" tabindex="0" role="button" aria-pressed="false" aria-label="Zoom image"></div>
-      <div class="guide-controls" data-enhanced>
-      <button type="button" data-prev aria-label="Previous screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-      <div aria-live="polite" aria-atomic="true"><strong></strong><small></small></div>
-      <button type="button" data-next aria-label="Next screenshot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-    </dialog>
-  </div></main>
       <footer class="foot">
         <span><svg aria-hidden="true" viewBox="-39 0 512 512"><ellipse fill="#ffc7ba" cx="217" cy="472" rx="170" ry="32"/><path d="M240.525 407.793C259.005 405.325 273.216 400.944 290.039 393.328L281.422 456.685C283.549 458.95 284.179 459.982 285.998 462.288C286.122 462.938 286.803 464.632 287.075 465.35C291.648 476.193 284.543 490.2 272.521 491.586C261.286 492.879 243.708 493.423 236.075 483.404C230.601 476.221 232.4 467.15 233.348 459.042C234.034 456.547 235.299 445.257 235.723 442.098C237.239 430.804 239.254 419.063 240.525 407.793ZM167.509 399.297C180.195 404.764 200.819 408.173 214.521 408.717C211.4 420.576 207.495 432.377 204.012 444.136C202.582 448.966 200.891 454.068 199.707 458.93C196.546 469.119 194.968 484.286 184.326 489.121C166.43 497.252 135.975 490.152 144.318 464.732C144.546 464.036 144.78 463.346 145.021 462.66C152.396 441.494 159.892 420.374 167.509 399.297ZM315.808 378.252C329.155 368.145 335.707 362.018 346.933 349.518C349.737 351.677 352.518 354.234 355.133 356.225C365.913 365.766 383.963 383.139 384.957 398.332C385.374 404.728 383.244 411.034 379.032 415.865C370.483 425.618 355.112 426.819 345.291 418.094C339.47 412.918 335.562 405.039 330.965 398.803C326.167 392.021 321.091 384.657 315.808 378.252ZM60.877 294.017C67.238 292.002 70.78 291.958 77.089 294.011C83.731 297.659 86.684 300.23 90.54 306.958C93.012 311.269 95.858 315.81 98.627 319.929C106.644 331.76 115.678 342.87 125.627 353.13C129.233 356.876 132.833 360.352 136.618 363.838C138.912 365.95 142.799 368.968 144.26 371.444C146.909 375.941 143.276 379.814 138.932 380.87C137.777 381.152 136.281 381.497 135.264 381.894C134.802 381.702 125.883 382.237 124.054 382.137C117.598 381.773 111.364 380.486 105.211 378.447C82.429 370.888 61.31 351.787 50.096 330.739C46.465 323.923 45.052 315.704 47.643 308.363C50.138 301.295 54.213 297.233 60.877 294.017Z" fill="var(--leg)"/><path d="M187.86 107.351C200.173 90.51 218.781 79.375 239.441 76.487C258.827 73.591 278.558 78.654 294.156 90.526C303.969 97.864 308.85 104.414 315.083 114.639C319.579 115.221 324.623 115.617 328.944 116.88C356.357 124.893 373.254 147.23 376.858 174.977C391.364 181.955 400.756 191.007 405.99 206.751Q418 222 399 232L72 271Q45 266 47.119 252.761L47.257 252.392C48.745 248.275 48.255 243.193 49.478 238.639C51.027 232.874 54.114 228.984 56.167 223.65C56.834 221.92 56.482 217.754 56.841 215.824C59.013 192.103 74.96 169.801 96.132 159.184C100.06 157.215 104.4 156.011 108.413 154.433C110.814 149.557 113.319 144.37 116.305 139.824C125.485 126.079 138.94 115.745 154.586 110.423C165.908 106.558 176.105 106.133 187.86 107.351Z" fill="white"/><path d="M245.516 94.584C254.042 93.402 267.412 96.261 275.051 100.195C290.217 108.008 298.615 118.29 304.017 134.085C309.735 133.002 315.61 133.027 321.319 134.158C333.622 136.694 344.413 144.018 351.315 154.515C355.864 161.448 358.663 169.382 359.47 177.636C360.396 186.399 358.52 186.3 351.507 187.101C339.967 188.419 342.99 185.539 340.381 177.007C339.544 174.289 338.405 171.673 336.985 169.208C328.569 154.682 312.995 148.633 297.42 152.81C295.151 153.345 290.903 153.994 289.876 151.158C287.835 145.52 286.714 140.52 283.585 135.201C277.858 125.25 268.336 118.054 257.201 115.262C239.428 110.824 218.937 120.428 210.117 135.628C198.035 156.448 205.037 150.218 185.307 144.719C163.103 139.529 144.727 153.713 138.268 174.562C136.596 178.597 137.837 187.441 132.062 188.3C129.234 188.72 126.219 188.386 123.115 188.936C109.438 191.359 97.697 200.851 92.946 213.976C91.253 218.653 92.688 224.752 85.736 225.13C72.97 227.884 72.928 220.838 75.757 210.992C82.194 188.581 99.13 174.017 122.083 170.982C122.44 169.281 122.883 167.598 123.41 165.941C128.271 150.769 138.997 138.172 153.199 130.956C166.717 124.207 180.631 123.948 194.795 128.655C205.981 108.81 222.454 96.519 245.516 94.584ZM309.874 0.146C319.169 0.263 325.89 6.005 325.242 15.662C324.197 30.244 322.248 44.785 320.574 59.308C320.169 62.826 319.707 67.493 317.84 70.556C315.879 73.779 312.41 75.802 308.824 76.644C307.386 76.775 305.789 76.932 304.363 76.699C291.185 74.545 293.501 61.76 293.962 52.071L294.93 32.937C295.166 28.506 295.536 23.697 295.678 19.295C296.033 8.452 298.737 2.447 309.874 0.146ZM35.148 246.501C42.936 241.408 44.634 246.337 47.12 252.76C48.709 257.169 52.524 265.918 52.626 270.291C51.131 273.164 47.422 276.143 44.365 274.149C38.957 270.622 37.74 258.528 34.427 252.952C33.209 250.902 34.312 248.198 35.148 246.501ZM378.919 17.678C381.836 17.488 384.368 17.7 387.054 18.925C390.551 20.542 393.24 23.508 394.509 27.144C397.313 35.396 391.681 41.217 387.229 47.499L375.281 64.243L363.62 80.631C359.697 86.082 358.082 89.899 351.391 92.161C348.545 92.893 343.886 92.406 341.475 90.722C334.373 85.762 334.26 78.563 338.446 71.914C348.856 55.372 358.863 38.686 369.734 22.491C371.435 19.956 376.174 18.395 378.919 17.678ZM13.601 259.29C14.094 259.263 16.083 259.308 16.477 259.559C22.726 263.778 28.801 269.237 34.582 274.166C39.569 278.418 37.558 283.376 31.965 285.403C31.189 285.415 29.652 285.361 28.969 284.953C23.404 281.879 18.694 276.666 13.569 273.092C7.949 269.172 4.726 261.722 13.601 259.29ZM418.97 71.49C421.479 71.469 423.321 71.704 425.623 72.774C429.053 74.359 431.673 77.289 432.866 80.87C434.569 85.8 432.709 92.855 428.515 95.858C422.93 99.853 416.41 103.499 410.535 107.11C402.333 112.153 394.14 117.143 385.862 122.05C384.86 122.645 383.484 123.099 382.372 123.455C378.647 123.956 375.19 123.668 372.066 121.353C369.519 119.467 367.809 116.725 367.389 113.568C366.999 110.611 367.705 107.031 369.572 104.67C372.096 101.474 409.19 74.895 413.376 72.827C415.038 72.003 417.142 71.72 418.97 71.49ZM4.58 290.973C8.997 290.372 20.199 292.961 25.158 293.425C31.617 294.029 33.72 301.547 26.73 305.358C24.426 305.603 18.703 304.89 16.204 304.405C10.309 303.257 -1.506 304.399 0.74 294.985C1.252 292.84 2.864 291.911 4.58 290.973Z" fill="#de3525"/><path d="M346.933 349.518C335.708 362.018 329.155 368.146 315.808 378.252C306.437 384.205 300.411 388.374 290.04 393.326C273.216 400.942 259.006 405.324 240.526 407.791C230.486 408.608 224.697 408.883 214.522 408.717C200.82 408.173 180.195 404.765 167.509 399.297C165.269 398.187 160.797 396.584 158.118 395.353C150.032 391.714 142.369 387.199 135.264 381.894C106 360 88 328 77.088 294.011C74.001 285.661 62.938 255.037 66.047 247.768C67.9 243.9 71.7 243.8 77.471 243.156L148.32 234.251L288.808 217.209L376.526 206.483C385.3 205.5 389.2 210.6 390.222 216.24C396.068 239.392 388.773 272.279 380.449 293.777C376.68 303.437 372.125 312.768 366.826 321.683C361.005 331.512 354.349 340.825 346.933 349.518Z" fill="#de3525" stroke="#fffcfa" stroke-width="5"/><path d="M260.88 298.728C264.261 298.19 267.779 300.915 268.125 304.24C270.778 329.939 251.583 357.895 224.025 341.433C223.736 341.232 223.448 341.031 223.164 340.824C216.769 336.196 212.718 328.439 211.644 320.752C211.042 316.444 210.121 310.279 212.993 306.648C213.778 305.498 215.953 304.566 217.271 304.311C222.043 303.397 227.072 302.882 231.896 302.273C241.549 301.015 251.21 299.835 260.88 298.728ZM187.469 259.588C197.538 258.638 201.656 266.298 202.19 274.967C202.853 285.739 208.188 299.701 193.805 303.991C180.112 305.441 178.879 293.917 177.994 283.943C177.091 273.757 174.39 263.043 187.469 259.588ZM279.292 248.971C293.426 247.624 294.322 258.738 295.254 268.999C296.142 278.78 298.763 289.955 286.046 293.256C273.379 294.825 271.264 283.685 270.642 274.265C269.956 263.933 266.273 253.327 279.292 248.971Z" fill="white"/></svg>KinTaoRai</span>
         <a href="../../en/faq/">FAQ</a>

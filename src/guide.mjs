@@ -1,111 +1,247 @@
+import { readFileSync } from 'node:fs';
 import { topics } from './features.mjs';
+import { media, svg, escapeText } from '../docs/feature-media.js';
+const silk = readFileSync(new URL('./feature-silk.svg', import.meta.url), 'utf8');
+const summaries = [
+  [
+    'เก็บรูปมื้อเช้าไว้กับราคา จดมื้อโปรดซ้ำ หรือเลือกวันที่จะกินไว้ล่วงหน้า',
+    'Keep photos and prices with each meal, repeat a favorite or plan a few days ahead.',
+  ],
+  [
+    'พิมพ์ “กะเพรา” หรือ “pad kra pao” แล้วเลือกไก่ หมูสับ หรือเนื้อ ค้นได้ทั้งสองภาษาแม้ไม่มีเน็ต',
+    'Search for “กะเพรา” or “pad kra pao” and pick the chicken, pork or beef version. Both languages work offline.',
+  ],
+  [
+    'เจอสินค้าแต่ข้อมูลไม่ครบใช่ไหม พลิกกล่องให้กล้องอ่านฉลาก แล้วตรวจตัวเลขก่อนบันทึก',
+    'Missing nutrition details? Turn the pack around. The camera reads the label and pauses so you can check the numbers.',
+  ],
+  [
+    'ครึ่งแก้ว หนึ่งจาน หรือ 45 กรัม เลือกหน่วยแล้วเลื่อนหรือพิมพ์ตัวเลขได้เลย',
+    'Half a glass, a plate or exactly 45 grams. Slide the ruler or type the amount you ate.',
+  ],
+  [
+    'เลื่อนดูมื้อเก่าได้โดยยังเห็นยอดแคลอรีและงบที่เหลืออยู่ด้านบน',
+    'See your remaining calories and budget at the top, even as you scroll back through meals.',
+  ],
+  [
+    'ตั้งงบวันทำงานกับวันหยุดแยกกัน ย้ายงบไปวันพรุ่งนี้ แล้วย้อนดูว่าวันไหนจ่ายเยอะที่สุด',
+    'Set different budgets for weekdays and weekends. Move a little to tomorrow or see which day cost the most.',
+  ],
+  [
+    'ใช้ค่าประมาณเป็นจุดเริ่มต้น ปรับตัวเลขเอง หรือจดเฉพาะเงินที่ใช้ก็ได้',
+    'Start with an estimate, enter your own numbers or just keep an eye on spending.',
+  ],
+  [
+    'มื้อกลางวันตกมื้อละกี่บาท วันไหนได้โปรตีนคุ้มที่สุด ดูจากมื้อที่คุณจดไว้',
+    'See what you usually spend on lunch and which meals gave you the most protein for your money.',
+  ],
+  [
+    'เลือกรูปมื้อโปรด จัดวางตัวเลขบนภาพ หรือทำเป็นสติกเกอร์พื้นใส คุณเลือกเองว่าจะโชว์ราคาไหม',
+    'Lay your numbers over a favorite meal photo or make a transparent sticker. You choose whether to include the price.',
+  ],
+  [
+    'ดูวันที่จดต่อเนื่อง สถิติส่วนตัว และเหรียญความสำเร็จทั้ง 30 แบบ',
+    'Revisit a logging streak, celebrate a personal best and collect 30 achievements.',
+  ],
+  [
+    'เหลือบดูงบที่เหลือจากวิดเจ็ตวันนี้ แล้วแตะจดอาหารที่กินประจำหรือสแกนบาร์โค้ดจากหน้าจอหลักได้เลย',
+    'Check your balance with Today. Use Quick Log to add a usual food or scan a barcode from your home screen.',
+  ],
+  [
+    'จดได้โดยไม่ต้องสมัคร สำรองข้อมูลก่อนย้ายเครื่อง หรือส่งออกรายการเป็น CSV ได้',
+    'Log without an account. Back up your diary before switching phones or export your meals as a spreadsheet.',
+  ],
+];
+const thematic = [
+  ['จดมื้อโปรด', 'ได้หลายวิธี', 'Log a meal.', 'Your way.', 1, 0, 2],
+  ['กินไปเท่าไหร่', 'เหลืองบเท่าไหร่', 'A closer look', 'at what’s left.', 5, 3, 4],
+  ['มื้อที่จดไว้', 'เล่าอะไรได้บ้าง', 'See your habits', 'take shape.', 8, 6, 7],
+  ['เป็นของคุณ', 'อยู่ในเครื่องคุณ', 'Your diary.', 'On your phone.', 10, 9, 11],
+];
+const covers = [
+  'diary',
+  'lookup',
+  'read',
+  'pack',
+  'home',
+  'history',
+  'target',
+  'insights',
+  'sticker',
+  'badges',
+  'today',
+  'backup',
+];
 
-function escapeText(value) {
-  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-}
-
-export function guide({ t, icon, img, lang, url, base }) {
+export function guide({ t, lang, other, url, base, links, icon }) {
   const chapters = topics(t);
-  const jumpLabel = t('เลือกหัวข้อ', 'Topics');
-  const previous = t('ภาพก่อนหน้า', 'Previous screenshot');
-  const next = t('ภาพถัดไป', 'Next screenshot');
-  const zoom = t('แตะเพื่อขยาย', 'Tap to enlarge');
-  const expand = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>';
-  const control = (action, glyph, label) =>
-    `<button type="button" data-${action} aria-label="${label}">${icon(glyph)}</button>`;
-  const controls = (caption = '', count = '') =>
-    `<div class="guide-controls" data-enhanced>
-      ${control('prev', 'left', previous)}
-      <div aria-live="polite" aria-atomic="true"><strong>${caption}</strong><small>${count}</small></div>
-      ${control('next', 'right', next)}
-    </div>`;
-  const gallery = ({ screens, name }, number) => {
-    const frames = [];
-    for (const screen of screens) {
-      const [, label, width, height] = screen;
-      // The two short launcher widgets fit together on a single gallery page.
-      if (width > height && frames.at(-1)?.widget) {
-        frames.at(-1).images.push(screen);
-        frames.at(-1).label = t('วิดเจ็ตทั้งสองแบบ', 'Today and Quick Log');
-      } else {
-        frames.push({ label, widget: width > height, images: [screen] });
-      }
-    }
-    const slides = frames.map(({ label, widget, images }, i) => {
-      const src = (file, tone) => base + 'assets/' + (widget ? '' : 'screens/') +
-        file + '-' + lang + '-' + tone + (widget ? '.png' : '.webp');
-      const pictures = images.map(([file, caption, w, h]) => {
-        const source = (tone) => src(file, tone);
-        const load = !number && !i ? 'fetchpriority="high"' : 'loading="lazy"';
-        return `<picture data-screen>
-          <source media="(prefers-color-scheme: dark)" srcset="${source('dark')}">
-          <img src="${source('day')}" width="${w}" height="${h}" ${load} decoding="async" alt="${escapeText(name + ' · ' + caption)}">
-        </picture>`;
-      });
-      return `<a class="guide-shot${widget ? ' guide-widget' : ''}" href="${src(images[0][0], 'day')}" data-label="${escapeText(label)}" aria-label="${zoom} · ${escapeText(name + ' · ' + label)}">
-        ${pictures.join('\n')}
-      </a>`;
-    });
-    return `<div class="guide-gallery" role="group" aria-label="${escapeText(name)}">
-        <div class="guide-stage">${slides.join('\n')}</div>
-        ${controls(escapeText(frames[0].label), '1 / ' + frames.length)}
-        <button type="button" class="guide-zoom" data-enhanced>${expand}${zoom}</button>
-      </div>`;
+  const screens = new Map(chapters.flatMap((c) => c.screens.map((row) => [row[0], row])));
+  const source = (k, tone) => {
+    const [, , w, h] = screens.get(k);
+    return (
+      base + 'assets/' + (w > h ? '' : 'screens/') + k + '-' + lang + '-' + tone + (w > h ? '.png' : '.webp')
+    );
   };
-  const chapter = (topic, i) => {
-    const { id, glyph, name, title, tags, entries, link } = topic;
-    const more = link ? `<a class="guide-link" href="${url('home') + link[0]}">${link[1]}${icon('right')}</a>` : '';
-    return `<article class="guide-chapter" id="${id}" data-tags="${escapeText(tags)}" aria-labelledby="${id}-title">
-      <div class="guide-heading">
-        <span class="eyebrow">${icon(glyph)}${escapeText(name)}</span>
-        <h2 id="${id}-title">${escapeText(title)}</h2>
-      </div>
-      ${gallery(topic, i)}
-      <div class="guide-copy">
-        ${entries.map(([heading, body]) =>
-          `<section><h3>${escapeText(heading)}</h3><p>${escapeText(body)}</p></section>`).join('\n        ')}
-        ${more}
-      </div>
-    </article>`;
+  const caption = (k) => screens.get(k)[1];
+  const pic = (k, fast = false) => {
+    const [, , w, h] = screens.get(k);
+    return `<picture data-screen><source media="(prefers-color-scheme: dark)" srcset="${source(k, 'dark')}"><img src="${source(k, 'day')}" width="${w}" height="${h}" ${fast ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${escapeText(caption(k))}"></picture>`;
   };
-  const nav = chapters.map(({ id, name, glyph }) =>
-    `<a href="#${id}">${icon(glyph)}<span>${escapeText(name)}</span></a>`).join('\n');
-  return `<div class="guide">
-    <div class="guide-intro">
-      <div><div class="eyebrow">${icon('book')}${t('คู่มือใช้งานบน Android', 'Android guide')}</div>
-        <h1 class="title">${t('ฟีเจอร์ทั้งหมด', 'All features')}</h1>
-        <p class="desc">${t('ดูก่อนโหลดได้เลย เลื่อนดูหน้าจอจริงของแอปที่ใช้ข้อมูลตัวอย่าง แล้วแตะภาพเพื่อขยาย', 'See how KinTaoRai works before you download it. Browse real Android screens with sample meals and tap any image to enlarge it.')}</p>
-      </div>${img('startLog')}
-    </div>
-    <div class="guide-layout">
-      <aside class="guide-tools" aria-label="${jumpLabel}">
-        <div class="guide-filter" data-enhanced>
-          <div class="guide-field">${icon('search')}
-            <input id="guide-query" type="search" placeholder="${t('ค้นหาฟีเจอร์', 'Search features')}" aria-label="${t('ค้นหาฟีเจอร์', 'Search features')}" autocomplete="off" aria-controls="guide-content">
-            <button type="button" hidden data-clear aria-label="${t('ล้างคำค้น', 'Clear search')}">${icon('close')}</button>
-          </div>
-          <button type="button" class="guide-toggle" aria-controls="guide-topics" aria-expanded="false">${jumpLabel}${icon('down')}</button>
-        </div>
-        <nav id="guide-topics" aria-label="${jumpLabel}">${nav}</nav>
-        <span class="guide-results" aria-live="polite" aria-atomic="true"></span>
-      </aside>
-      <div id="guide-content">
-        <div class="guide-empty" hidden><h2>${t('ยังไม่เจอฟีเจอร์ที่ค้นหา', 'No matching features')}</h2>
-          <p>${t('ลองค้นว่า “ราคา” “สแกน” หรือ “สำรอง”', 'Try “price”, “scan” or “backup”.')}</p>
-          <button type="button" class="ghost" data-clear>${t('ดูทุกหัวข้อ', 'Show all topics')}</button>
-        </div>
-        ${chapters.map(chapter).join('\n')}
+  const { shotButton, phone, crop } = media(t, lang, pic, caption);
+  const search = t('ค้นหาฟีเจอร์', 'Search features');
+  const nav = chapters
+    .map(
+      ({ id, name }, i) =>
+        `<a href="#${id}" data-do="topic" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${escapeText(name)}</a>`,
+    )
+    .join('');
+  const runway = ['browse', 'diary', 'sticker']
+    .map(
+      (k, i) =>
+        `<div class="kn-phone ${['flank flank-a', 'mid', 'flank flank-b'][i]}">${phone(k, true)}</div>`,
+    )
+    .join('');
+  // The full guide stays available with scripts disabled. The dialog reuses its copy and images.
+  function chapter({ name, title, id, tags, entries, screens, link }, i) {
+    return `<article class="guide-chapter" id="${id}" data-tags="${escapeText(tags)}" data-name="${escapeText(name)}" data-cover="${covers[i]}">
+    <h2>${escapeText(title)}</h2>
+    <div class="guide-copy">${entries.map(([heading, text]) => `<section><h3>${escapeText(heading)}</h3><p>${escapeText(text)}</p></section>`).join('')}</div>
+    ${link ? `<div class="guide-more"><a class="kn-demo-link" href="${url('home') + link[0]}">${escapeText(link[1])}</a></div>` : ''}
+    <div class="guide-images">${screens.map(([k]) => `<a href="${source(k, 'day')}" data-screen-key="${k}">${pic(k)}</a>`).join('')}</div>
+  </article>`;
+  }
+  const summary = (n) => escapeText(t(...summaries[n]));
+  function pair() {
+    return (
+      '<div class="kn-pair">' +
+      ['today', 'quick']
+        .map((k) => '<button class="kn-widget"' + shotButton(k) + '>' + pic(k) + '</button>')
+        .join('') +
+      '</div>'
+    );
+  }
+  function cards(n, banner) {
+    const c = chapters[n],
+      key = covers[n];
+    let more =
+      '<button type="button" class="kn-open" data-do="topic" data-i="' +
+      n +
+      '" aria-label="' +
+      t('รายละเอียด', 'Explore') +
+      ' · ' +
+      escapeText(c.name) +
+      '">' +
+      svg('plus') +
+      '</button>';
+    const visual =
+      n === 10
+        ? pair()
+        : n === 8
+          ? '<div class="kn-sides first">' +
+            phone('timeline') +
+            '</div><div class="kn-sides last">' +
+            phone('rings') +
+            '</div>' +
+            phone(key)
+          : n === 5
+            ? '<div class="kn-graph">' + phone(key) + crop(key) + '</div>'
+            : phone(key);
+    return (
+      '<article id="kl-part-' +
+      n +
+      '" data-item="' +
+      n +
+      '" class="kn-piece ' +
+      (banner ? 'lead' : 'minor') +
+      '"><div class="kn-words"><div class="kn-caption">' +
+      escapeText(c.name) +
+      '</div><h3 class="kn-title">' +
+      escapeText(c.title) +
+      '</h3><p>' +
+      summary(n) +
+      '</p><a href="#' +
+      c.id +
+      '" class="kn-read" data-do="topic" data-i="' +
+      n +
+      '">' +
+      t('ดูรายละเอียด', 'Learn more') +
+      svg('right') +
+      '</a></div><div class="kn-exhibit">' +
+      visual +
+      '</div>' +
+      more +
+      '</article>'
+    );
+  }
+
+  const sections = thematic
+    .map(
+      (r, i) =>
+        '<section class="kn-group"><div class="kn-sequence"><h2>' +
+        t(r[0], r[2]) +
+        ' <em>' +
+        t(r[1], r[3]) +
+        '</em></h2><div class="kn-grid">' +
+        cards(r[4], true) +
+        cards(r[5], false) +
+        cards(r[6], false) +
+        '</div></div></section>',
+    )
+    .join('');
+  return `<div id="kin-launch" lang="${lang}" class="complete">
+  <nav class="kn-bar" aria-label="${t('เมนูหลัก', 'Main menu')}">
+    <div class="kn-in">
+      <a class="kn-logo" href="${url('home')}"><img src="${base}assets/icon.svg" alt=""><span>${t('กินเท่าไหร่', 'KinTaoRai')}</span></a>
+      <div class="kn-nav">
+        <button type="button" class="nav-index" data-do="index" aria-expanded="false" aria-controls="kin-topics"><span>${t('ฟีเจอร์', 'Features')}</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
+        <a class="nav-locale" href="${url('features', other)}" lang="${other}" hreflang="${other}" aria-label="${t('English', 'ภาษาไทย')}">${t('EN', 'ไทย')}</a>
+        <button type="button" class="nav-tone" id="theme" aria-pressed="false" aria-label="${t('โหมดมืด', 'Dark mode')}">${icon('moon')}${icon('sun')}</button>
+        <a class="nav-get" href="${url('home')}#install">${t('ดาวน์โหลด', 'Download')}</a>
       </div>
     </div>
-    <div class="guide-end">
-      <h2>${t('อยากลองจดมื้อแรกไหม', 'Ready to log a meal?')}</h2>
-      <div><a class="primary" href="${url('home')}#kw-lunch">${t('ลองจดมื้อกลางวัน', 'Try the lunch demo')}${icon('right')}</a>
-        <a class="ghost" href="${url('home')}#install">${t('วิธีติดตั้งบน Android', 'How to install on Android')}</a></div>
+    <div id="kin-topics" hidden>
+      <label class="kn-find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.25"/><path d="m15.6 15.6 6 6"/></svg><input type="search" autocomplete="off" placeholder="${search}" aria-label="${search}"></label>
+      <div class="kn-links">${nav}</div>
+      <p class="not-found" role="status" hidden>${t('ไม่พบฟีเจอร์นี้ ลองค้นหาว่า “งบ” หรือ “ราคา”', 'No results. Try “budget” or “price”.')}</p>
+      <div class="kn-other">${links(['home', 'features', 'faq', 'privacy'], 'plain')}<a href="${url('home')}#install">${t('ดาวน์โหลด', 'Download')}</a></div>
     </div>
-    <dialog class="guide-lightbox" aria-label="${t('หน้าจอแอป', 'App screenshots')}">
-      <div class="guide-modal-head"><strong></strong>${control('dismiss', 'close', t('ปิด', 'Close'))}</div>
-      <div class="guide-enlarged" tabindex="0" role="button" aria-pressed="false" aria-label="${t('ซูมภาพ', 'Zoom image')}"></div>
-      ${controls()}
-    </dialog>
-  </div>`;
+  </nav>
+  <section class="kn-stage landing" aria-labelledby="launch-heading">
+    <div class="kn-silk" aria-hidden="true">
+      ${silk}
+    </div>
+    <div class="kn-poster">
+      <div class="kn-intro">
+        <h1 id="launch-heading"><span>${t('กินเท่าไหร่', 'Every bite.')}</span> <em>${t('จ่ายเท่าไหร่', 'Every baht.')}</em></h1>
+        <p>${t('จดครั้งเดียว เห็นทั้งแคลอรี สารอาหาร และค่าอาหาร', 'Log a meal. See the calories, macros and cost together.')}</p>
+        <div class="kn-actions">
+          <button class="kn-watch" data-do="watch" type="button"><svg viewBox="0 0 24 24"><path d="M6 4c0-1 1-1.7 2-1.1l13 8c.8.5.8 1.7 0 2.2L8 21c-1 .6-2-.1-2-1.1Z" fill="currentColor" stroke="none"/></svg><span>${t('ดูไฮไลต์', 'Watch highlights')}</span></button>
+          <a class="kn-jump" href="#all-features"><span>${t('ดูทุกฟีเจอร์', 'All features')}</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></a>
+        </div>
+      </div>
+      <div class="kn-runway">${runway}</div>
+    </div>
+    <div class="kn-presentation" role="group" hidden>
+      <button type="button" class="kn-exit" data-do="end" aria-label="${t('ปิดไฮไลต์', 'Close highlights')}"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <div class="kn-scene"></div>
+      <div class="kn-transport">
+        <button type="button" data-do="toggle"></button><div class="kn-track"></div>
+        <button type="button" data-do="forward"><svg viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <main class="kn-body" id="all-features">${sections}</main>
+  <div class="kn-library">${chapters.map(chapter).join('\n')}</div>
+  <div class="kn-end">
+   <strong><span>${t('ลองจด', 'Ready for')}</span> <span class="kn-closer">${t('มื้อแรกกัน', 'your first meal?')}</span></strong>
+   <div><a href="${url('home')}#kw-lunch">${t('ลองจดมื้อกลางวัน', 'Try the lunch demo')}</a>
+   <a href="${url('home')}#install">${t('วิธีติดตั้งบน Android', 'How to install on Android')}</a></div>
+   <p>${t('ภาพจากแอปและวิดเจ็ต Android ใช้ข้อมูลตัวอย่างจากหลายวัน', 'Android screens and widgets show sample data from different days.')}</p>
+  </div>
+  <dialog class="kn-popup">
+    <div class="kn-popup-top"><strong></strong><button type="button" data-do="close" aria-label="${t('ปิด', 'Close')}"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+    <div class="kn-view" tabindex="0"></div>
+  </dialog>
+</div>
+`;
 }

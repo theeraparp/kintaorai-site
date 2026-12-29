@@ -75,7 +75,7 @@ export function topics(t) {
         ['check', t('ตรวจข้อมูลโภชนาการ', 'Check nutrition facts'), 780, 1828],
         ['compare', t('ตรวจค่าที่อ่านได้ต่างกัน', 'Two possible readings'), 780, 1828],
       ],
-      tags: 'barcode EAN UPC OCR camera nutrition facts package product chart สแกน กล้อง ตารางโภชนาการ อ่านฉลาก',
+      tags: 'scan scanner barcode EAN UPC OCR camera nutrition facts package product chart สแกน กล้อง ตารางโภชนาการ อ่านฉลาก',
       entries: [
         [
           t('สแกนหรือพิมพ์เลขบาร์โค้ด', 'Start with a product code'),

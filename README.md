@@ -33,7 +33,9 @@ To refresh `docs/paper.css`, save the current KinTaoRai token collection as a CS
 
 ## Feature guide
 
-Edit the matched Thai and English copy, search terms, image captions and dimensions in `src/features.mjs`. Keep chapter IDs stable for external links. The guide is built as static HTML by `src/guide.mjs`. Search, keyboard and touch navigation and the gallery viewer are enhancements in `docs/features.js`. The browser filters the chapters locally.
+Edit the matched Thai and English copy, search terms, image captions and dimensions in `src/features.mjs`. Keep chapter IDs stable for external links. The guide is built as static HTML by `src/guide.mjs`. The 12 topics appear in four sections. Each opens its original bookmarkable chapter. The unenhanced reading view retains the descriptions and image links if scripts are blocked. The header search filters the chapters locally.
+
+`docs/feature-media.js` renders the Android devices and label enlargements for the build and player. `src/feature-silk.svg` supplies the decorative backdrop. `docs/features.js` controls the six highlights, scroll reveals, keyboard and touch navigation and viewer. The tour plays on request and advances manually when reduced motion is on. Keep screenshots lazy outside the opening group and reuse the site's theme preference. After editing a capture, check its crop in both locales.
 
 Use Android app captures made with sample records for the guide. Each phone screen in `docs/assets/screens/` has four WebP files named `<screen>-<th|en>-<day|dark>.webp`. Keep the screenshot unmodified, review all four versions for private data and test overlays, and supply the intrinsic size. The first collection uses Android QA captures from the release audit and subsequent UI checks. The two launcher widgets reuse the existing Android preview assets. Recheck catalog counts and affected screenshots when the Android release changes.
 

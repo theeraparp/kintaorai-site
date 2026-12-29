@@ -371,3 +371,28 @@ test('both guides expose the same topics, bilingual screenshots and working demo
   }
   assert.deepEqual(records[0], records[1]);
 });
+
+test('launch pages keep the highlights, cards and full reading view in sync', () => {
+  for (const prefix of ['', 'en/']) {
+    const page = readFileSync(new URL(prefix + 'features/index.html', site), 'utf8');
+    const cards = [...page.matchAll(/class="kn-piece (lead|minor)"/g)];
+    assert.equal(cards.length, 12);
+    assert.equal(cards.filter(([, role]) => role === 'lead').length, 4);
+    assert.equal((page.match(/class="kn-group"/g) || []).length, 4);
+    assert.equal((page.match(/fetchpriority="high"/g) || []).length, 3);
+    assert.match(page, /data-do="watch"/);
+    assert.match(page, /data-do="toggle"/);
+    assert.match(page, /data-do="forward"/);
+    assert.match(page, /href="#all-features"/);
+    assert.match(page, /href="[^"]*#install"/);
+    assert.doesNotMatch(page, /data:image\/|data:font\//);
+    const keys = [...page.matchAll(/data-screen-key="([^"]+)"/g)].map(([, k]) => k);
+    assert.equal(new Set(keys).size, 52);
+    for (const [, key] of page.matchAll(/data-key="([^"]+)"/g)) {
+      assert.ok(keys.includes(key), 'Missing gallery source for ' + key);
+    }
+    for (const [, cover, body] of page.matchAll(/data-cover="([^"]+)">([\s\S]*?)<\/article>/g)) {
+      assert.ok(body.includes('data-screen-key="' + cover + '"'), 'Wrong chapter for ' + cover);
+    }
+  }
+});

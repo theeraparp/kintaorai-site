@@ -26,6 +26,7 @@
       } catch {}
     });
     const menu = document.getElementById('site-menu');
+    if (!menu) return; // The feature tour has its own topic picker.
     const toggles = document.querySelectorAll('[data-menu]');
     const setMenu = (open) => {
       menu.hidden = !open;

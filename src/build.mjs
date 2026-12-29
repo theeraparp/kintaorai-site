@@ -190,17 +190,17 @@ function render(lang, page) {
   <link rel="icon" type="image/svg+xml" href="${base}assets/icon.svg">
   <link rel="apple-touch-icon" href="${base}assets/mascot.png">
   <link rel="preload" href="${base}assets/anuphan-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <script src="${base}theme.js?tour=2"></script>
+  <script src="${base}theme.js?tour=${page === 'features' ? 3 : 2}"></script>
   <link rel="stylesheet" href="${base}paper.css?v=1">
   <link rel="stylesheet" href="${base}site.css?tour=9">
   ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=9">' : ''}
 ${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=8"></script>\n  <script type="module" src="' + base + 'motion.js?tour=2"></script>' : ''}
-  ${page === 'features' ? '<link rel="stylesheet" href="' + base + 'features.css?v=1">\n  <script type="module" src="' + base + 'features.js?v=1"></script>' : ''}
+  ${page === 'features' ? '<link rel="stylesheet" href="' + base + 'features.css?v=2">\n  <script type="module" src="' + base + 'features.js?v=2"></script>' : ''}
 </head>
 <body id="top">
-  <div class="kw" lang="${lang}" data-base="${base}">
+  ${page === 'features' ? guide({ t, lang, other, url, base, links, icon }) + '\n  ' : ''}<div class="kw" lang="${lang}" data-base="${base}">
     <div class="page">
-      <header class="head">
+      ${page === 'features' ? '' : `<header class="head">
         <a class="word row" href="${url('home')}" aria-label="${t('กินเท่าไหร่ หน้าหลัก', 'KinTaoRai home')}">${logo}${brand()}</a>
         <nav class="row main-nav" aria-label="${t('เมนูหลัก', 'Main menu')}">
           <button class="plain nav-toggle" ${menuButton}>${t('ลองใช้', 'Try it')}${icon('down')}</button>
@@ -220,7 +220,7 @@ ${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=
           <a href="${url('privacy')}">${icon('shield')}${short.privacy}</a>
         </nav>
       </header>
-      <main>${page === 'home' ? home() : page === 'features' ? guide({ t, icon, img, lang, url, base }) : info()}</main>
+      <main>${page === 'home' ? home() : info()}</main>`}
       <footer class="foot">
         <span>${logo}${brand()}</span>
         ${footerLinks}
