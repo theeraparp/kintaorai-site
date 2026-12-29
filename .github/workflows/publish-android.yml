@@ -1,5 +1,7 @@
 name: Verify and publish Android
 on:
+  repository_dispatch:
+    types: [verify-android]
   workflow_dispatch:
     inputs:
       build:
@@ -24,8 +26,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
-      BUILD: ${{ inputs.build }}
-      EXPECTED: ${{ inputs.sha256 }}
+      BUILD: ${{ inputs.build || github.event.client_payload.build }}
+      EXPECTED: ${{ inputs.sha256 || github.event.client_payload.sha256 }}
       REPO: ${{ github.repository }}
       SIGNER: 92811110102419e8666af6fa36f2aa875ad8a72866be0e0c3112d32e338f477b
     steps:
@@ -43,6 +45,7 @@ jobs:
             select((.assets | length) == 1 and .assets[0].name == "KinTaoRai.apk"
               and .assets[0].digest == $digest and .assets[0].state == "uploaded")
           ' releases.json > draft.json
+          jq -e --arg hash "$EXPECTED" '.body | split("\n") | index("SHA-256 `" + $hash + "`") != null' draft.json
           id=$(jq -r '.assets[0].id' draft.json)
           gh api -H 'Accept: application/octet-stream' "repos/$REPO/releases/assets/$id" > KinTaoRai.apk
           echo "$EXPECTED  KinTaoRai.apk" | sha256sum --check
@@ -61,6 +64,9 @@ jobs:
           "$tools/aapt" dump badging KinTaoRai.apk > manifest.txt
           grep -F "package: name='app.kintaorai.tracker' versionCode='$BUILD'" manifest.txt
           grep -Fx "sdkVersion:'29'" manifest.txt
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            grep '^native-code:' manifest.txt | grep -Fq "'$abi'"
+          done
           "$tools/aapt" dump xmltree KinTaoRai.apk AndroidManifest.xml > manifest-tree.txt
           if grep -E 'application-debuggable|android:testOnly' manifest*.txt; then exit 1; fi
       - name: Publish only if newer, with the verified asset intact
