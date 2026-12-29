@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1050" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="kl-trail" gradientUnits="userSpaceOnUse" x1="180" y1="230" x2="610" y2="932">
+            <stop stop-color="#ffca93"/><stop offset=".16" stop-color="#ff8f5f"/><stop offset=".32" stop-color="#fff6b8"/><stop offset=".51" stop-color="#ff7633"/><stop offset=".77" stop-color="#ff4b42"/><stop offset="1" stop-color="#99003d"/>
+          </linearGradient>
+          <linearGradient id="kl-sunset" gradientUnits="userSpaceOnUse" x1="1190" y1="485" x2="1500" y2="974">
+            <stop stop-color="#ffa598"/><stop offset=".25" stop-color="#ff5654"/><stop offset=".46" stop-color="#fff1b7"/><stop offset=".61" stop-color="#ff8624"/><stop offset=".76" stop-color="#fe3d20"/><stop offset="1" stop-color="#b81544"/>
+          </linearGradient>
+          <radialGradient id="kl-orange" cx=".15" cy=".12" r=".93">
+            <stop stop-color="#fff5bc"/><stop offset=".2" stop-color="#ffbb4d"/><stop offset=".42" stop-color="#ff6b31"/><stop offset=".66" stop-color="#f82131"/><stop offset="1" stop-color="#890742"/>
+          </radialGradient>
+          <radialGradient id="kl-cherry" cx=".7" cy=".52" r=".75">
+            <stop stop-color="#7d074d"/><stop offset=".52" stop-color="#d80037"/><stop offset=".73" stop-color="#ff5247"/><stop offset=".88" stop-color="#ffb279"/><stop offset="1" stop-color="#ffe8ba"/>
+          </radialGradient>
+          <linearGradient id="kl-ray" x1="0" x2=".18" y1=".35" y2=".97"><stop stop-color="#ffedab"/><stop offset=".25" stop-color="#ffb57d"/><stop offset=".62" stop-color="#fd5c4a"/><stop offset=".87" stop-color="#fc3739"/><stop offset="1" stop-color="#c7093f"/></linearGradient>
+          <linearGradient id="kl-white"><stop stop-color="#fff8ed" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity=".75"/><stop offset=".73" stop-color="#ffeeeb" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="kl-aura" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".45" stop-color="#fff2c8" stop-opacity=".25"/><stop offset=".9" stop-color="#ff313a" stop-opacity=".1"/></linearGradient>
+          <linearGradient id="kl-honey" x1="0" y1=".7" x2="1" y2=".45"><stop stop-color="#fa0b4b"/><stop offset=".4" stop-color="#f6231b"/><stop offset=".71" stop-color="#ffb432"/><stop offset=".88" stop-color="#ffd87a"/><stop offset="1" stop-color="#ff6945"/></linearGradient>
+          <filter id="kl-haze" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="46"/></filter>
+          <filter id="kl-frost" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="15"/></filter>
+        </defs>
+        <g filter="url(#kl-haze)" opacity=".85">
+          <path d="M-280 158C203 534 447 709 859 578C1389 411 1624 83 1830 178V1210H-248Z" fill="url(#kl-ray)"/>
+          <path d="M56 1029Q943 899 1730 200L1770 1029Z" fill="url(#kl-sunset)"/>
+        </g>
+        <path d="M-96 196C190 279 315 614 652 665C1033 723 1500 595 1770 716V1140H-150Z" fill="url(#kl-trail)" opacity=".87"/>
+        <path d="M-100 199C190 285 316 620 648 668C1033 723 1500 595 1770 716" stroke="url(#kl-white)" stroke-width="13" fill="none"/>
+        <path d="M-114 198C273 481 224 900 871 884L955 1110H-130Z" fill="url(#kl-orange)"/>
+        <path d="M-40 260C168 428 222 708 530 826C144 777 251 550 -40 457Z" fill="url(#kl-aura)"/>
+        <path d="M-65 310Q75 382 301 666T960 993" fill="none" stroke="#fff0b6" opacity=".62" stroke-width="19" filter="url(#kl-frost)"/>
+        <path d="M1823 135C1422 210 1494 535 1054 656C837 717 253 714 -125 909V1130H1820Z" fill="url(#kl-sunset)"/>
+        <path d="M1753 152C1435 228 1494 535 1054 656C912 700 716 695 444 746" fill="none" stroke="#fffbea" stroke-width="3" opacity=".75"/>
+        <path d="M1760 138C1435 225 1537 524 1253 707C1000 874 491 832 50 1067L1740 1110Z" fill="url(#kl-cherry)"/>
+        <path d="M1717 190C1456 255 1607 691 1157 781C1451 698 1440 427 1717 190" fill="url(#kl-aura)"/>
+        <path d="M1643 275C1434 491 1510 739 1066 775" fill="none" stroke="#ff414e" stroke-width="54" filter="url(#kl-frost)"/>
+        <path d="M-181 501C125 817 315 849 648 866S1334 862 1776 517V1210H-150Z" fill="url(#kl-honey)"/>
+        <path d="M-65 615Q310 999 1003 870T1768 542V1100H-141Z" fill="url(#kl-cherry)"/>
+        <path d="M-145 884C360 578 1056 1193 1769 640V1140H-145Z" fill="url(#kl-sunset)"/>
+      </svg>

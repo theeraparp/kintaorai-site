@@ -100,6 +100,14 @@ if ('IntersectionObserver' in window && 'customElements' in window) {
     }
   }
 
+  const chapters = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      chapters.unobserve(entry.target);
+      if (!reduced.matches && entry.boundingClientRect.top > 0) entry.target.classList.add('appear');
+    }
+  }, { rootMargin: '0px 0px 24px' });
+  document.querySelectorAll('main > section:not(.install-guide)').forEach((section) => chapters.observe(section));
   customElements.define('ktr-mascot', Mascot);
   const sync = () => document.querySelectorAll('ktr-mascot').forEach((actor) => actor.sync());
   document.addEventListener('visibilitychange', sync);

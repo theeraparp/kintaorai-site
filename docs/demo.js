@@ -219,8 +219,6 @@ export function createDemo(lang, base) {
   const sparkle =
     '<svg class="shine sh1" viewBox="0 0 40 44" aria-hidden="true"><path d="M17 0Q18 17 34 21 19 24 17 42 14 24 0 21 15 17 17 0ZM34 0Q35 6 40 7 35 8 34 14 33 8 28 7 33 6 34 0Z"/></svg>';
   const shines = sparkle + sparkle.replace('sh1', 'sh2');
-  const swoop =
-    '<svg viewBox="0 0 290 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10Q100-5 279 6q17 2 3 4Q115 5 23 13Q-5 15 2 10" fill="currentColor"/></svg>';
   const android =
     '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17.8a9 9 0 0 1 18 0H3Z" fill="currentColor"/><path d="m5 5 3 5m11-5-3 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="14" r="1" fill="var(--paper)"/><circle cx="16" cy="14" r="1" fill="var(--paper)"/></svg>';
   const earlyAccess = t('ทดลองใช้ฟรี · Android 10 ขึ้นไป', 'Free early access · Android 10+');
@@ -348,25 +346,17 @@ export function createDemo(lang, base) {
       ['coffee-black', t('สรุปมื้ออาหาร', 'Recaps'), t('ดูย้อนหลังหรือแชร์', 'Look back or share')],
     ];
     return (
-      '<div class="explore cut"><div class="lead"><div class="eyebrow">' +
+      '<div class="explore cut ribbon"><div class="lead"><div class="eyebrow">' +
       android +
       earlyAccess +
       '</div><div aria-live="polite"><h1 class="title">' +
-      titles[s.shot][0] +
-      '<br><span class="em">' +
+      '<span>' + titles[s.shot][0] + '</span>' + t('', ' ') +
+      '<span class="em">' +
       titles[s.shot][1] +
-      swoop +
       '</span></h1><p class="desc">' +
       copy[s.shot] +
       '</p></div><div class="get-app">' +
       download +
-      '<a class="setup-link" href="#install">' +
-      t('วิธีติดตั้ง', 'How to install') +
-      icon('down') +
-      '</a></div>' +
-      '<div class="apk-meta">' +
-      t('ไฟล์ APK จาก GitHub · ยังไม่มีใน Google Play', 'APK from GitHub · Not yet on Google Play') +
-      '</div>' +
       link(
         ['lunch', 'measure', 'recaps'][s.shot],
         'inline try-demo',
@@ -376,11 +366,17 @@ export function createDemo(lang, base) {
           t('ดูสรุปของวันนี้', 'See today’s recap'),
         ][s.shot] + icon('right'),
       ) +
+      '</div><div class="apk-meta">' +
+      t('ไฟล์ APK จาก GitHub · ยังไม่มีใน Google Play', 'APK from GitHub · Not yet on Google Play') +
+      '<a class="setup-link" href="#install">' +
+      t('วิธีติดตั้ง', 'How to install') +
+      icon('down') +
+      '</a></div>' +
       '<div class="row micro">' +
       icon('shield') +
       t('ไม่ต้องสมัครสมาชิก · จดได้แม้ออฟไลน์', 'No sign-up · Log meals offline') +
       '</div></div>' +
-      '<div class="showcase" aria-hidden="true"><div class="disc"></div>' +
+      '<div class="showcase" aria-hidden="true">' +
       shines +
       img('banana-raw', 'float f1') +
       img('th-doh-1-6-20', 'float f2') +
@@ -1103,7 +1099,7 @@ export function createDemo(lang, base) {
       android +
       earlyAccess +
       '</div><h2 class="title" id="get-title">' +
-      t('วิธีติดตั้งบน Android', 'How to install on Android') +
+      t('วิธีติดตั้งบน', 'How to install on') + ' <span class="em">Android</span>' +
       '</h2>' +
       download +
       '<a class="build-link" href="' +

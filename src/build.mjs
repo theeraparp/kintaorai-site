@@ -1,6 +1,6 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { createDemo } from '../docs/demo.js';
-import { guide } from './guide.mjs';
+import { guide, navigation } from './guide.mjs';
 import { sections } from './info.mjs';
 
 const origin = 'https://theeraparp.github.io/kintaorai-site/';
@@ -23,6 +23,9 @@ const logo = createDemo('th', './')
   .logo.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"')
   .replace('var(--leg)', '#351108');
 writeFileSync(new URL('assets/icon.svg', out), logo);
+
+const ribbon = readFileSync(new URL('./feature-silk.svg', import.meta.url), 'utf8');
+writeFileSync(new URL('assets/feature-silk.svg', out), ribbon.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
 
 function render(lang, page) {
   const dir = path(lang, page);
@@ -81,29 +84,26 @@ function render(lang, page) {
           '</a>',
       )
       .join('');
-  const menuButton = 'type="button" aria-expanded="false" aria-controls="site-menu" data-menu';
   const demoLinks = demos()
     .map(([id, glyph, title]) => '<a href="' + anchor(id) + '">' + icon(glyph) + title + '</a>')
     .join('\n');
-  const footerPages = pages.filter((p) => p !== page && p !== 'features' && (page !== 'features' || p !== 'home'));
+  const footerPages = pages.filter((p) => p !== page && (page !== 'features' || p !== 'home'));
   const footerLinks = footerPages
     .map((p) => '<a href="' + url(p) + '">' + (p === 'privacy' ? labels[p] : short[p]) + '</a>')
     .join('\n');
   function info() {
     const isFaq = page === 'faq';
-    const top =
-      '<div class="subhead"><div><div class="eyebrow">' +
-      icon(isFaq ? 'book' : 'shield') +
-      (isFaq
+    const heading = isFaq
+      ? t(['คำถาม', 'ที่พบบ่อย'], ['Frequently asked', 'questions'])
+      : t(['นโยบาย', 'ความเป็นส่วนตัว'], ['Privacy', 'policy']);
+    const top = `<div class="subhead ribbon">
+      <div class="eyebrow">${icon(isFaq ? 'book' : 'shield')}${isFaq
         ? t('เริ่มใช้งาน', 'Getting started')
-        : t('KinTaoRai · แอป Android และเว็บไซต์', 'KinTaoRai · Android app and website')) +
-      '</div><h1 class="title">' +
-      labels[page] +
-      '</h1><p class="desc">' +
-      desc[page] +
-      '</p></div>' +
-      img(isFaq ? 'morning' : 'startLog') +
-      '</div>';
+        : t('KinTaoRai · แอป Android และเว็บไซต์', 'KinTaoRai · Android app and website')}</div>
+      <h1 class="title"><span>${heading[0]}</span>${t('', ' ')}<span class="em">${heading[1]}</span></h1>
+      <p class="desc">${desc[page]}</p>
+      ${img(isFaq ? 'morning' : 'startLog')}
+    </div>`;
     if (isFaq) {
       const questions = faq()
         .map(
@@ -190,37 +190,23 @@ function render(lang, page) {
   <link rel="icon" type="image/svg+xml" href="${base}assets/icon.svg">
   <link rel="apple-touch-icon" href="${base}assets/mascot.png">
   <link rel="preload" href="${base}assets/anuphan-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <script src="${base}theme.js?tour=${page === 'features' ? 3 : 2}"></script>
+  <script src="${base}theme.js?tour=4"></script>
   <link rel="stylesheet" href="${base}paper.css?v=1">
   <link rel="stylesheet" href="${base}site.css?tour=9">
   ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=9">' : ''}
-${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=8"></script>\n  <script type="module" src="' + base + 'motion.js?tour=2"></script>' : ''}
-  ${page === 'features' ? '<link rel="stylesheet" href="' + base + 'features.css?v=2">\n  <script type="module" src="' + base + 'features.js?v=2"></script>' : ''}
+${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=9"></script>\n  <script type="module" src="' + base + 'motion.js?tour=3"></script>' : ''}
+  <link rel="stylesheet" href="${base}features.css?v=2">
+  ${page === 'features' ? '<script type="module" src="' + base + 'features.js?v=2"></script>' :
+    '<link rel="stylesheet" href="' + base + 'launch.css?v=1">'}
 </head>
-<body id="top">
-  ${page === 'features' ? guide({ t, lang, other, url, base, links, icon }) + '\n  ' : ''}<div class="kw" lang="${lang}" data-base="${base}">
+<body id="top" class="view-${page}">
+  ${page === 'features' ? guide({ t, lang, other, url, base, links, icon }) :
+    `<div id="kin-launch" class="site-nav" lang="${lang}">
+    ${navigation({ t, other, url, base, links, icon, page, demoLinks })}
+  </div>`}
+  <div class="kw" lang="${lang}" data-base="${base}">
     <div class="page">
-      ${page === 'features' ? '' : `<header class="head">
-        <a class="word row" href="${url('home')}" aria-label="${t('กินเท่าไหร่ หน้าหลัก', 'KinTaoRai home')}">${logo}${brand()}</a>
-        <nav class="row main-nav" aria-label="${t('เมนูหลัก', 'Main menu')}">
-          <button class="plain nav-toggle" ${menuButton}>${t('ลองใช้', 'Try it')}${icon('down')}</button>
-          ${links(['features', 'faq', 'privacy'], 'plain')}
-        </nav>
-        <div class="settings row">
-          <a href="${url(page, other)}" lang="${other}" hreflang="${other}" aria-label="${t('English', 'ภาษาไทย')}">${icon('globe')}${t('EN', 'ไทย')}</a>
-          <button type="button" id="theme" aria-label="${t('โหมดมืด', 'Dark mode')}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
-          <button class="mobile-menu" ${menuButton} aria-label="${t('เมนู', 'Menu')}">${icon('more')}</button>
-        </div>
-        <nav class="pop-nav" id="site-menu" aria-label="${t('ลองใช้ฟีเจอร์', 'Try the demos')}" hidden>
-          ${demoLinks}
-          <hr>
-          ${page === 'home' ? '' : '<a href="' + url('home') + '">' + icon('home') + short.home + '</a>'}
-          <a href="${url('features')}"${page === 'features' ? ' aria-current="page"' : ''}>${icon('book')}${t('ฟีเจอร์ทั้งหมด', 'All features')}</a>
-          <a href="${url('faq')}">${icon('heart')}${short.faq}</a>
-          <a href="${url('privacy')}">${icon('shield')}${short.privacy}</a>
-        </nav>
-      </header>
-      <main>${page === 'home' ? home() : info()}</main>`}
+      ${page === 'features' ? '' : `<main>${page === 'home' ? home() : info()}</main>`}
       <footer class="foot">
         <span>${logo}${brand()}</span>
         ${footerLinks}

@@ -25,34 +25,68 @@
         sessionStorage.setItem(key, tone);
       } catch {}
     });
-    const menu = document.getElementById('site-menu');
-    if (!menu) return; // The feature tour has its own topic picker.
-    const toggles = document.querySelectorAll('[data-menu]');
-    const setMenu = (open) => {
-      menu.hidden = !open;
-      toggles.forEach((button) => button.setAttribute('aria-expanded', String(open)));
+    // The Features player manages its own overlay and search shortcuts.
+    const bar = document.querySelector('.site-nav');
+    if (!bar) return;
+    const menu = bar.querySelector('#kin-topics');
+    const toggle = bar.querySelector('.nav-index');
+    const find = menu.querySelector('input');
+    const results = [...menu.querySelectorAll('.kn-links a')];
+    const normalize = (text) => text.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
+    const filter = () => {
+      const query = normalize(find.value);
+      for (const a of results) a.hidden = !normalize(a.textContent + ' ' + a.dataset.terms).includes(query);
+      menu.querySelector('.not-found').hidden = results.some((a) => !a.hidden);
     };
+    const close = () => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      find.value = '';
+      filter();
+    };
+    toggle.addEventListener('click', () => {
+      if (!menu.hidden) return close();
+      toggle.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      menu.scrollTop = 0;
+      if (matchMedia('(pointer:fine)').matches) find.focus({ preventScroll: true });
+    });
+    find.addEventListener('input', filter);
+    find.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        results.find((a) => !a.hidden)?.click();
+      }
+    });
     document.addEventListener('click', (event) => {
-      const toggle = event.target.closest('[data-menu]');
-      if (toggle) {
-        setMenu(menu.hidden);
-        if (event.detail === 0 && !menu.hidden) menu.querySelector('a').focus();
-      } else if (!menu.hidden) setMenu(false);
+      if (toggle.contains(event.target)) return;
+      if (!menu.contains(event.target) || event.target.closest('a')) close();
     });
     document.addEventListener('focusin', (event) => {
-      if (!menu.hidden && !event.target.closest('#site-menu,[data-menu]')) setMenu(false);
+      if (!bar.contains(event.target)) close();
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || menu.hidden) return;
-      setMenu(false);
-      [...toggles].find((button) => button.offsetWidth)?.focus({ preventScroll: true });
+      if (event.key === 'Escape' && !menu.hidden) {
+        close();
+        toggle.focus({ preventScroll: true });
+      }
     });
+    bar.classList.add('enhanced');
+    window.addEventListener('pageshow', close);
+    const locale = bar.querySelector('.nav-locale');
+    const syncLink = () => {
+      locale.hash = location.hash;
+    };
+    syncLink();
+    window.addEventListener('hashchange', syncLink);
     if (!document.querySelector('.pnav')) return;
     const links = [...document.querySelectorAll('.pnav a')];
     const topics = links.map((link) => document.getElementById(link.hash.slice(1)));
     let current;
     function syncTopic() {
-      const next = topics.findLastIndex((a) => a.getBoundingClientRect().top <= 80);
+      const threshold = bar.getBoundingClientRect().bottom + 32;
+      const next = topics.findLastIndex((a) => a.getBoundingClientRect().top <= threshold);
       const i =
         window.scrollY + window.innerHeight >= root.scrollHeight - 4 ? links.length - 1 : Math.max(next, 0);
       if (i === current) return;

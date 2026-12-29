@@ -316,7 +316,7 @@ test('all six app moments have self-contained vectors and matching static fallba
 test('website styles use the Paper collection in both themes', () => {
   const load = (name) => readFileSync(new URL(name, site), 'utf8');
   const tokens = load('paper.css');
-  const styles = load('site.css') + load('features.css') + '\n' + load('home.css');
+  const styles = ['site.css', 'features.css', 'home.css', 'launch.css'].map(load).join('\n');
   assert.match(styles, /font-weight:100 700;[^}]*anuphan-variable\.ttf/);
   assert.doesNotMatch(styles, /#[0-9a-f]{3,8}\b/i, 'Choose a Paper token for UI colors');
   const definitions = new Set(
@@ -395,4 +395,34 @@ test('launch pages keep the highlights, cards and full reading view in sync', ()
       assert.ok(body.includes('data-screen-key="' + cover + '"'), 'Wrong chapter for ' + cover);
     }
   }
+});
+
+test('all public pages share one topic menu with real, localized chapter links', () => {
+  for (const prefix of ['', 'en/']) {
+    const guide = new URL(prefix + 'features/index.html', site);
+    const articles = readFileSync(guide, 'utf8');
+    const ids = [...articles.matchAll(/<article class="guide-chapter" id="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(ids.length, 12);
+    for (const route of ['', 'features/', 'privacy/', 'faq/']) {
+      const page = new URL(prefix + route + 'index.html', site);
+      const html = readFileSync(page, 'utf8');
+      assert.equal(html.split('class="kn-bar"').length - 1, 1);
+      assert.equal(html.split('id="theme"').length - 1, 1);
+      const menu = html.match(/<div class="kn-links">(.+?)<\/div>/)[1];
+      const targets = [...menu.matchAll(/href="([^"]+)"/g)].map((m) => new URL(m[1], page));
+      assert.deepEqual(targets.map((url) => url.hash.slice(1)), ids);
+      for (const url of targets) assert.equal(new URL('./', url).href, new URL('./', guide).href);
+      if (route !== 'features/') {
+        assert.match(html, /launch\.css\?/);
+        assert.match(html, /class="[^"]*ribbon"/);
+        assert.equal(html.split('class="kn-other kn-demos"').length - 1, 1);
+      }
+    }
+  }
+});
+
+test('the shared ribbon matches the feature tour illustration', () => {
+  const source = readFileSync(new URL('../src/feature-silk.svg', site), 'utf8');
+  const graphic = readFileSync(new URL('assets/feature-silk.svg', site), 'utf8');
+  assert.equal(graphic.replace(' xmlns="http://www.w3.org/2000/svg"', ''), source);
 });

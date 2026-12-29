@@ -73,6 +73,34 @@ const covers = [
   'backup',
 ];
 
+export function navigation({ t, other, url, base, links, icon, page, chapters = topics(t), demoLinks }) {
+  const search = t('ค้นหาฟีเจอร์', 'Search features');
+  const nav = chapters
+    .map(
+      ({ id, name, tags, title }, i) =>
+        `<a href="${page === 'features' ? '' : url('features')}#${id}" data-do="topic" data-terms="${escapeText(tags + ' ' + title)}" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${escapeText(name)}</a>`,
+    )
+    .join('');
+  return `<nav class="kn-bar" aria-label="${t('เมนูหลัก', 'Main menu')}">
+    <div class="kn-in">
+      <a class="kn-logo" href="${url('home')}"><img src="${base}assets/icon.svg" alt=""><span>${t('กินเท่าไหร่', 'KinTaoRai')}</span></a>
+      <div class="kn-nav">
+        <button type="button" class="nav-index" data-do="index" aria-expanded="false" aria-controls="kin-topics"><span>${t('ฟีเจอร์', 'Features')}</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
+        <a class="nav-locale" href="${url(page, other)}" lang="${other}" hreflang="${other}" aria-label="${t('English', 'ภาษาไทย')}">${t('EN', 'ไทย')}</a>
+        <button type="button" class="nav-tone" id="theme" aria-pressed="false" aria-label="${t('โหมดมืด', 'Dark mode')}">${icon('moon')}${icon('sun')}</button>
+        <a class="nav-get" href="${page === 'home' ? '' : url('home')}#install">${t('ดาวน์โหลด', 'Download')}</a>
+      </div>
+    </div>
+    <div id="kin-topics" hidden>
+      <label class="kn-find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.25"/><path d="m15.6 15.6 6 6"/></svg><input type="search" autocomplete="off" placeholder="${search}" aria-label="${search}"></label>
+      <div class="kn-links">${nav}</div>
+      <p class="not-found" role="status" hidden>${t('ไม่พบฟีเจอร์นี้ ลองค้นหาว่า “งบ” หรือ “ราคา”', 'No results. Try “budget” or “price”.')}</p>
+      ${demoLinks ? '<div class="kn-other kn-demos">' + demoLinks + '</div>' : ''}
+      <div class="kn-other">${links(['home', 'features', 'faq', 'privacy'], 'plain')}<a href="${page === 'home' ? '' : url('home')}#install">${t('ดาวน์โหลด', 'Download')}</a></div>
+    </div>
+  </nav>`;
+}
+
 export function guide({ t, lang, other, url, base, links, icon }) {
   const chapters = topics(t);
   const screens = new Map(chapters.flatMap((c) => c.screens.map((row) => [row[0], row])));
@@ -88,13 +116,6 @@ export function guide({ t, lang, other, url, base, links, icon }) {
     return `<picture data-screen><source media="(prefers-color-scheme: dark)" srcset="${source(k, 'dark')}"><img src="${source(k, 'day')}" width="${w}" height="${h}" ${fast ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${escapeText(caption(k))}"></picture>`;
   };
   const { shotButton, phone, crop } = media(t, lang, pic, caption);
-  const search = t('ค้นหาฟีเจอร์', 'Search features');
-  const nav = chapters
-    .map(
-      ({ id, name }, i) =>
-        `<a href="#${id}" data-do="topic" data-i="${i}"><span>${String(i + 1).padStart(2, '0')}</span>${escapeText(name)}</a>`,
-    )
-    .join('');
   const runway = ['browse', 'diary', 'sticker']
     .map(
       (k, i) =>
@@ -189,23 +210,7 @@ export function guide({ t, lang, other, url, base, links, icon }) {
     )
     .join('');
   return `<div id="kin-launch" lang="${lang}" class="complete">
-  <nav class="kn-bar" aria-label="${t('เมนูหลัก', 'Main menu')}">
-    <div class="kn-in">
-      <a class="kn-logo" href="${url('home')}"><img src="${base}assets/icon.svg" alt=""><span>${t('กินเท่าไหร่', 'KinTaoRai')}</span></a>
-      <div class="kn-nav">
-        <button type="button" class="nav-index" data-do="index" aria-expanded="false" aria-controls="kin-topics"><span>${t('ฟีเจอร์', 'Features')}</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
-        <a class="nav-locale" href="${url('features', other)}" lang="${other}" hreflang="${other}" aria-label="${t('English', 'ภาษาไทย')}">${t('EN', 'ไทย')}</a>
-        <button type="button" class="nav-tone" id="theme" aria-pressed="false" aria-label="${t('โหมดมืด', 'Dark mode')}">${icon('moon')}${icon('sun')}</button>
-        <a class="nav-get" href="${url('home')}#install">${t('ดาวน์โหลด', 'Download')}</a>
-      </div>
-    </div>
-    <div id="kin-topics" hidden>
-      <label class="kn-find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.25"/><path d="m15.6 15.6 6 6"/></svg><input type="search" autocomplete="off" placeholder="${search}" aria-label="${search}"></label>
-      <div class="kn-links">${nav}</div>
-      <p class="not-found" role="status" hidden>${t('ไม่พบฟีเจอร์นี้ ลองค้นหาว่า “งบ” หรือ “ราคา”', 'No results. Try “budget” or “price”.')}</p>
-      <div class="kn-other">${links(['home', 'features', 'faq', 'privacy'], 'plain')}<a href="${url('home')}#install">${t('ดาวน์โหลด', 'Download')}</a></div>
-    </div>
-  </nav>
+  ${navigation({ t, other, url, base, links, icon, page: 'features', chapters })}
   <section class="kn-stage landing" aria-labelledby="launch-heading">
     <div class="kn-silk" aria-hidden="true">
       ${silk}

@@ -16,7 +16,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 - Edit the shared page templates in `src/build.mjs` and bilingual information in `src/info.mjs`.
 - `docs/demo.js` renders the homepage at build time and supplies the shared receipt, Thai food search, label scan simulation and portion ruler. `docs/interactive.js` connects these controls in the browser.
-- `docs/site.css` contains shared layout and navigation. `docs/home.css` adds responsive feature sections and the demo controls.
+- `docs/site.css` contains shared layout and navigation. `docs/home.css` adds responsive feature sections and the demo controls. `src/guide.mjs` builds the shared navigation and Features page. The homepage, FAQ and privacy policy use `docs/launch.css` with the shared header styles from `docs/features.css`. Edit the ribbon artwork in `src/feature-silk.svg` and rebuild to update every page.
 - `docs/foods.js` contains 44 sample foods with illustrative prices. Additional illustrations share a local sprite. Keep food IDs and their order stable or version the session key when changing the catalog.
 - The tab remembers demo selections across language and theme changes. It does not store free-text searches or request camera access. The fictional carton illustrates the barcode and label review flow.
 - Rebuild and commit the generated HTML with the source. GitHub Pages serves `/docs` on `main`.
