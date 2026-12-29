@@ -6,12 +6,12 @@
  --shade:0 12px 38px -12px var(--shadow);
 }
 .kw .food-pixel{aspect-ratio:1;height:auto;flex:none}
-.kw .market,.kw .budget,.kw .homescreen,.kw .closing{
+.kw .market,.kw .scan-chapter,.kw .budget,.kw .homescreen,.kw .closing{
  clip-path:inset(0 -100vmax);box-shadow:0 0 0 100vmax var(--section-fill)
 }
 .kw .market{--section-fill:var(--soft)}
 .kw .budget{--section-fill:var(--mat)}
-.kw .homescreen{--section-fill:var(--plate)}
+.kw .scan-chapter,.kw .homescreen{--section-fill:var(--plate)}
 .kw .closing{--section-fill:var(--brand)}
 .kw .planner,.kw .scanner,.kw .search-case{scroll-margin-top:var(--spacing-6)}
 .kw :is(.chapter,.directory,.market)>div{min-width:0}
@@ -37,7 +37,7 @@
 .kw .market .story .desc{font-size:clamp(14px,1.68cqw,18px)}
 .kw .market .inline{margin-top:var(--spacing-3)}
 .kw .market .item-end{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex:none}
-.kw .market .item .row{white-space:normal;overflow-wrap:anywhere;line-height:1.26}
+.kw .market .item .row{gap:var(--spacing-3);white-space:normal;overflow-wrap:anywhere;line-height:1.26}
 .kw .market .item span.row span{white-space:normal;flex-shrink:1}
 .kw .cut-item,.kw .replay,.kw .clear-q{display:inline-grid;place-items:center;height:44px;width:44px;color:var(--mut);border-radius:50%;font-size:var(--text-label)}
 .kw .cut-item{margin-right:0}
@@ -46,11 +46,10 @@
 .kw .ticket .items :is(img,.food-pixel){flex:none}
 .kw .sum .long-value{font-size:7.65cqw}
 .kw .sum .longer-value{font-size:6.65cqw}
-@container kin (max-width:660px){
+@container kin (max-width:700px){
  .kw .market .quick-sum{display:flex;width:100%;justify-content:center;align-items:center;gap:9px;font-size:var(--text-control);font-weight:var(--font-weight-bold);min-height:44px;color:var(--ink);border-radius:var(--radius-panel);background:var(--paper);margin:16px auto 0}
  .kw .quick-sum .ic{width:17px}
  .kw .market .inline{margin-top:var(--spacing-2)}
- .kw .market .ticket{transform:none}
 }
 .kw .cut-item:hover,.kw .replay:hover,.kw .clear-q:hover{background:var(--well)}
 .kw .ticket .item{margin-block:4px}
@@ -167,8 +166,8 @@
 .kw .share-print .row{font-size:1.2em;gap:var(--spacing-1);font-weight:var(--font-weight-bold)}
 .kw .journal-mascot{height:7em;margin:14px auto 6px}
 .kw .share-print strong{display:block;letter-spacing:var(--tracking-tighter);font-size:2.25em;line-height:1.22;margin:5px auto}
-.kw .foodline{display:flex;justify-content:center;gap:3px;margin:12px auto}
-.kw .foodline :is(img,.food-pixel){width:14%;max-width:38px;aspect-ratio:1;image-rendering:pixelated}
+.kw .foodline{display:flex;align-items:center;justify-content:center;gap:var(--spacing-3);margin:var(--spacing-4) auto}
+.kw .foodline :is(img,.food-pixel){width:14%;flex-shrink:1;min-width:0;max-width:38px;aspect-ratio:1;image-rendering:pixelated}
 .kw .share-bg{border-radius:var(--radius-sheet);background:radial-gradient(var(--peach) 1.4px,transparent 1.5px) 0 0/17px 17px,var(--mat);display:flex;align-items:center;justify-content:center;min-height:clamp(390px,44cqw,480px);padding:32px 11%}
 .kw .is-strip .share-print{background:var(--receipt);color:var(--ink);border-radius:3px;transform:rotate(-3deg)}
 .kw .is-strip .share-print:after,.kw .is-strip .share-print:before{content:"";position:absolute;inset:100% 0 auto;height:8px;mask:conic-gradient(from -45deg at bottom,var(--color-neutral-1000) 90deg,transparent 0) 0 0/16px 8px repeat-x;background:inherit}
@@ -186,8 +185,10 @@
 .kw .trust p{font-size:clamp(15px,1.64cqw,18px);line-height:1.64;color:var(--mut);margin-top:var(--spacing-3)}
 .kw .trust .inline{margin-top:5px}
 .kw .directory{align-items:start}
+@container kin (min-width:701px){
+ .kw .directory>div:first-child{padding-top:var(--spacing-loose)}
+}
 .kw .directory .folds summary{padding:20px 0}
-.kw .directory .folds .article{margin-left:0}
 .kw .directory .folds summary svg:first-child{color:var(--accent)}
 .kw .closing{background:var(--brand);color:var(--color-neutral-0);padding:var(--section-space) var(--g);text-align:center}
 .kw .closing .primary{background:var(--color-neutral-0);color:var(--color-brand-700);margin-top:var(--spacing-3)}
@@ -214,18 +215,19 @@
 .kw .install-note{display:flex;align-items:flex-start;gap:var(--spacing-4);margin-top:var(--spacing-8);background:var(--plate);border-radius:var(--radius-receipt);padding:var(--panel-space)}
 .kw .install-note .ic{width:24px;height:24px;flex:none;color:var(--accent)}
 .kw .install-note h3{margin-top:0}
-@container (max-width:760px){
- .kw .get-app{justify-content:center}
+@container kin (max-width:660px){
+ .kw .get-app{justify-content:center;flex-direction:column}
+ .kw .get-app .apk{width:min(100%,364px)}
+ .kw .apk-meta{margin-top:0}
+}
+@container kin (max-width:760px){
  .kw .install-guide ol{grid-template-columns:1fr;gap:var(--spacing-6)}
  .kw .install-guide li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--spacing-1) var(--spacing-4)}
  .kw .install-guide li span{grid-row:1/3;width:32px;height:32px}
  .kw .install-guide li h3{margin:var(--spacing-1) 0}
  .kw .install-note{gap:var(--spacing-3)}
 }
-@container (max-width:435px){
- .kw .get-app{flex-direction:column}
- .kw .get-app .apk{width:100%}
- .kw .apk-meta{margin-top:0}
+@container kin (max-width:435px){
  .kw .install-note{display:block}
  .kw .install-note .ic{display:none}
 }
@@ -233,7 +235,8 @@
  .kw .chapter,.kw .directory{gap:5%}
  .kw .story .title{font-size:clamp(30px,4.45cqw,41px)}
  .kw .examples button{padding-inline:10px}
- .kw .market .ticket{width:97%;padding-inline:16px}
+ .kw .market .ticket{width:100%;padding-inline:var(--spacing-4);transform:none}
+ .kw .market .item .row{gap:var(--spacing-item)}
  .kw .market .item-end{gap:0}
  .kw .share-bg{padding-inline:8%}
 }
@@ -249,8 +252,8 @@
  .kw .panel{padding:var(--panel-space);font-size:var(--text-body)}
  .kw .scanner{padding:9px}
  .kw .share-print{font-size:var(--text-control)}
+ .kw .share-print .foodline{gap:var(--spacing-item)}
  .kw .switcher{justify-content:center;margin-top:18px}
- .kw .finder .story .accent{display:inline}
  .kw .examples button{padding-inline:11px}
 
  .kw .scan-inner{text-align:left}
@@ -263,7 +266,6 @@
  .kw .story h2.title,.kw .market h2.title{font-size:clamp(26px,8cqw,30px)}
  .kw .compare,.kw .search-case,.kw .planner{padding:var(--panel-space);font-size:var(--text-control)}
  .kw .compare-row{gap:var(--spacing-2)}
- .kw .market .till{width:100%}
  .kw .ticket .item{font-size:var(--text-meta)}
  .kw .share-print{font-size:var(--text-label);padding-inline:13px}
  .kw .share-bg{padding-inline:8%;min-height:350px}
@@ -292,13 +294,11 @@
 .kw .journal b{overflow-wrap:anywhere}
 @container kin (max-width:700px){
  .kw .directory .folds summary{padding-block:18px}
- .kw .market .ticket{width:100%}
  .kw .ticket .smallnote{font-size:var(--text-caption)}
  .kw .trust .inline{margin-top:var(--spacing-3)}
 }
 @container kin (max-width:365px){
  .kw .compare-row strong{font-size:var(--text-label)}
- .kw .ticket .item .row{gap:var(--spacing-compact)}
  .kw .ticket .item .row span{flex-shrink:1}
  .kw .market .menu{gap:var(--spacing-2)}
  .kw .dial-nums span:last-child{transform:translateX(-62%)}
@@ -316,6 +316,8 @@
 @media (prefers-color-scheme:dark){:root:not([data-tone]) .kw ktr-mascot{background:var(--color-brand-200);border-radius:50%}}
 @container kin (max-width:660px){
   .kw ktr-mascot.float.f3{width:26%;bottom:4%}
+}
+@container kin (max-width:700px){
   .kw .market .till{padding-top:63px}
   .kw ktr-mascot.clerk{height:84px;top:-13px}
 }
@@ -379,7 +381,7 @@
 .kw .all-results,.kw .back-results,.kw .read-again{min-height:44px;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
 .kw .all-results .ic,.kw .unit-heading .ic,.kw .step .ic{width:1em;height:1em}
 .kw .food-result{gap:6px;min-height:64px;padding:0}
-.kw .match-main{display:flex;text-align:left;align-items:center;gap:10px;flex:1;padding-block:12px}
+.kw .match-main{display:flex;text-align:left;align-items:center;gap:var(--spacing-3);flex:1;padding-block:12px}
 .kw .match-pick{display:grid;place-content:center;width:44px;min-height:52px;margin-right:-8px}
 .kw .box{width:1.28em;height:1.28em;flex:none;display:grid;place-items:center;border:1px solid var(--mut);border-radius:.32em;color:var(--paper)}
 .kw .checked{border-color:var(--ink);background:var(--ink)}
@@ -432,7 +434,7 @@
 .kw .meal-value{background:var(--plate);border-radius:var(--radius-receipt);padding:16px;margin:14px 0}
 .kw .meal-value small{font-size:.8em}
 .kw .meal-value .between{flex-wrap:wrap}
-.kw .priced-dish{display:flex;align-items:center;gap:8px;font-size:.9em;padding-block:8px}
+.kw .priced-dish{display:flex;align-items:center;gap:var(--spacing-3);font-size:.9em;padding-block:8px}
 .kw .priced-dish span:last-child{margin-left:auto;white-space:nowrap}
 .kw .priced-dish :is(img,.food-pixel){width:2.15em;image-rendering:pixelated}
 .kw .meal-value .rate{border-top:1px dashed var(--hair);padding-top:10px;font-size:.92em}
@@ -449,7 +451,7 @@
 .kw .is-strip .signature{justify-content:space-between;margin-top:0}
 .kw .share-print .journal-mascot{height:7.4em;margin:0 auto 14px}
 .kw .journal-list{border-block:1px dashed var(--hair);padding:8px 0;margin:10px 0}
-.kw .journal{display:flex;text-align:left;align-items:center;gap:.45em;padding:5px 0;line-height:1.35;font-size:.92em}
+.kw .journal{display:flex;text-align:left;align-items:center;gap:var(--spacing-2);padding:5px 0;line-height:1.35;font-size:.92em}
 .kw .journal :is(img,.food-pixel){width:1.7em;image-rendering:pixelated}
 .kw .journal i{flex:auto;border-bottom:1px dotted var(--mut)}
 .kw .journal b,.kw .journal-split span{white-space:nowrap}
@@ -460,11 +462,8 @@
 .kw .share-bg.is-strip{padding-inline:6%}
 .kw .is-strip .share-print{transform:rotate(-1.5deg);width:min(100%,370px)}
 .kw .is-strip:has(.journal:nth-child(8)) .share-print{transform:none}
-.kw .foodline{align-items:center}
 .kw .switcher button{padding-inline:14px}
 @container kin (max-width:460px){
-  .kw .market .item .row{gap:5px}
-  .kw .market .item-end{gap:0}
   .kw .ticket .total,.kw .portion-total{padding:12px}
   .kw .planner .units button{padding:11px}
   .kw .units small{font-size:max(.82em,12px)}
@@ -474,6 +473,7 @@
   .kw .switcher button{font-size:14px;padding-inline:11px}
   .kw .compare{padding:16px}
   .kw .meal-value{padding:12px}
+  .kw .priced-dish{gap:var(--spacing-item)}
   .kw .slide-panel{padding:12px}
   .kw .journal-split{font-size:max(11px,.8em)}
 }

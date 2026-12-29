@@ -186,8 +186,8 @@ function render(lang, page) {
   <link rel="preload" href="${base}assets/anuphan-variable.ttf" as="font" type="font/ttf" crossorigin>
   <script src="${base}theme.js?tour=1"></script>
   <link rel="stylesheet" href="${base}paper.css?v=1">
-  <link rel="stylesheet" href="${base}site.css?tour=7">
-  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=8">' : ''}
+  <link rel="stylesheet" href="${base}site.css?tour=9">
+  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=9">' : ''}
 ${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=7"></script>\n  <script type="module" src="' + base + 'motion.js?tour=2"></script>' : ''}
 </head>
 <body id="top">
