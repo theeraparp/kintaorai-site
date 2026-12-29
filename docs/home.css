@@ -63,8 +63,8 @@
 .kw .panel,.kw .share-print{font-size:clamp(14px,1.7cqw,18px);font-variant-numeric:tabular-nums}
 .kw .panel h3{font-size:1.25em;letter-spacing:-.025em;line-height:1.25}
 .kw .caption{font-size:clamp(12px,1.38cqw,15px);color:var(--mut);line-height:1.5;text-align:center;margin-top:18px}
-.kw .mosaic{display:flex;align-items:center;justify-content:flex-start;max-width:410px;margin-top:28px;gap:2px}
-.kw .mosaic :is(img,.food-pixel){width:16%;image-rendering:pixelated;aspect-ratio:1}
+.kw .mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;max-width:440px;margin-top:28px;gap:clamp(var(--spacing-3),1.5cqw,var(--spacing-4))}
+.kw .mosaic :is(img,.food-pixel){width:100%;image-rendering:pixelated;aspect-ratio:1}
 .kw .mosaic :is(img,.food-pixel):nth-child(even){transform:translateY(-10%)}
 .kw .search-line{display:flex;align-items:center;gap:9px;padding:var(--spacing-1) var(--spacing-1) var(--spacing-1) var(--spacing-4);background:var(--paper);border-radius:var(--radius-panel);min-height:52px}
 .kw input,.kw select{font:inherit;color:var(--ink);margin:0;border:none;background:transparent}
@@ -282,7 +282,6 @@
 .kw .ticket .item-end{white-space:nowrap}
 .kw .panel .primary{min-height:52px}
 .kw .directory .folds summary{line-height:1.5}
-.kw .finder .mosaic{gap:0}
 .kw .dish-pick select{cursor:pointer}
 .kw .finding{line-height:1.5}
 .kw .scan-inner .ic{flex:none}
