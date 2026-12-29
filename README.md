@@ -20,6 +20,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 - `docs/foods.js` contains 44 sample foods with illustrative prices. Additional illustrations share a local sprite. Keep food IDs and their order stable or version the session key when changing the catalog.
 - The tab remembers demo selections across language and theme changes. It does not store free-text searches or request camera access. The fictional carton illustrates the barcode and label review flow.
 - Rebuild and commit the generated HTML with the source. GitHub Pages serves `/docs` on `main`.
+- Export the square link preview from `docs/assets/night.svg` at 1200 × 1200 px on the Paper surface tint (`#FFF2EF`). Give replacement images a fresh filename so link previews can refresh. Keep `mascot.png` for the touch icon.
 - Anuphan font files are distributed under the [SIL Open Font License](docs/assets/Anuphan-OFL.txt).
 
 The demo uses sample data only. Please keep private information and health records out of public issues.

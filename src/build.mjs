@@ -176,7 +176,10 @@ function render(lang, page) {
   <meta property="og:title" content="${titles[page]}">
   <meta property="og:description" content="${desc[page]}">
   <meta property="og:url" content="${origin + dir}">
-  <meta property="og:image" content="${origin}assets/mascot.png">
+  <meta property="og:image" content="${origin}assets/kintaorai-preview-1200.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
   <meta property="og:image:alt" content="${t('มาสคอตกินเท่าไหร่', 'KinTaoRai rice bowl mascot')}">
   <link rel="icon" type="image/svg+xml" href="${base}assets/icon.svg">
   <link rel="apple-touch-icon" href="${base}assets/mascot.png">
