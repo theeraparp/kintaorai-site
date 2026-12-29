@@ -59,7 +59,7 @@ exec /usr/bin/python3 -I -B -u "$root/tools/promote.py" "$@"
     logs = ROOT / 'logs'
     logs.mkdir(mode=0o700, exist_ok=True)
     agent = dict(Label=LABEL, ProgramArguments=[str(CLIENT), '--auto-from', str(args.from_build), '--publish'],
-                 WorkingDirectory=str(ROOT), RunAtLoad=True, StartInterval=120, ProcessType='Background',
+                 WorkingDirectory=str(ROOT), RunAtLoad=True, StartInterval=120,
                  StandardOutPath=str(logs / 'releases.log'), StandardErrorPath=str(logs / 'releases.err'))
     # Never check out a branch or run downloaded code with access to the signing identity.
     if subprocess.run(['launchctl', 'print', DOMAIN + '/' + LABEL], stdout=subprocess.DEVNULL,
