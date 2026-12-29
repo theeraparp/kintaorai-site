@@ -2,7 +2,7 @@
 
 [ภาษาไทย](https://theeraparp.github.io/kintaorai-site/) · [English](https://theeraparp.github.io/kintaorai-site/en/)
 
-KinTaoRai is an Android food diary for tracking meals and spending. This repository contains the public product website, four connected demos, FAQs and the privacy policy in [Thai](https://theeraparp.github.io/kintaorai-site/privacy/) and [English](https://theeraparp.github.io/kintaorai-site/en/privacy/).
+KinTaoRai is an Android food diary for tracking meals and spending. This repository contains the public product website, four connected demos, a [Thai](https://theeraparp.github.io/kintaorai-site/features/) and [English](https://theeraparp.github.io/kintaorai-site/en/features/) feature guide, FAQs and the privacy policy in [Thai](https://theeraparp.github.io/kintaorai-site/privacy/) and [English](https://theeraparp.github.io/kintaorai-site/en/privacy/).
 
 ## Development
 
@@ -27,9 +27,15 @@ The demo uses sample data only. Please keep private information and health recor
 
 ## Design system
 
-The Website page in the KinTaoRai Paper file covers the homepage, FAQ and privacy policy. Use the 390 px mobile and 1280 px desktop artboards for both languages and themes. The website uses the same variable Anuphan font as the app. The two CSS files use the app's Paper tokens for the interface and keep responsive web dimensions for the larger headings and layouts.
+The Website page in the KinTaoRai Paper file covers the homepage, feature guide, FAQ and privacy policy. Use the 390 px mobile and 1280 px desktop artboards for both languages and themes. The website uses the same variable Anuphan font as the app. The stylesheets use the app's Paper tokens for the interface and keep responsive web dimensions for the larger headings and layouts.
 
 To refresh `docs/paper.css`, save the current KinTaoRai token collection as a CSS export and run `node src/sync-paper.mjs /path/to/paper-export.css`. The script copies the values and aliases used by the website. Check the diff, rebuild, run the tests and review both themes before publishing. The export is a local snapshot, so the public site never needs access to Paper.
+
+## Feature guide
+
+Edit the matched Thai and English copy, search terms, image captions and dimensions in `src/features.mjs`. Keep chapter IDs stable for external links. The guide is built as static HTML by `src/guide.mjs`. Search, keyboard and touch navigation and the gallery viewer are enhancements in `docs/features.js`. The browser filters the chapters locally.
+
+Use Android app captures made with sample records for the guide. Each phone screen in `docs/assets/screens/` has four WebP files named `<screen>-<th|en>-<day|dark>.webp`. Keep the screenshot unmodified, review all four versions for private data and test overlays, and supply the intrinsic size. The first collection uses Android QA captures from the release audit and subsequent UI checks. The two launcher widgets reuse the existing Android preview assets. Recheck catalog counts and affected screenshots when the Android release changes.
 
 ## Homepage motion
 

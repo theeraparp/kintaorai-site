@@ -1,11 +1,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createDemo } from '../docs/demo.js';
+import { guide } from './guide.mjs';
 import { sections } from './info.mjs';
 
 const origin = 'https://theeraparp.github.io/kintaorai-site/';
 const out = new URL('../docs/', import.meta.url);
 const path = (lang, page) => (lang === 'th' ? '' : 'en/') + (page === 'home' ? '' : page + '/');
-const pages = ['home', 'faq', 'privacy'];
+const pages = ['home', 'features', 'faq', 'privacy'];
 const langs = ['th', 'en'];
 const topicIDs = [
   'device',
@@ -32,6 +33,7 @@ function render(lang, page) {
   const url = (p, l = lang) => base + path(l, p);
   const labels = {
     home: t('หน้าแรก', 'Home'),
+    features: t('ฟีเจอร์', 'Features'),
     privacy: t('นโยบายความเป็นส่วนตัว', 'Privacy policy'),
     faq: t('คำถามที่พบบ่อย', 'Frequently asked questions'),
   };
@@ -41,6 +43,7 @@ function render(lang, page) {
       'กินเท่าไหร่ • KinTaoRai จดมื้ออาหาร แคลอรี และค่าใช้จ่าย',
       'KinTaoRai • Food diary and meal budget',
     ),
+    features: t('ฟีเจอร์ทั้งหมด', 'All features') + ' | ' + brand(),
     faq: labels.faq + ' | ' + brand(),
     privacy: labels.privacy + ' | ' + brand(),
   };
@@ -48,6 +51,10 @@ function render(lang, page) {
     home: t(
       'จดอาหาร ดูแคลอรี สารอาหาร และงบค่าอาหารที่เหลือในที่เดียว ดาวน์โหลด APK รุ่นทดลองใช้ก่อนใครได้ฟรีสำหรับ Android 10 ขึ้นไป',
       'Track calories, macros and food spending together. Try the demos or download the free early access APK for Android 10 and later.',
+    ),
+    features: t(
+      'ดูหน้าจอจริงของกินเท่าไหร่ ตั้งแต่ค้นหาอาหารไทย สแกนฉลาก จดมื้ออาหาร ตั้งงบ ไปจนถึงแชร์สรุปและสำรองข้อมูล',
+      'Explore KinTaoRai with real Android screenshots. See how to log meals, scan labels, plan spending, set goals, share recaps and back up your diary.',
     ),
     faq: t(
       'เรื่องที่ควรรู้ก่อนจดมื้อแรกกับกินเท่าไหร่',
@@ -74,12 +81,11 @@ function render(lang, page) {
           '</a>',
       )
       .join('');
-  const features = t('ฟีเจอร์', 'Features');
   const menuButton = 'type="button" aria-expanded="false" aria-controls="site-menu" data-menu';
   const demoLinks = demos()
     .map(([id, glyph, title]) => '<a href="' + anchor(id) + '">' + icon(glyph) + title + '</a>')
     .join('\n');
-  const footerPages = pages.filter((p) => p !== page);
+  const footerPages = pages.filter((p) => p !== page && p !== 'features' && (page !== 'features' || p !== 'home'));
   const footerLinks = footerPages
     .map((p) => '<a href="' + url(p) + '">' + (p === 'privacy' ? labels[p] : short[p]) + '</a>')
     .join('\n');
@@ -184,11 +190,12 @@ function render(lang, page) {
   <link rel="icon" type="image/svg+xml" href="${base}assets/icon.svg">
   <link rel="apple-touch-icon" href="${base}assets/mascot.png">
   <link rel="preload" href="${base}assets/anuphan-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <script src="${base}theme.js?tour=1"></script>
+  <script src="${base}theme.js?tour=2"></script>
   <link rel="stylesheet" href="${base}paper.css?v=1">
   <link rel="stylesheet" href="${base}site.css?tour=9">
   ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=9">' : ''}
-${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=7"></script>\n  <script type="module" src="' + base + 'motion.js?tour=2"></script>' : ''}
+${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=8"></script>\n  <script type="module" src="' + base + 'motion.js?tour=2"></script>' : ''}
+  ${page === 'features' ? '<link rel="stylesheet" href="' + base + 'features.css?v=1">\n  <script type="module" src="' + base + 'features.js?v=1"></script>' : ''}
 </head>
 <body id="top">
   <div class="kw" lang="${lang}" data-base="${base}">
@@ -197,8 +204,7 @@ ${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=
         <a class="word row" href="${url('home')}" aria-label="${t('กินเท่าไหร่ หน้าหลัก', 'KinTaoRai home')}">${logo}${brand()}</a>
         <nav class="row main-nav" aria-label="${t('เมนูหลัก', 'Main menu')}">
           <button class="plain nav-toggle" ${menuButton}>${t('ลองใช้', 'Try it')}${icon('down')}</button>
-          <a class="plain" href="${anchor('features')}">${features}</a>
-          ${links(['faq', 'privacy'], 'plain')}
+          ${links(['features', 'faq', 'privacy'], 'plain')}
         </nav>
         <div class="settings row">
           <a href="${url(page, other)}" lang="${other}" hreflang="${other}" aria-label="${t('English', 'ภาษาไทย')}">${icon('globe')}${t('EN', 'ไทย')}</a>
@@ -209,12 +215,12 @@ ${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=
           ${demoLinks}
           <hr>
           ${page === 'home' ? '' : '<a href="' + url('home') + '">' + icon('home') + short.home + '</a>'}
-          <a href="${anchor('features')}">${icon('book')}${t('ฟีเจอร์ทั้งหมด', 'All features')}</a>
+          <a href="${url('features')}"${page === 'features' ? ' aria-current="page"' : ''}>${icon('book')}${t('ฟีเจอร์ทั้งหมด', 'All features')}</a>
           <a href="${url('faq')}">${icon('heart')}${short.faq}</a>
           <a href="${url('privacy')}">${icon('shield')}${short.privacy}</a>
         </nav>
       </header>
-      <main>${page === 'home' ? home() : info()}</main>
+      <main>${page === 'home' ? home() : page === 'features' ? guide({ t, icon, img, lang, url, base }) : info()}</main>
       <footer class="foot">
         <span>${logo}${brand()}</span>
         ${footerLinks}

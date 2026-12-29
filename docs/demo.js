@@ -80,6 +80,7 @@ export function createDemo(lang, base) {
     lookup: '#kw-lookup',
     measure: '#kw-measure',
     recaps: '#kw-recaps',
+    features: 'features/',
     faq: 'faq/',
     privacy: 'privacy/',
   };
@@ -1064,7 +1065,7 @@ export function createDemo(lang, base) {
         t('อีกบ้าง?', 'can I do?'),
         t('เลือกดูทีละเรื่องได้เลย', 'Explore the app by topic.'),
       ) +
-      link('faq', 'inline', t('คำถามที่พบบ่อย', 'Frequently asked questions') + icon('right')) +
+      link('features', 'inline', t('ดูฟีเจอร์ทั้งหมด', 'Explore all features') + icon('right')) +
       '</div><div class="folds">' +
       all
         .map(

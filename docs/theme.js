@@ -10,7 +10,7 @@
   function sync() {
     const dark = tone ? tone === 'dark' : os.matches;
     root.dataset.tone = dark ? 'dark' : 'day';
-    for (const source of document.querySelectorAll('picture[data-widget] source')) {
+    for (const source of document.querySelectorAll('picture[data-widget] source, picture[data-screen] source')) {
       source.media = dark ? 'all' : 'not all';
     }
     document.getElementById('theme')?.setAttribute('aria-pressed', String(dark));

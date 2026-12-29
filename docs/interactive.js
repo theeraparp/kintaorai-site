@@ -1,4 +1,4 @@
-import { createDemo } from './demo.js?tour=7';
+import { createDemo } from './demo.js?tour=8';
 
 const root = document.querySelector('.kw');
 const get = (sel) => root.querySelector(sel);

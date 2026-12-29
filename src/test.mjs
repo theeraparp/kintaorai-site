@@ -13,7 +13,7 @@ test('all shared links use a full-resolution PNG separate from the touch icon', 
   const height = png.readUInt32BE(20);
   assert.ok(width >= 1200 && width === height);
   for (const prefix of ['', 'en/']) {
-    for (const path of ['', 'faq/', 'privacy/']) {
+    for (const path of ['', 'features/', 'faq/', 'privacy/']) {
       const page = prefix + path + 'index.html';
       const html = readFileSync(new URL(page, site), 'utf8');
       const images = [...html.matchAll(/<meta property="og:image" content="([^"]+)"/g)];
@@ -27,7 +27,7 @@ test('all shared links use a full-resolution PNG separate from the touch icon', 
 
 for (const lang of ['th', 'en']) {
   const prefix = lang === 'en' ? 'en/' : '';
-  for (const path of ['', 'faq/', 'privacy/']) {
+  for (const path of ['', 'features/', 'faq/', 'privacy/']) {
     const page = new URL(prefix + path + 'index.html', site);
     test(lang + ' ' + (path || 'home') + ' links and content', () => {
       const html = readFileSync(page, 'utf8');
@@ -316,7 +316,7 @@ test('all six app moments have self-contained vectors and matching static fallba
 test('website styles use the Paper collection in both themes', () => {
   const load = (name) => readFileSync(new URL(name, site), 'utf8');
   const tokens = load('paper.css');
-  const styles = load('site.css') + '\n' + load('home.css');
+  const styles = load('site.css') + load('features.css') + '\n' + load('home.css');
   assert.match(styles, /font-weight:100 700;[^}]*anuphan-variable\.ttf/);
   assert.doesNotMatch(styles, /#[0-9a-f]{3,8}\b/i, 'Choose a Paper token for UI colors');
   const definitions = new Set(
@@ -334,4 +334,40 @@ test('website styles use the Paper collection in both themes', () => {
       assert.ok(styles.includes('--' + role + ':var(--color-' + token + '-' + mode + '-mode)'));
     }
   }
+});
+
+test('both guides expose the same topics, bilingual screenshots and working demo links', () => {
+  const html = (file) => readFileSync(new URL(file, site), 'utf8');
+  const records = [];
+  for (const prefix of ['', 'en/']) {
+    const locale = prefix ? 'en' : 'th';
+    const guide = html(prefix + 'features/index.html');
+    assert.match(html(prefix + 'index.html'), /href="features\/"/);
+    assert.match(guide, /<a href="[^"]*features\/" class="plain" aria-current="page"/);
+    const chapters = [...guide.matchAll(/<article class="guide-chapter" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+    assert.equal(chapters.length, 12);
+    const ids = chapters.map(([, id]) => id);
+    assert.equal(new Set(ids).size, ids.length);
+    const shots = [];
+    for (const [, id, chapter] of chapters) {
+      assert.ok(guide.includes('href="#' + id + '"'));
+      assert.ok(chapter.includes('<h3>'));
+      const screens = [...chapter.matchAll(/<picture data-screen>([\s\S]*?)<\/picture>/g)];
+      assert.ok(screens.length >= 2, id);
+      for (const [, pair] of screens) {
+        const [, dark] = pair.match(/srcset="([^"]+)"/);
+        const [, day] = pair.match(/src="([^"]+)"/);
+        assert.match(pair, /alt="[^"]+"/);
+        assert.ok(day.includes('-' + locale + '-day.'));
+        assert.equal(dark, day.replace('-day.', '-dark.'));
+        shots.push(day.split('/').at(-1).split('-' + locale + '-')[0]);
+      }
+    }
+    assert.equal(shots.length, 52);
+    assert.equal([...guide.matchAll(/<h3>/g)].length, 53);
+    for (const [id] of createDemo(locale, './').demos()) assert.ok(guide.includes('#kw-' + id));
+    assert.ok(html('sitemap.xml').includes('/kintaorai-site/' + prefix + 'features/'));
+    records.push({ ids, shots });
+  }
+  assert.deepEqual(records[0], records[1]);
 });
