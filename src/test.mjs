@@ -117,7 +117,14 @@ for (const lang of ['th', 'en']) {
     assert.equal(home.match(/--n:50%/g)?.length, 2);
     assert.deepEqual(demo.totals().values, [57, 116, 40]);
     demo.s.share = 1;
-    assert.ok(demo.receiptArt().includes('481 kcal · 62 THB'));
+    const receipt = demo.receiptArt();
+    const items = receipt.split('<div class="journal">');
+    assert.equal(items.length, 5);
+    for (const [i, id] of [38, 4, 0, 1].entries()) {
+      const food = foods[id];
+      assert.ok(items[i + 1].includes(food[lang === 'th' ? 1 : 2]));
+      assert.ok(items[i + 1].includes(food[3] + ' THB'));
+    }
     assert.ok(demo.receiptArt().includes('1,066 kcal'));
     assert.ok(demo.receiptArt().includes('137 THB'));
     demo.setFood(0, 2);
@@ -192,6 +199,41 @@ for (const lang of ['th', 'en']) {
     assert.doesNotMatch(d.results(), /choose-|onerror/);
     assert.doesNotMatch(d.home(), /<img onerror/);
     assert.ok(!JSON.stringify(d.snapshot()).includes('onerror'));
+  });
+  test(lang + ' connected meal demos respect saved prices, quantities and label data', () => {
+    const d = createDemo(lang, './');
+    assert.equal((d.results().match(/class="food-result"/g) || []).length, 5);
+    assert.ok(d.results().includes(lang === 'th' ? 'ดูทั้งหมด' : 'View all'));
+    assert.ok(d.results().includes('data-do="pick-0" aria-pressed="true"'));
+    assert.ok(d.compare().includes('2.82 THB'));
+    assert.ok(d.compare().includes('2.14 THB'));
+    assert.equal((d.planner().match(/data-do="qty-unit-/g) || []).length, 2);
+    d.choose(4);
+    d.updatePrice(20);
+    assert.equal(d.totals().spent,137);
+    d.savePortion();
+    assert.equal(d.totals().spent,157);
+    d.s.share = 1;
+    for (const view of [d.receiptArt(),d.phone(),d.compare()]) {
+      assert.ok(view.includes('12 THB'), 'Breakfast keeps the earlier banana price');
+      assert.ok(view.includes('20 THB'), 'Lunch uses the new price');
+    }
+    d.choose(d.last);
+    d.s.byGram = true;
+    d.setQuantity(125);
+    assert.ok(d.planner().includes('70 kcal'));
+    d.savePortion();
+    assert.equal(d.s.scan,5);
+    assert.equal(d.totals().spent,167);
+    assert.ok(d.scanner().includes('70 kcal · 10 THB'));
+    const en = createDemo('en','./');
+    assert.ok(en.restore(d.snapshot()));
+    assert.equal(en.totals().spent,167);
+    assert.ok(en.planner().includes('125 <small>ml</small>'));
+    assert.ok(en.receiptArt().includes('KinSoy soy milk'));
+    assert.ok(!en.restore({ order: [], prices: { 4: 'not a price' } }));
+    d.s.order = [[2,1]];
+    assert.doesNotMatch(d.compare(), /NaN|Infinity/);
   });
   test(lang + ' partial plate, scanned drink, receipt, recap and restoration', () => {
     const d = createDemo(lang, './');

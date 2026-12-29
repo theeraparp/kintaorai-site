@@ -150,18 +150,9 @@ html[data-tone="day"]{color-scheme:light}html[data-tone="dark"]{color-scheme:dar
 .kw .food-detail span+span{margin-left:auto;text-align:right;font-size:calc(12 * var(--dp));line-height:calc(18 * var(--dp))}
 .kw .pBox{margin:4cqw 0 3cqw;display:flex;gap:2cqw}
 .kw .pBox>span{border-radius:3cqw;background:var(--plate);font-weight:var(--font-weight-semibold);flex:1;padding:3cqw}
-.kw .pBox>span+span{background:var(--soft);color:var(--accent)}
 .kw .pBox small{display:block;margin-top:1cqw;font-weight:var(--font-weight-book);font-size:3.4cqw}
 .kw .ruler{border-radius:4.5cqw;background:var(--brand);color:var(--color-neutral-0);text-align:center;font-weight:var(--font-weight-semibold);padding:4cqw;margin:3cqw 0}
-.kw .ruler .step{background:var(--color-neutral-0);color:var(--color-neutral-900);font-size:3.6cqw;padding:1cqw 3cqw;border-radius:9cqw}
-.kw .ticks{position:relative;margin:3.4cqw 0 1cqw;height:5cqw;background:repeating-linear-gradient(90deg,var(--color-glass-canvas-light) 0 .38cqw,transparent .38cqw 4.86cqw)}
-.kw .ticks:after{content:'';position:absolute;inset:-1cqw 49.5%;background:var(--color-neutral-0);border-radius:.4cqw}
 .kw .rNum{font-size:9cqw;line-height:1.2}
-.kw .recap{border-radius:5cqw;background:var(--soft);padding:4cqw;text-align:center}
-.kw .recap>img{height:29cqw;width:40cqw;margin:1cqw auto 2cqw}
-.kw .recap .big{font-size:11cqw;font-weight:var(--font-weight-bold);color:var(--accent);letter-spacing:-.04em}
-.kw .recap .row{justify-content:center;margin:3cqw 0}
-.kw .recap .row :is(img,.food-pixel){width:10cqw}
 .kw .strip{padding:0 var(--g);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-item);z-index:1;align-items:center;position:relative;background:var(--paper);box-shadow:0 -10px 24px -24px var(--shadow);height:99px;border-top:1px solid var(--hair)}
 .kw .strip button{display:flex;align-items:center;gap:clamp(9px,1.4cqw,16px);border-radius:var(--radius-receipt);padding:var(--spacing-3);font-size:clamp(14px,1.65cqw,18px);letter-spacing:-.015em}
 .kw .strip button strong{display:block}
@@ -327,8 +318,6 @@ html[data-tone="day"]{color-scheme:light}html[data-tone="dark"]{color-scheme:dar
 }
 .kw :is(.float.f3,.menu img){image-rendering:auto}
 .kw .preview-content>.row>img{width:16cqw}
-.kw .recap .between .row>svg:not(.ic){width:6cqw;height:6cqw}
-.kw .recap .between .row{margin:0;font-weight:var(--font-weight-bold)}
 .kw .display .appTop>span:only-child{font-size:5.85cqw;font-weight:var(--font-weight-bold)}
 .kw main{display:block;flex:1}
 
@@ -463,3 +452,32 @@ button:not(:disabled),summary,a {cursor:pointer;touch-action:manipulation}
 }
 
 .kw :is(.panel h3,.meal h3,.ticket h3,.sum b,.story h2,.topic h2,.slide-panel output){font-weight:var(--font-weight-display)}
+
+/* Secondary phone previews share the unit cards, scale and recap details. */
+.kw .display .screen-title{display:flex;align-items:center}
+.kw .display .screen-title>span{font-size:6.3cqw;font-weight:700;gap:3cqw}
+.kw .screen-title i{width:8.7cqw;height:8.7cqw;display:grid;place-items:center;border-radius:50%;background:var(--plate)}
+.kw .screen-title .ic{width:4cqw}
+.kw .showcase:has(.hero-dish) .f2{top:19%}
+.kw .hero-dish{margin:2cqw 0 4cqw}
+.kw .hero-dish :is(img,.food-pixel){width:14cqw;image-rendering:pixelated}
+.kw .hero-dish b{font-size:5cqw;line-height:1.22}
+.kw .hero-dish small{display:block;color:var(--mut);font-size:3.7cqw}
+.kw .unit-heading span{color:var(--accent);display:flex;gap:1cqw;align-items:center;font-size:3.8cqw;font-weight:600}
+.kw .display .pBox{margin:2cqw 0}
+.kw .pBox small{color:var(--mut)}
+.kw .ruler .step{padding:1.4cqw 3cqw;font-size:3.6cqw}
+.kw .display .rNum{display:block;margin:2cqw auto}
+.kw .display .dial{height:8cqw}
+.kw .display .rail i{height:3.5cqw;width:.38cqw}
+.kw .display .rail i:nth-child(odd){height:5cqw}
+.kw .display .dial:after{content:"";position:absolute;left:clamp(0%,var(--q),99%);height:7cqw;width:1cqw;border-radius:1cqw;background:currentColor}
+.kw .display .dial-nums{height:5cqw;position:relative;font-size:3.6cqw}
+.kw .display .sample-field{margin:1cqw 0;min-height:11cqw;padding:2cqw 3cqw}
+.kw .display .portion-total{margin:4cqw 0;padding:3cqw}
+.kw .hero-recap{border-radius:5cqw;background:var(--brand);padding:7cqw 3cqw;color:var(--on);text-align:center;--leg:var(--color-brand-1000)}
+.kw .hero-recap .journal-mascot{display:block;width:40cqw;height:auto;margin:0 auto 4cqw}
+.kw .hero-recap strong{font-size:10cqw;line-height:1.1}
+.kw .hero-recap .foodline{margin:3cqw auto}
+.kw .hero-recap .foodline :is(img,.food-pixel){width:10cqw;max-width:none}
+.kw .hero-actions{background:var(--brand);color:var(--on);border-radius:var(--radius-pill);display:grid;place-items:center;margin-top:5cqw;min-height:11cqw;font-weight:600}

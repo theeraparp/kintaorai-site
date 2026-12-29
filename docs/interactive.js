@@ -1,4 +1,4 @@
-import { createDemo } from './demo.js?tour=5';
+import { createDemo } from './demo.js?tour=7';
 
 const root = document.querySelector('.kw');
 const get = (sel) => root.querySelector(sel);
@@ -9,6 +9,12 @@ const {
   balance,
   ticket,
   compactSum,
+  compare,
+  price,
+  fieldPrice,
+  savePortion,
+  updatePrice,
+  searchAction,
   receiptArt,
   planner,
   scanner,
@@ -16,6 +22,7 @@ const {
   sampleQueries,
   query,
   portionLabels,
+  quantityText,
   portionNumbers,
   actionForPortion,
   qtyOf,
@@ -80,16 +87,20 @@ function refreshOrder(animate = true) {
   }
   get('.ticket .clear').disabled = !s.order.length;
   get('.quick-sum').innerHTML = compactSum();
+  get('.compare').innerHTML = compare();
+  refreshResults();
   get('.preview-content').innerHTML = phone();
   refreshRecap();
   get('.portion-action').innerHTML = actionForPortion();
   root.querySelectorAll('.menu button').forEach((b, i) => {
+    b.querySelector('small').textContent =
+      price(i).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' THB';
     const active = !!qtyOf(i);
     if (b.getAttribute('aria-pressed') === String(active)) return;
     b.setAttribute('aria-pressed', String(active));
     b.querySelector('.add').innerHTML = icon(active ? 'check' : 'plus');
   });
-  if (s.scan === 0 && get('.scan-success')) get('.scanner').innerHTML = scanner();
+  if (s.scan === 5 || get('.scan-success')) get('.scanner').innerHTML = scanner();
   if (animate) {
     pulse(get('.total .money'));
     pulse(get('.quick-sum .ic'));
@@ -105,6 +116,7 @@ function pulse(el) {
   });
 }
 function refreshResults(enter = false) {
+  if (!!query() !== !!get('[data-do=clear-q]')) get('.clear-q').outerHTML = searchAction();
   get('.results').innerHTML = results();
   get('.results').classList.toggle('show-matches', enter);
   root
@@ -114,10 +126,7 @@ function refreshResults(enter = false) {
 function progress(n, kbd) {
   clearTimeout(scanTimer);
   s.scan = n;
-  if (n === 5) {
-    setFood(last, 1);
-    refreshOrder();
-  }
+
   get('.scanner').innerHTML = scanner();
   if (kbd) focusKey(n === 2 ? 'again' : 'progress');
   if (n === 2)
@@ -142,14 +151,20 @@ root.addEventListener('input', (e) => {
   const field = e.target;
   if (field.id === 'dish-query') {
     s.q = field.value;
-    s.limit = 3;
+    s.limit = 5;
     refreshResults();
+  } else if (field.id === 'unit-price') {
+    if (!field.value || !field.validity.valid) return;
+    updatePrice(field.valueAsNumber);
+    get('#portion-values').innerHTML = portionNumbers();
+    get('.portion-action').innerHTML = actionForPortion();
   } else if (field.id === 'qty-range') {
     const value = setQuantity(field.valueAsNumber);
     if (field.valueAsNumber !== value) field.value = String(value);
+    get('#unit-price').value = fieldPrice();
     const [main, other] = portionLabels();
     get('#other-unit').textContent = other;
-    get('#qty-main').textContent = main;
+    get('#qty-main').innerHTML = quantityText();
     field.setAttribute('aria-valuetext', main + ' · ' + other);
     get('#portion-values').innerHTML = portionNumbers();
     get('.portion-action').innerHTML = actionForPortion();
@@ -160,6 +175,10 @@ root.addEventListener('change', (e) => {
     choose(Number(e.target.value));
     get('.planner').innerHTML = planner();
     get('#kt-dish').focus({ preventScroll: true });
+  }
+  if (e.target.id === 'unit-price') {
+    e.target.value = fieldPrice();
+    remember();
   }
   if (e.target.id === 'qty-range') pulse(get('#qty-main'));
   if (['kt-dish', 'qty-range', 'dish-query'].includes(e.target.id)) remember();
@@ -190,23 +209,33 @@ root.addEventListener('click', (e) => {
     if (kbd) focusKey('food-0');
   } else if (a === 'clear-q' || a.startsWith('example-')) {
     s.q = a === 'clear-q' ? '' : sampleQueries()[ix];
-    s.limit = 3;
+    s.limit = 5;
     get('#dish-query').value = s.q;
     refreshResults(true);
     if (a === 'clear-q') get('#dish-query').focus({ preventScroll: true });
   } else if (a === 'more-results') {
-    s.limit = s.limit === 3 ? last : 3;
+    s.limit = s.limit === 5 ? last : 5;
     refreshResults();
-    if (s.limit === 3) get('.search-case').scrollIntoView({ block: 'start' });
+    if (s.limit === 5) get('.search-case').scrollIntoView({ block: 'start' });
     if (kbd) focusKey(a);
-  } else if (a.startsWith('choose-')) {
-    choose(ix);
+  } else if (a === 'scan-q') {
+    get('.scanner').scrollIntoView({ block: 'center' });
+    if (kbd) focusKey('progress');
+  } else if (a.startsWith('pick-')) {
+    setFood(ix, qtyOf(ix) ? 0 : 1);
+    refreshOrder();
+    if (kbd) focusKey(a);
+  } else if (a.startsWith('choose-') || (a === 'progress' && s.scan === 4)) {
+    choose(a === 'progress' ? last : ix);
     get('.planner').innerHTML = planner();
     get(get('.quick-sum').offsetWidth ? '.planner' : '#kw-measure').scrollIntoView();
     if (kbd) get('#qty-range').focus({ preventScroll: true });
   } else if (a === 'progress') {
     if (s.scan === 5) showTicket(kbd);
     else progress(s.scan + 1, kbd);
+    return;
+  } else if (a === 'see-label') {
+    progress(3, kbd);
     return;
   } else if (a === 'again') {
     progress(0, kbd);
@@ -217,8 +246,45 @@ root.addEventListener('click', (e) => {
       get('.planner').innerHTML = planner();
       if (kbd) focusKey(a);
     }
+  } else if (a === 'exact') {
+    const current = get('#qty-exact');
+    if (current) {
+      current.focus();
+      return;
+    }
+    const range = get('#qty-range'),
+      input = document.createElement('input');
+    input.type = 'number';
+    input.id = 'qty-exact';
+    input.inputMode = 'decimal';
+    input.min = range.step;
+    input.max = range.max;
+    input.step = range.step;
+    input.value = range.value;
+    input.setAttribute('aria-label', root.lang === 'th' ? 'ระบุจำนวน' : 'Enter quantity');
+    get('#qty-main').hidden = true;
+    get('.slide-panel').insertBefore(input, get('.dial'));
+    input.focus();
+    input.select();
+    input.onkeydown = (e) => {
+      if (e.key === 'Escape') input.value = range.value;
+      if (['Escape', 'Enter'].includes(e.key)) {
+        e.preventDefault();
+        input.blur();
+        if (kbd) focusKey('exact');
+      }
+    };
+    input.onblur = () => {
+      if (Number.isFinite(input.valueAsNumber)) {
+        range.value = input.value;
+        range.dispatchEvent(new Event('input', { bubbles: true }));
+        remember();
+      }
+      input.remove();
+      get('#qty-main').hidden = false;
+    };
   } else if (a === 'save-portion') {
-    setFood(s.choice, s.qty);
+    savePortion();
     refreshOrder();
     showTicket(kbd);
   } else if (a.startsWith('style-')) {

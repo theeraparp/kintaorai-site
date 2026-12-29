@@ -3,7 +3,10 @@ import { foods } from './foods.js';
 
 // The last item is a fictional carton for the label demo, outside search results.
 const last = foods.length;
-const items = [...foods, ['milk-whole', 'นมถั่วเหลือง', 'Soy milk', 20, 'carton', 250, 140, 8, 18, 4, '']];
+const items = [
+  ...foods,
+  ['kinsoy', 'นมถั่วเหลือง KinSoy', 'KinSoy soy milk', 20, 'carton', 250, 140, 8, 18, 4, ''],
+];
 // The breakfast stays fixed while visitors build their lunch. Both use catalog portions.
 const breakfast = ['ktr-th-dd5675e832', 'banana-raw'].map((key) => [foods.findIndex((f) => f[0] === key), 1]);
 const spriteKeys = new Set(foods.slice(6).map((food) => food[0]));
@@ -16,7 +19,9 @@ export function createDemo(lang, base) {
       [1, 1],
     ],
     q: null,
-    limit: 3,
+    limit: 5,
+    prices: {},
+    draftPrice: null,
     choice: 0,
     qty: 1,
     byGram: false,
@@ -82,7 +87,8 @@ export function createDemo(lang, base) {
   const pressed = (on) => 'aria-pressed="' + on + '"';
   const btn = (key, c, content, extra = '') =>
     '<button type="button" class="' + c + '" data-do="' + key + '" ' + extra + '>' + content + '</button>';
-  const glyph = (key, c, ic, label, attrs = '') => btn(key, c, icon(ic), 'aria-label="' + label + '" ' + attrs);
+  const glyph = (key, c, ic, label, attrs = '') =>
+    btn(key, c, icon(ic), 'aria-label="' + label + '" ' + attrs);
   const units = {
     plate: ['จาน', 'plate'],
     egg: ['ฟอง', 'egg'],
@@ -94,14 +100,21 @@ export function createDemo(lang, base) {
   };
   const unit = (id, q = 1) => {
     const u = units[items[id][4]];
-    return t(u[0], q === 1 ? u[1] : u[2] || u[1] + 's');
+    return t(u[0], q <= 1 ? u[1] : u[2] || u[1] + 's');
   };
   const weightUnit = (id) => (['glass', 'carton'].includes(items[id][4]) ? t('มล.', 'ml') : t('ก.', 'g'));
   const countText = (n) => (n > 0 && n < 0.01 ? n.toFixed(3) : fmt(n));
   const num = (n, id) => countText(n) + ' ' + unit(id, n);
   const gram = (n, id) => fmt(Math.round(n * items[id][5])) + ' ' + weightUnit(id);
   const nf = (id, amount, k) => Math.round(items[id][k] * amount);
-  const cost = (id, q) => rounded(items[id][3] * q);
+  const price = (id) => s.prices[id] ?? items[id][3];
+  const cost = (id, q, fixed = false) => rounded((fixed ? items[id][3] : price(id)) * q);
+  const volume = (id) => ['glass', 'carton'].includes(items[id][4]);
+  const perHundred = (id) =>
+    Math.round((100 * items[id][6]) / items[id][5]) +
+    t(' kcal ต่อ 100 ', ' kcal per 100 ') +
+    (volume(id) ? t('มล.', 'ml') : t('กรัม', 'g'));
+  const compactMacros = (values) => values.map((v, j) => 'PCF'[j] + ' ' + v + ' ' + t('ก.', 'g')).join(' · ');
   const qtyOf = (id) => s.order.find((row) => row[0] === id)?.[1] || 0;
   const energy = (id) => nf(id, 1, 6);
   function mealTotals(rows) {
@@ -165,6 +178,7 @@ export function createDemo(lang, base) {
     home: 'M3 10l9-7 9 7v11h-7v-7h-4v7H3z',
     search: 'M16 10a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 0 1 13.6 0Zm-1.7 5.1L21 22',
     close: 'M5 5l14 14M19 5 5 19',
+    pencil: 'M4 16 15.5 4.5a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20H4zM13 7l4 4',
     ruler: 'M3 6h18v12H3ZM7 6v5m5-5v3m5-3v5',
     wallet: 'M20 9H6a3 3 0 0 1 0-6h12v6M3 6v12q0 3 3 3h14V9m0 4h-6v4h6',
     chart: 'M4 20V10m8 10V4m8 16v-8',
@@ -211,8 +225,12 @@ export function createDemo(lang, base) {
   const earlyAccess = t('ทดลองใช้ฟรี · Android 10 ขึ้นไป', 'Free early access · Android 10+');
   const releases = 'https://github.com/theeraparp/kintaorai-site/releases/latest';
   const download =
-    '<a class="primary apk" href="' + releases + '/download/KinTaoRai.apk">' +
-    icon('download') + t('ดาวน์โหลดสำหรับ Android', 'Download for Android') + '</a>';
+    '<a class="primary apk" href="' +
+    releases +
+    '/download/KinTaoRai.apk">' +
+    icon('download') +
+    t('ดาวน์โหลดสำหรับ Android', 'Download for Android') +
+    '</a>';
   const status =
     '<div class="status"><span>12:42</span><span class="lens"></span><svg width="17%" viewBox="0 0 46 13" aria-hidden="true"><path d="M0 11 10 1v10zM14 4q6-5 12 0l-6 7zM29 2h14v9H29ZM44 5h1v3h-1z" fill="currentColor"/></svg></div>';
   // Phone illustration, linked to the current lunch.
@@ -250,12 +268,10 @@ export function createDemo(lang, base) {
         <div class="sum">${metric(energyTitle, calories, 2200, 'kcal')}${metric(budgetTitle, spent, 300, 'THB')}</div>
         <div class="macros">${macros.join('')}</div></div>`;
     }
-    function foodRow([id, q]) {
-      const nutrients = labels().map((label, i) =>
-        [t(label, 'PCF'[i]), nf(id, q, 7 + i), gr].join('&nbsp;'),
-      );
+    function foodRow([id, q], index, rows) {
+      const nutrients = labels().map((label, i) => [t(label, 'PCF'[i]), nf(id, q, 7 + i), gr].join('&nbsp;'));
       return `<div class="meal-food">${pic(id)}
-        <div><div class="food-amount"><span>${foodName(id)}</span><b>${fmt(nf(id, q, 6))} kcal · ${money(cost(id, q))}</b></div>
+        <div><div class="food-amount"><span>${foodName(id)}</span><b>${fmt(nf(id, q, 6))} kcal · ${money(cost(id, q, rows === breakfast))}</b></div>
           <div class="food-detail"><span>${num(q, id)} · ${gram(q, id)}</span><span>${nutrients.join(' · ')}</span></div>
         </div></div>`;
     }
@@ -266,7 +282,8 @@ export function createDemo(lang, base) {
         <div class="between meal-subtotal"><small>${count}</small><b>${fmt(kcal)} kcal · ${money(sum)}</b></div>
         ${rows.map(foodRow).join('')}</div>`;
     }
-    const head = (title) => '<div class="appTop between"><span>' + icon('left') + title + '</span></div>';
+    const head = (title) =>
+      '<div class="appTop screen-title"><span><i>' + icon('left') + '</i>' + title + '</span></div>';
 
     if (!s.shot)
       return (
@@ -276,73 +293,34 @@ export function createDemo(lang, base) {
         (order.length ? meal(t('มื้อกลางวัน', 'Lunch'), '12:15', order, day) : '')
       );
     if (s.shot === 1) {
-      const q = qtyOf(0) || 1;
+      const i = s.choice,
+        q = s.qty;
       return (
         head(t('ปริมาณอาหาร', 'Food portion')) +
-        '<div class="row" style="margin:3cqw 0 6cqw">' +
-        pic(0) +
-        '<div><b>' +
-        foodName(0) +
-        '</b><br>' +
-        t('167 kcal ต่อ 100 กรัม', '167 kcal per 100 g') +
-        '</div></div><b>' +
-        t('เลือกหน่วย', 'Serving unit') +
-        '</b><div class="pBox"><span>' +
-        t('กรัม', 'Grams') +
-        '<small>' +
-        t('ตามน้ำหนัก', 'By weight') +
-        '</small></span><span><span class="between">' +
-        t('จาน', 'Plate') +
-        icon('check') +
-        '</span><small>' +
-        t('303 กรัมต่อจาน', '303 g per plate') +
-        '</small></span></div><div class="ruler"><div class="between"><span>' +
-        t('จำนวน', 'Quantity') +
-        ' · ' +
-        gram(q, 0) +
-        '</span><span class="step">' +
-        t('แก้ไข', 'Edit') +
-        '</span></div><span class="rNum">' +
-        fmt(q) +
-        '</span> ' +
-        unit(0, q) +
-        '<div class="ticks" style="--q:' +
-        q * 50 +
-        '%"></div><div class="between"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span></div></div><b>' +
-        t('ราคาต่อจาน', 'Price per plate') +
-        '</b><div class="between" style="background:var(--plate);border-radius:3cqw;margin-top:2cqw;padding:3cqw">65 <span>THB</span></div>'
+        `<div class="hero-dish row">${pic(i)}<div><b>${foodName(i)}</b><small>${perHundred(i)}</small></div></div>
+        <div class="between unit-heading"><b>${t('เลือกหน่วย', 'Serving unit')}</b><span>${icon('pencil')}${editUnit(i)}</span></div>
+        <div class="pBox">${unitCards(i, true)}</div>
+        <div class="ruler"><div class="between"><span>${t('จำนวน', 'Quantity')} · ${portionLabels()[1]}</span><span class="step">${icon('pencil')} ${t('แก้ไข', 'Edit')}</span></div>
+        <span class="rNum">${quantityText()}</span>
+        <div class="dial" style="--q:${q * 50}%">${ticks()}</div>${trackLabels()}</div>
+        <b>${priceLabel()}</b><div class="sample-field between">${fmt(fieldPrice())}<span>THB</span></div>
+        <small>${t('(ไม่บังคับ)', '(optional)')}</small><div class="portion-total">${portionNumbers()}</div>`
       );
     }
     return (
       head(t('สรุปวันนี้', 'Daily recap')) +
-      '<div class="recap"><div class="between"><span class="row">' +
-      logo +
-      brand() +
-      '</span><span>' +
-      t('วันนี้', 'Today') +
-      '</span></div>' +
-      img('evening') +
-      '<b>' +
-      t('มื้ออาหารวันนี้', 'Today’s meals') +
-      '</b><div class="big">' +
-      fmt(calories) +
-      ' kcal</div><b>' +
-      money(spent) +
-      ' · ' +
-      mealCount() +
-      '</b><div class="row">' +
-      dayFood() +
-      '</div><div style="padding:3cqw 0;border-top:1px dashed var(--peach)">' +
-      values.map((v, i) => 'PCF'[i] + ' ' + v + ' ' + gr).join(' · ') +
-      '</div></div>'
+      `<div class="hero-recap">${sticker(true)}</div><div class="hero-actions">${t('แชร์รูปภาพ', 'Share image')}</div>`
     );
   }
   const mealCount = () => (s.order.length ? t('2 มื้อ', '2 meals') : t('1 มื้อ', '1 meal'));
-  const dayFood = () =>
-    [...new Set([...breakfast, ...s.order].map(([id]) => id))]
-      .slice(-6)
-      .map((i) => pic(i))
-      .join('');
+  const dayFood = () => {
+    const ids = [...breakfast, ...s.order].map(([id]) => id);
+    const visible = ids.slice(0, ids.length > 6 ? 5 : 6);
+    return (
+      visible.map((i) => pic(i)).join('') +
+      (visible.length < ids.length ? '<b>+' + (ids.length - visible.length) + '</b>' : '')
+    );
+  };
   function balance() {
     const titles = [
       [t('กินไปเท่าไหร่', 'What you eat.'), t('จ่ายไปเท่าไหร่', 'What you spend.')],
@@ -381,8 +359,13 @@ export function createDemo(lang, base) {
       copy[s.shot] +
       '</p></div><div class="get-app">' +
       download +
-      '<a class="setup-link" href="#install">' + t('วิธีติดตั้ง', 'How to install') + icon('down') + '</a></div>' +
-      '<div class="apk-meta">' + t('ไฟล์ APK จาก GitHub · ยังไม่มีใน Google Play', 'APK from GitHub · Not yet on Google Play') + '</div>' +
+      '<a class="setup-link" href="#install">' +
+      t('วิธีติดตั้ง', 'How to install') +
+      icon('down') +
+      '</a></div>' +
+      '<div class="apk-meta">' +
+      t('ไฟล์ APK จาก GitHub · ยังไม่มีใน Google Play', 'APK from GitHub · Not yet on Google Play') +
+      '</div>' +
       link(
         ['lunch', 'measure', 'recaps'][s.shot],
         'inline try-demo',
@@ -435,42 +418,21 @@ export function createDemo(lang, base) {
     '</p></div>';
   // Editable lunch receipt.
   function ticket() {
-    const { sum, kcal } = totals();
-    return (
-      '<div class="between"><h3>' +
-      t('มื้อกลางวัน', 'Lunch') +
-      '</h3>' +
-      btn('clear', 'clear', icon('reset') + t('ล้างรายการ', 'Clear'), s.order.length ? '' : 'disabled') +
-      '</div><div class="items">' +
-      (s.order
-        .map(
-          ([id, q]) =>
-            '<div class="between item"><span class="row">' +
-            pic(id) +
-            '<span>' +
-            foodName(id) +
-            (q !== 1 ? '<small> × ' + countText(q) + '</small>' : '') +
-            '</span></span><span class="item-end">' +
-            money(cost(id, q)) +
-            glyph('cut-' + id, 'cut-item', 'close', t('เอาออก ', 'Remove ') + foodName(id)) +
-            '</span></div>',
-        )
-        .join('') ||
-        '<p class="empty">' +
-          t('เลือกเมนูเพื่อดูยอดรวมของมื้อนี้', 'Choose a food to start your receipt.') +
-          '</p>') +
-      '</div><div class="total" aria-live="polite" aria-atomic="true"><div class="between"><b>' +
-      t('รวม', 'Total') +
-      '</b><b class="money">' +
-      money(sum) +
-      '</b></div><div class="between"><span>' +
-      t('พลังงานโดยประมาณ', 'Estimated calories') +
-      '</span><b>' +
-      fmt(kcal) +
-      ' kcal</b></div></div><div class="bar"></div><p class="smallnote">' +
-      t('ราคาตัวอย่าง · ไม่มีการบันทึกลงแอป', 'Sample prices · Nothing is logged in the app') +
-      '</p>'
-    );
+    const { sum, kcal, values } = mealTotals(s.order);
+    const rows = s.order
+      .map(
+        ([id, q]) => `<div class="between item">
+      <span class="row">${pic(id)}<span>${foodName(id)}<small>${num(q, id)} · ${gram(q, id)}</small></span></span>
+      <span class="item-end"><span>${money(cost(id, q))}<small>${fmt(nf(id, q, 6))} kcal</small></span>
+      ${glyph('cut-' + id, 'cut-item', 'close', t('เอาออก ', 'Remove ') + foodName(id))}</span></div>`,
+      )
+      .join('');
+    return `<div class="between"><h3>${t('มื้อกลางวัน', 'Lunch')} <small>12:15</small></h3>
+      ${btn('clear', 'clear', icon('reset') + t('ล้างรายการ', 'Clear'), rows ? '' : 'disabled')}</div>
+      <div class="items">${rows || '<p class="empty">' + t('เลือกเมนูเพื่อดูยอดรวมของมื้อนี้', 'Choose a food to start your receipt.') + '</p>'}</div>
+      <div class="total" aria-live="polite" aria-atomic="true"><div class="between"><b>${t('รวมทั้งมื้อ', 'Meal total')}</b><b class="money">${money(sum)}</b></div>
+      <div class="between"><b>${fmt(kcal)} kcal</b><span>${compactMacros(values)}</span></div></div>
+      <div class="bar"></div><p class="smallnote">${t('ราคาตัวอย่าง · ไม่มีการบันทึกลงแอป', 'Sample prices · Nothing is logged in the app')}</p>`;
   }
   function compactSum() {
     const { kcal, sum } = totals();
@@ -506,7 +468,7 @@ export function createDemo(lang, base) {
                 foodName(5),
               ][i] +
               '</span><small>' +
-              money(items[i][3]) +
+              money(price(i)) +
               '</small><span class="add">' +
               icon(qtyOf(i) ? 'check' : 'plus') +
               '</span>',
@@ -560,49 +522,51 @@ export function createDemo(lang, base) {
       )
         matches.push(i);
     });
+    const expanded = s.limit === last && matches.length > 5;
+    const more = matches.length > 5 && !expanded;
+    const rows = matches
+      .slice(0, s.limit)
+      .map((i) => {
+        const name = thai ? items[i][1] : eng ? items[i][2] : foodName(i);
+        const selected = !!qtyOf(i);
+        return `<div class="food-result">
+        ${btn(
+          'choose-' + i,
+          'match-main',
+          pic(i) +
+            '<span>' +
+            name +
+            '<small>' +
+            energy(i) +
+            ' kcal / ' +
+            unit(i) +
+            (items[i][0].startsWith('ktr-th-') || !i ? t(' · ค่าประมาณ', ' · Estimated') : '') +
+            '</small></span>',
+        )}
+        ${btn('pick-' + i, 'match-pick', box(selected), pressed(selected) + ' aria-label="' + name + '"')}</div>`;
+      })
+      .join('');
     return (
-      '<div class="between found"><strong>' +
-      t('เมนูตัวอย่าง', 'Sample foods') +
-      '</strong><span>' +
-      matches.length +
-      ' ' +
-      t('รายการ', matches.length === 1 ? 'match' : 'matches') +
-      '</span></div>' +
-      (matches.length
-        ? matches
-            .slice(0, s.limit)
-            .map((i) =>
-              btn(
-                'choose-' + i,
-                'food-result',
-                pic(i) +
-                  '<span>' +
-                  (thai ? items[i][1] : eng ? items[i][2] : foodName(i)) +
-                  '<small>' +
-                  energy(i) +
-                  ' kcal / ' +
-                  unit(i) +
-                  ' · ' +
-                  gram(1, i) +
-                  '</small></span>' +
-                  icon('next'),
-              ),
-            )
-            .join('')
-        : '<p class="no-match">' +
-          t(
-            'ในตัวอย่างนี้ยังไม่มีเมนูนี้ ลองค้นหา “ข้าวผัด” หรือ “ไก่”',
-            'That dish isn’t in this sample. Try “chicken” or “fried rice”.',
-          ) +
-          '</p>') +
-      (matches.length > 3
-        ? btn(
-            'more-results',
-            'see-all',
-            s.limit >= matches.length ? t('แสดงน้อยลง', 'Show less') : t('ดูเพิ่ม', 'Show more') + icon('down'),
-          )
-        : '')
+      (expanded
+        ? btn('more-results', 'back-results', icon('left') + t('กลับไปที่ผลการค้นหา', 'Back to results'))
+        : '') +
+      `<div class="result-card"><div class="between found"><strong>${t('อาหาร', 'Foods')}</strong>
+        ${more ? btn('more-results', 'all-results', t('ดูทั้งหมด', 'View all') + icon('next')) : '<span>' + matches.length + t(' รายการ', matches.length === 1 ? ' match' : ' matches') + '</span>'}
+        </div>${
+          rows ||
+          '<p class="no-match">' +
+            t(
+              'ในตัวอย่างนี้ยังไม่มีเมนูนี้ ลองค้นหา “ข้าวผัด” หรือ “ไก่”',
+              'That dish isn’t in this sample. Try “chicken” or “fried rice”.',
+            ) +
+            '</p>'
+        }</div>`
     );
+  }
+  function searchAction() {
+    return query()
+      ? glyph('clear-q', 'clear-q', 'close', t('ล้างคำค้น', 'Clear search'))
+      : glyph('scan-q', 'clear-q', 'scan', t('สแกนบาร์โค้ด', 'Scan barcode'));
   }
   function lookup() {
     return (
@@ -613,8 +577,8 @@ export function createDemo(lang, base) {
         t('ชอบกะเพรา', 'Which pad kra pao'),
         t('แบบไหน?', ' do you order?'),
         t(
-          'ไก่ หมูกรอบ หรือกุ้ง? ลองค้นหาเป็นภาษาไทยหรืออังกฤษ แล้วแตะเมนูเพื่อปรับปริมาณ',
-          'Chicken, crispy pork or shrimp? Search in Thai or English, then pick a dish to adjust the portion.',
+          'ไก่ หมูกรอบ หรือกุ้ง? แตะชื่อเมนูเพื่อปรับปริมาณ หรือเลือกช่องด้านขวาเพื่อเพิ่มลงในมื้อกลางวัน',
+          'Chicken, crispy pork or shrimp? Search in Thai or English. Tap a dish to adjust the portion, or tick the box to add it to lunch.',
         ),
       ) +
       '<div class="mosaic" aria-hidden="true">' +
@@ -628,7 +592,7 @@ export function createDemo(lang, base) {
       '" value="' +
       esc(query()) +
       '">' +
-      glyph('clear-q', 'clear-q', 'close', t('ล้างคำค้น', 'Clear search')) +
+      searchAction() +
       '</div><div class="examples">' +
       sampleQueries()
         .map((x, i) => btn('example-' + i, '', x, pressed(query() === x)))
@@ -642,8 +606,8 @@ export function createDemo(lang, base) {
   }
   // Simulate a barcode lookup followed by reading the nutrition label.
   const labelFacts = () => [
-    [t('ปริมาณต่อกล่อง', 'Per carton'), '250 ' + weightUnit(last)],
-    [t('พลังงาน', 'Energy'), '140 kcal'],
+    [t('ปริมาณต่อหน่วย', 'Serving size'), gram(1, last)],
+    [t('แคลอรี', 'Calories'), energy(last) + ' kcal'],
     ...labels().map((l, i) => [l, items[last][7 + i] + ' ' + t('ก.', 'g')]),
   ];
   function carton(back) {
@@ -661,76 +625,80 @@ export function createDemo(lang, base) {
           '</div>'
         : '<div class="soy-name">' +
           t('นมถั่วเหลือง', 'Soy milk') +
-          '</div><div class="bean"><i></i><i></i><i></i></div><div class="barcode"><div></div><span>8 851234 567893</span></div>') +
+          '</div><div class="bean"><i></i><i></i><i></i></div><div class="barcode"><div></div><span>2 001234 567893</span></div>') +
       '</div></div>'
     );
   }
-  const scanTitles = () => [
-    t('ลองสแกนกล่องนี้', 'Try scanning this carton'),
-    t('พบนมถั่วเหลือง', 'Soy milk found'),
-    t('กำลังอ่านฉลาก', 'Reading the label'),
-    t('อ่านครบแล้ว', 'Label captured'),
-    t('ตรวจข้อมูลต่อกล่อง', 'Review one carton'),
-    t('เพิ่มในมื้อกลางวันแล้ว', 'Added to lunch'),
-  ];
   function scanner() {
-    const n = s.scan;
-    const actions = [
-      t('สแกนบาร์โค้ด', 'Scan barcode'),
-      t('พลิกกล่องเพื่ออ่านฉลาก', 'Flip to read the label'),
-      '',
-      t('ตรวจข้อมูล', 'Review values'),
-      t('เพิ่มในมื้อกลางวัน', 'Add to lunch'),
-      t('ดูใบเสร็จ', 'View receipt'),
-    ];
-    const field =
-      n === 4
-        ? '<div class="scan-review">' +
-          labelFacts()
-            .map(([k, v]) => '<div class="between"><span>' + k + '</span><b>' + v + '</b></div>')
-            .join('') +
-          '</div>'
-        : n === 5
-          ? '<div class="scan-success">' +
-            mascot('midday', 'lunch-mascot') +
-            '<b>' +
-            foodName(last) +
-            '</b><span>140 kcal · 20 THB</span></div>'
-          : '<div class="viewfinder ' +
-            (n === 2 ? 'reading' : '') +
-            '"><span class="camera-tag">' +
-            icon('camera') +
-            t('ภาพจำลอง', 'Simulation') +
-            '</span><i class="crosshair"></i>' +
-            carton(n >= 2) +
-            (n === 2 ? '<span class="ray"></span>' : '') +
-            (n === 3 ? '<span class="scanned">' + icon('check') + '</span>' : '') +
-            '</div>';
-    const texts = [
-      t('ตัวอย่างนี้ไม่เปิดกล้อง', 'This demo keeps your camera off.'),
-      t('ยังไม่มีข้อมูลโภชนาการ ลองดูอีกด้านของกล่อง', 'Nutrition details are missing. Try the other side.'),
-      t('อยู่นิ่ง ๆ สักครู่', 'Hold still for a moment.'),
-      t('พบข้อมูลครบ 5 รายการ หยุดภาพไว้ให้แล้ว', 'All 5 values found. The scan is paused for review.'),
-      t('นมถั่วเหลือง 1 กล่อง · ราคาตัวอย่าง 20 THB', 'One carton of soy milk · Sample price 20 THB'),
-      t('ดูยอดรวมใหม่ของมื้อนี้ได้เลย', 'Your sample receipt now includes the drink.'),
-    ];
+    const n = s.scan,
+      facts = labelFacts(),
+      found = n === 3;
+    const heading = [
+      t('สแกนอาหาร', 'Scan food'),
+      t('พบสินค้า', 'Product found'),
+      t('กำลังอ่านฉลาก', 'Reading label'),
+      t('หยุดสแกนแล้ว', 'Scan paused'),
+      t('ตรวจข้อมูลโภชนาการ', 'Review nutrition facts'),
+      t('เพิ่มในมื้อกลางวันแล้ว', 'Added to lunch'),
+    ][n];
+    const header = `<div class="between scan-head"><h3>${heading}</h3>${n ? glyph('again', 'replay', 'reset', t('สแกนใหม่', 'Restart scan')) : ''}</div>`;
+    const action = (label, symbol) => btn('progress', 'primary', (symbol ? icon(symbol) : '') + label);
+    const product = `<div class="scan-product">${pic(last)}<span><b>${foodName(last)}</b><small>2001234567893</small></span>${icon('check')}</div>`;
+    const readings = (review) =>
+      `<div class="facts ${review ? 'scan-review' : ''}">${facts
+        .slice(review ? 1 : 0)
+        .map(
+          ([k, v], j) =>
+            `<div class="between"><span>${k}</span><b>${n === 2 && j >= 2 ? t('กำลังอ่าน', 'Reading') : v}</b></div>`,
+        )
+        .join('')}</div>`;
+    if (n === 4)
+      return (
+        header +
+        product +
+        `<div class="label-basis"><span>${t('แสดงค่าต่อ', 'Values shown')}<b>${t('ต่อหน่วยบริโภค', 'Per serving')}</b></span>
+      <span>${facts[0][0]}<b>${facts[0][1]}</b></span></div>${readings(true)}
+      <p class="caption">${t('1 กล่อง · ราคาตัวอย่าง 20 THB', 'One carton · Sample price 20 THB')}</p>` +
+        action(t('เลือกปริมาณ', 'Choose portion')) +
+        btn('see-label', 'read-again', t('ดูฉลาก', 'View label'))
+      );
+    if (n === 5)
+      return (
+        header +
+        `<div class="scan-success">${mascot('midday', 'lunch-mascot')}<b>${foodName(last)}</b>
+       <span>${gram(qtyOf(last), last)} · ${nf(last, qtyOf(last), 6)} kcal · ${money(cost(last, qtyOf(last)))}</span></div>` +
+        action(t('ดูใบเสร็จ', 'View receipt'), 'book')
+      );
+    const view = `<div class="viewfinder ${n === 2 ? 'reading' : ''}"><span class="camera-tag">${found ? 'Ⅱ ' + t('หยุดภาพ', 'Paused') : icon('camera') + t('ภาพจำลอง', 'Simulation')}</span>
+      ${found ? '' : '<i class="crosshair"></i>'}${carton(n >= 2)}${n === 2 ? '<span class="ray"></span>' : ''}</div>`;
+    const title = [
+      t('เล็งกล้องไปที่บาร์โค้ด', 'Line up the barcode'),
+      t('ให้กล้องเห็นฉลากโภชนาการ', 'Show the nutrition label'),
+      t('อ่านได้แล้ว 2 จาก 5 ค่า', '2 of 5 values found'),
+      t('อ่านครบทั้ง 5 ค่าแล้ว', 'Found all 5 values'),
+    ][n];
+    const detail = [
+      t('ลองสแกนกล่องตัวอย่างโดยไม่ต้องเปิดกล้อง', 'Try the sample carton. Your camera stays off.'),
+      t(
+        'ยังไม่มีข้อมูลโภชนาการ พลิกกล่องให้เห็นฉลากและปริมาณต่อหน่วย',
+        'Nutrition details are missing. Turn the carton to show the label and serving size.',
+      ),
+      t('ให้เห็นทั้งแคลอรีและปริมาณต่อหน่วย', 'Keep the calories and serving size in view.'),
+      t('วางสินค้าได้เลย', 'You can put the pack down.'),
+    ][n];
     return (
-      field +
-      '<div class="scan-inner"><div class="between"><h3>' +
-      scanTitles()[n] +
-      '</h3>' +
-      (n !== 0 ? glyph('again', 'replay', 'reset', t('สแกนใหม่', 'Restart scan')) : '') +
-      '</div><p>' +
-      texts[n] +
-      '</p>' +
-      (n === 2
-        ? '<div class="capture-line"><i></i></div>'
-        : btn(
-            'progress',
-            'primary',
-            icon(['scan', 'reset', 'camera', 'file', 'plus', 'book'][n]) + actions[n],
-          )) +
-      '</div>'
+      header +
+      view +
+      `<div class="scan-inner"><h3>${title}</h3><p>${detail}</p>
+      ${n === 1 ? product : n >= 2 ? readings(false) : ''}
+      ${
+        [
+          action(t('สแกนบาร์โค้ด', 'Scan barcode'), 'scan'),
+          action(t('พลิกกล่องอ่านฉลาก', 'Flip to read the label'), 'reset'),
+          '<div class="capture-line"><i></i></div>',
+          action(t('ตรวจข้อมูลโภชนาการ', 'Review nutrition facts')),
+        ][n]
+      }</div>`
     );
   }
   function camera() {
@@ -752,89 +720,117 @@ export function createDemo(lang, base) {
     );
   }
   // Shared portion ruler for search results and the example menu.
+  const box = (checked) =>
+    '<i aria-hidden="true" class="box' +
+    (checked ? ' checked' : '') +
+    '">' +
+    (checked ? icon('check') : '') +
+    '</i>';
+  const editUnit = (i) =>
+    t(
+      'แก้ไข' + (volume(i) ? 'ปริมาตรต่อ' : 'น้ำหนักต่อ') + unit(i),
+      'Edit ' + unit(i) + (volume(i) ? ' volume' : ' weight'),
+    );
+  const priceLabel = () =>
+    s.byGram
+      ? t('ราคาสำหรับปริมาณนี้', 'Cost for this portion')
+      : t('ราคาต่อ' + unit(s.choice), 'Price per ' + unit(s.choice));
+  const fieldPrice = () => rounded((s.draftPrice ?? price(s.choice)) * (s.byGram ? s.qty : 1));
+  function updatePrice(number) {
+    if (Number.isFinite(number) && number >= 0 && number <= 9999)
+      s.draftPrice = Math.min(9999, number / (s.byGram ? s.qty : 1));
+  }
+  function savePortion() {
+    if (s.draftPrice !== null) s.prices[s.choice] = s.draftPrice;
+    setFood(s.choice, s.qty);
+    if (s.choice === last) s.scan = 5;
+    s.draftPrice = null;
+  }
   function portionNumbers() {
     const i = s.choice,
       q = s.qty;
-    return (
-      '<div class="between"><strong>' +
-      fmt(nf(i, q, 6)) +
-      ' kcal</strong><strong>' +
-      money(cost(i, q)) +
-      '</strong></div>' +
-      figures([7, 8, 9].map((j) => nf(i, q, j)))
-    );
+    return `<div class="between"><b>${t('รวม', 'Portion total')}</b><strong>${money(rounded(q * (s.draftPrice ?? price(i))))}</strong></div>
+      <div class="between"><b>${fmt(nf(i, q, 6))} kcal</b><span>${compactMacros([7, 8, 9].map((j) => nf(i, q, j)))}</span></div>`;
   }
   function actionForPortion() {
     const logged = qtyOf(s.choice);
-    return logged === s.qty
+    return logged === s.qty && fieldPrice() === rounded(price(s.choice) * (s.byGram ? s.qty : 1))
       ? btn('to-ticket', 'primary', t('ดูใบเสร็จ', 'View lunch receipt') + icon('right'))
       : btn(
           'save-portion',
           'primary',
-          logged
-            ? t('อัปเดตมื้อกลางวัน', 'Update lunch')
-            : t('เพิ่มในมื้อกลางวัน', 'Add to lunch') + icon('plus'),
+          logged ? t('อัปเดตปริมาณ', 'Update portion') : t('เพิ่มในมื้อกลางวัน', 'Add to lunch'),
         );
   }
   const portionLabels = () =>
     s.byGram ? [gram(s.qty, s.choice), num(s.qty, s.choice)] : [num(s.qty, s.choice), gram(s.qty, s.choice)];
+  function quantityText() {
+    const [n, u] = portionLabels()[0].split(' ');
+    return n + ' <small>' + u + '</small>';
+  }
+  function unitCards(i, preview = false) {
+    const named = unit(i),
+      label = named[0].toUpperCase() + named.slice(1);
+    const info = [
+      [
+        volume(i) ? t('มล.', 'ml') : t('กรัม', 'Grams'),
+        volume(i) ? t('ตามปริมาตร', 'By volume') : t('ตามน้ำหนัก', 'By weight'),
+      ],
+      [
+        label,
+        (items[i][0].startsWith('ktr-th-') || i === 0 ? '≈ ' : '') +
+          gram(1, i) +
+          t(' ต่อ' + named, ' per ' + named),
+      ],
+    ];
+    return info
+      .map(([name, sub], j) => {
+        const selected = j !== +s.byGram;
+        const content = `<span class="between">${name}${box(selected)}</span><small>${sub}</small>`;
+        return preview
+          ? `<span aria-pressed="${selected}">${content}</span>`
+          : btn('qty-unit-' + (1 - j), '', content, pressed(selected));
+      })
+      .join('');
+  }
+  function ticks() {
+    return '<div class="rail" aria-hidden="true">' + '<i></i>'.repeat(s.byGram ? 21 : 9) + '</div>';
+  }
+  function trackLabels() {
+    const base = s.byGram ? items[s.choice][5] : 1;
+    return (
+      '<div class="dial-nums">' +
+      [0, 0.5, 1, 1.5, 2]
+        .map(
+          (x) => '<span>' + fmt(Math.round(x * base * (s.byGram ? 1 : 2)) / (s.byGram ? 1 : 2)) + '</span>',
+        )
+        .join('') +
+      '</div>'
+    );
+  }
   function planner() {
     const i = s.choice,
       w = items[i][5],
       base = s.byGram ? w : 1;
-    const choices = [0, 25, 5, 3];
-    const options = Array.from(new Set([...(choices.includes(i) ? [] : [i]), ...choices]));
-    return (
-      '<div class="dish-pick"><label for="kt-dish">' +
-      pic(i) +
-      '</label><div><select id="kt-dish" aria-label="' +
-      t('เลือกเมนูตัวอย่าง', 'Choose an example food') +
-      '">' +
-      options
-        .map(
-          (x) => '<option value="' + x + '" ' + (x === i ? 'selected' : '') + '>' + foodName(x) + '</option>',
-        )
-        .join('') +
-      '</select><div class="food-label" aria-hidden="true">' +
-      foodName(i) +
-      icon('down') +
-      '</div><small>' +
-      money(items[i][3]) +
-      ' / ' +
-      unit(i) +
-      ' · ' +
-      gram(1, i) +
-      '</small></div></div><div class="units">' +
-      [unit(i), ['glass', 'carton'].includes(items[i][4]) ? t('มิลลิลิตร', 'Millilitres') : t('กรัม', 'Grams')]
-        .map((u, n) =>
-          btn('qty-unit-' + n, '', (n === +s.byGram ? icon('check') : '') + u, pressed(n === +s.byGram)),
-        )
-        .join('') +
-      '</div>' +
-      '<div class="slide-panel"><div class="between"><label for="qty-range">' +
-      t('จำนวน', 'Quantity') +
-      '</label><span id="other-unit">' +
-      portionLabels()[1] +
-      '</span></div><output for="qty-range" id="qty-main">' +
-      portionLabels()[0] +
-      '</output><div class="dial"><div class="rail" aria-hidden="true">' +
-      '<i></i>'.repeat(21) +
-      '</div><input id="qty-range" type="range" min="0" max="' +
-      2 * base +
-      '" step="' +
-      (s.byGram ? 1 : 0.05) +
-      '" value="' +
-      (s.byGram ? Math.round(s.qty * w) : s.qty) +
-      '" aria-valuetext="' +
-      portionLabels().join(' · ') +
-      '"></div><div class="dial-nums">' +
-      [0, 0.5, 1, 1.5, 2].map((x) => '<span>' + fmt(Math.round(x * base * 10) / 10) + '</span>').join('') +
-      '</div></div><div id="portion-values" aria-live="polite">' +
-      portionNumbers() +
-      '</div><div class="portion-action">' +
-      actionForPortion() +
-      '</div>'
-    );
+    const choices = [0, 25, 5, 3],
+      options = [...new Set([...(choices.includes(i) ? [] : [i]), ...choices])];
+    const quantity = s.byGram ? Math.round(s.qty * w) : s.qty;
+    return `<div class="dish-pick"><label for="kt-dish">${pic(i)}</label><div>
+      <select id="kt-dish" aria-label="${t('เลือกเมนูตัวอย่าง', 'Choose an example food')}">
+        ${options.map((x) => `<option value="${x}" ${x === i ? 'selected' : ''}>${foodName(x)}</option>`).join('')}</select>
+      <div class="food-label" aria-hidden="true">${foodName(i)}${icon('down')}</div><small>${perHundred(i)}</small>
+      </div></div><div class="unit-caption">${t('เลือกหน่วย', 'Serving unit')}</div>
+      <div class="units">${unitCards(i)}</div>
+      <div class="slide-panel"><div class="between"><label for="qty-range">${t('จำนวน', 'Quantity')} · <span id="other-unit">${portionLabels()[1]}</span></label>
+      ${btn('exact', 'step', icon('pencil') + t('แก้ไข', 'Edit'))}</div>
+      <output for="qty-range" id="qty-main">${quantityText()}</output>
+      <div class="dial">${ticks()}<input id="qty-range" type="range" min="0" max="${2 * base}" step="${s.byGram ? 1 : 0.05}"
+        value="${quantity}" aria-valuetext="${portionLabels().join(' · ')}"></div>${trackLabels()}</div>
+      <label class="price-caption" for="unit-price">${priceLabel()}</label>
+      <label class="sample-field"><input id="unit-price" type="number" min="0" max="9999" step=".01" inputmode="decimal" value="${fieldPrice()}"><span>THB</span></label>
+      <small>${t('(ไม่บังคับ)', '(optional)')}</small>
+      <div class="portion-total" id="portion-values" aria-live="polite">${portionNumbers()}</div>
+      <div class="portion-action">${actionForPortion()}</div>`;
   }
   function portion() {
     return (
@@ -849,36 +845,45 @@ export function createDemo(lang, base) {
           'Slide to the amount you ate. Choose a plate, bowl or glass, or switch to grams or millilitres. Calories, macros and cost change together.',
         ),
       ) +
-      link('lookup', 'inline', icon('search') + t('เลือกเมนูอื่น', 'Choose a different food') + icon('right')) +
+      link(
+        'lookup',
+        'inline',
+        icon('search') + t('เลือกเมนูอื่น', 'Choose a different food') + icon('right'),
+      ) +
       '</div><div class="planner panel">' +
       planner() +
       '</div></section>'
     );
   }
   // Additional feature sections.
-  function budgeting() {
-    const row = (i) => {
-      const d = items[i],
-        p = nf(i, 1, 7),
-        v = rounded(d[3] / p);
-      return (
-        '<div class="compare-row">' +
-        pic(i) +
-        '<div><div class="between"><b>' +
-        foodName(i) +
-        '</b><strong>' +
-        money(d[3]) +
-        '</strong></div><div class="between"><span>' +
-        p +
-        ' ' +
-        t('ก. โปรตีน', 'g protein') +
-        '</span><span>' +
-        fmt(v) +
-        ' THB / ' +
-        t('ก.', 'g') +
-        '</span></div></div></div>'
-      );
+  function compare() {
+    const lunch = mealTotals(s.order);
+    const row = (name, time, foods, { sum, values }) => {
+      const protein = values[0];
+      return `<div class="meal-value">
+        <div class="between"><b>${name} <small>${time}</small></b><b>${money(sum)}</b></div>
+        ${foods.map(([id, q]) => `<div class="priced-dish">${pic(id)}<span>${foodName(id)}</span><span>${money(cost(id, q, foods === breakfast))}</span></div>`).join('')}
+        <div class="between rate"><span>${t('โปรตีน ', '')}${protein}${t(' ก.', ' g protein')}</span>
+        <b>${protein ? (sum / protein).toFixed(2) + t(' THB / ก.', ' THB / g') : t('ไม่มีโปรตีน', 'No protein')}</b></div></div>`;
     };
+    const diff = lunch.values[0]
+      ? rounded(morning.sum / morning.values[0]) - rounded(lunch.sum / lunch.values[0])
+      : null;
+    const note =
+      diff === null
+        ? t('ลองเพิ่มมื้อกลางวันที่มีโปรตีนเพื่อเปรียบเทียบ', 'Add a lunch with protein to compare.')
+        : !diff
+          ? t('ทั้งสองมื้อมีราคาต่อกรัมเท่ากัน', 'Both meals cost the same per gram.')
+          : (diff > 0 ? t('มื้อกลางวัน', 'Lunch') : t('มื้อเช้า', 'Breakfast')) +
+            t('ถูกกว่ากรัมละ ', ' costs ') +
+            money(rounded(Math.abs(diff))) +
+            t('', ' less per gram of protein.');
+    return `<h3>${t('ราคาต่อกรัมโปรตีน', 'Cost per gram of protein')}</h3>
+      ${row(t('มื้อเช้า', 'Breakfast'), '08:15', breakfast, morning)}
+      ${s.order.length ? row(t('มื้อกลางวัน', 'Lunch'), '12:15', s.order, lunch) : ''}
+      <div class="finding">${icon('chart')}<span>${note}</span></div>`;
+  }
+  function budgeting() {
     return (
       '<section class="chapter reverse budget">' +
       intro(
@@ -891,59 +896,44 @@ export function createDemo(lang, base) {
           'Compare what you spent per gram of protein across meals. Set separate weekday and weekend budgets, or track spending on its own.',
         ),
       ) +
-      '<div class="compare panel"><div class="eyebrow">' +
-      icon('chart') +
-      t('เทียบสองมื้อตัวอย่าง', 'Two sample meals') +
-      '</div>' +
-      row(0) +
-      row(13) +
-      '<div class="finding">' +
-      icon('leaf') +
-      t('ข้าวมันไก่ให้โปรตีนมากกว่าในราคาที่ต่ำกว่า', 'Chicken rice gives you more protein for less.') +
-      '</div></div></section>'
+      '<div class="compare panel">' +
+      compare() +
+      '</div></section>'
     );
   }
-  function receiptArt() {
-    const { kcal, sum, calories, spent, values } = totals();
-    const line = (name, n, b) =>
-      '<div class="between journal"><span>' +
-      name +
-      '</span><b>' +
-      fmt(n) +
-      ' kcal · ' +
-      money(b) +
-      '</b></div>';
+  const signature = (year) => `<div class="signature"><span>${logo}${brand()}</span>
+    <span>${year ? t('25 ธ.ค. 2569', '25 Dec 2026') : t('· 25 ธ.ค.', '· 25 Dec')}</span></div>`;
+  function recapSummary() {
+    const { calories, spent, values } = totals();
     return (
-      '<div class="share-bg ' +
-      (s.share ? 'is-strip' : '') +
-      '"><div class="share-print"><div class="between"><span class="row">' +
-      logo +
-      brand() +
-      '</span>' +
-      t('วันนี้', 'Today') +
-      '</div>' +
-      (s.share
-        ? '<div class="tape-head">' +
-          t('สรุปมื้ออาหาร', 'Meal receipt') +
-          '</div>' +
-          line(t('มื้อเช้า', 'Breakfast'), morning.kcal, morning.sum) +
-          (s.order.length ? line(t('มื้อกลางวัน', 'Lunch'), kcal, sum) : '') +
-          '<div class="foodline">' +
-          dayFood() +
-          '</div>'
-        : mascot('evening', 'journal-mascot')) +
-      '<strong>' +
       fmt(calories) +
-      ' kcal</strong><b>' +
-      money(spent) +
+      ' kcal · ' +
+      t('โปรตีน ' + values[0] + ' ก.', values[0] + ' g protein') +
       ' · ' +
-      mealCount() +
-      '</b>' +
-      (!s.share ? '<div class="foodline">' + dayFood() + '</div>' : '') +
-      '<div class="last-line">' +
-      values.map((v, i) => 'PCF'[i] + ' ' + v + ' ' + t('ก.', 'g')).join(' · ') +
-      '</div></div></div>'
+      money(spent)
     );
+  }
+  function sticker(hero = false) {
+    return `${hero ? '<img class="journal-mascot" src="' + base + 'assets/balanced-plate.png" alt="">' : mascot('evening', 'journal-mascot')}
+      <strong>${mealCount()}</strong><div class="foodline">${dayFood()}</div>
+      <div class="recap-summary">${recapSummary()}</div>${signature(false)}`;
+  }
+  function miniReceipt() {
+    const { calories, spent, values } = totals();
+    const rows = [...breakfast, ...s.order]
+      .map(
+        ([id, q], index) =>
+          `<div class="journal">${pic(id)}<span>${foodName(id)}</span><i></i><b>${money(cost(id, q, index < breakfast.length))}</b></div>`,
+      )
+      .join('');
+    return `${signature(true)}<div class="journal-list">${rows}</div>
+      <div class="between journal-total">${t('รวม', 'Total')}<strong>${money(spent)}</strong></div>
+      <div class="journal-split"><span>${mealCount()}</span><span>${fmt(calories)} kcal</span>
+      <span>${t('โปรตีน ' + values[0] + ' ก.', values[0] + ' g protein')}</span></div><div class="perforation"></div>`;
+  }
+  function receiptArt() {
+    return `<div class="share-bg ${s.share ? 'is-strip' : ''}"><div class="share-print">
+      ${s.share ? miniReceipt() : sticker()}</div></div>`;
   }
   function recaps() {
     return (
@@ -959,7 +949,7 @@ export function createDemo(lang, base) {
         ),
       ) +
       '<div class="switcher">' +
-      [t('มาสคอต', 'Mascot'), t('ใบเสร็จ', 'Receipt')]
+      [t('สติกเกอร์มาสคอต', 'Mascot sticker'), t('ใบเสร็จย่อ', 'Mini receipt')]
         .map((a, i) => btn('style-' + i, '', a, pressed(i === s.share)))
         .join('') +
       '</div></div><div><div id="sample-recap">' +
@@ -1113,10 +1103,16 @@ export function createDemo(lang, base) {
       earlyAccess +
       '</div><h2 class="title" id="get-title">' +
       t('วิธีติดตั้งบน Android', 'How to install on Android') +
-      '</h2>' + download +
-      '<a class="build-link" href="' + releases + '">' +
-      t('ดูเวอร์ชันล่าสุดและรหัส SHA-256 บน GitHub', 'Check the latest version and SHA-256 on GitHub') + icon('right') + '</a>' +
-      '</section>' + installation()
+      '</h2>' +
+      download +
+      '<a class="build-link" href="' +
+      releases +
+      '">' +
+      t('ดูเวอร์ชันล่าสุดและรหัส SHA-256 บน GitHub', 'Check the latest version and SHA-256 on GitHub') +
+      icon('right') +
+      '</a>' +
+      '</section>' +
+      installation()
     );
   }
 
@@ -1124,30 +1120,62 @@ export function createDemo(lang, base) {
     const steps = [
       [
         t('เปิดไฟล์ที่ดาวน์โหลด', 'Open your download'),
-        t('ดาวน์โหลดจากหน้านี้บนโทรศัพท์ แล้วแตะไฟล์ KinTaoRai.apk ในโฟลเดอร์ดาวน์โหลด',
-          'Download the APK on your Android phone using the button above. Open KinTaoRai.apk in Downloads.'),
+        t(
+          'ดาวน์โหลดจากหน้านี้บนโทรศัพท์ แล้วแตะไฟล์ KinTaoRai.apk ในโฟลเดอร์ดาวน์โหลด',
+          'Download the APK on your Android phone using the button above. Open KinTaoRai.apk in Downloads.',
+        ),
       ],
       [
         t('ตรวจสอบสิทธิ์ติดตั้ง', 'Check the install permission'),
-        t('หาก Android ขอสิทธิ์ ให้แตะการตั้งค่า แล้วเปิด “อนุญาตจากแหล่งที่มานี้” เฉพาะเบราว์เซอร์หรือแอปจัดการไฟล์ที่ใช้เปิดไฟล์',
-          'If Android asks, tap Settings and turn on “Allow from this source” for the browser or file manager you used.'),
+        t(
+          'หาก Android ขอสิทธิ์ ให้แตะการตั้งค่า แล้วเปิด “อนุญาตจากแหล่งที่มานี้” เฉพาะเบราว์เซอร์หรือแอปจัดการไฟล์ที่ใช้เปิดไฟล์',
+          'If Android asks, tap Settings and turn on “Allow from this source” for the browser or file manager you used.',
+        ),
       ],
       [
         t('กลับไปแตะติดตั้ง', 'Go back and tap Install'),
-        t('เมื่อติดตั้งเสร็จ ให้ปิดสิทธิ์ที่เพิ่งเปิดไว้ หาก Play Protect บล็อกไฟล์ ให้หยุดติดตั้ง',
-          'Once installed, turn that permission back off. Keep Play Protect on and stop if it blocks the file.'),
+        t(
+          'เมื่อติดตั้งเสร็จ ให้ปิดสิทธิ์ที่เพิ่งเปิดไว้ หาก Play Protect บล็อกไฟล์ ให้หยุดติดตั้ง',
+          'Once installed, turn that permission back off. Keep Play Protect on and stop if it blocks the file.',
+        ),
       ],
     ];
-    return '<section class="install-guide" aria-label="' + t('ขั้นตอนการติดตั้ง', 'Installation steps') + '">' +
-      '<ol>' + steps.map(([title, copy], i) =>
-        '<li><span aria-hidden="true">' + (i + 1) + '</span><h3>' + title + '</h3><p>' + copy + '</p></li>'
-      ).join('') + '</ol>' +
-      '<div class="install-note">' + icon('box') + '<div><h3>' + t('มีแอปอยู่แล้ว?', 'Already using KinTaoRai?') + '</h3>' +
-      '<p>' + t('อัปเดตด้วยไฟล์ล่าสุดจากหน้านี้ได้เลยโดยไม่ต้องถอนการติดตั้ง แนะนำให้สำรองข้อมูลเป็นไฟล์ ZIP ก่อนอัปเดต',
-        'For updates, download the latest APK here and install it over the public version. Save a ZIP backup first.') + '</p>' +
-      '<p>' + t('<strong>ถ้าใช้รุ่นทดสอบภายใน (QA)</strong> รุ่นนี้ติดตั้งทับไม่ได้ ไปที่ “ข้อมูลและการสำรองข้อมูล” แล้วเลือก “ไฟล์สำรองข้อมูลทั้งหมด (ZIP)” ตรวจดูว่าไฟล์ถูกเก็บไว้นอกแอปแล้วก่อนถอนการติดตั้งรุ่นเดิม เมื่อติดตั้งรุ่นสาธารณะแล้ว ให้เลือก “กู้คืนข้อมูลสำรอง”',
-        '<strong>Switching from a private QA build?</strong> The two versions use different signatures. In Data &amp; backup, choose Full backup (ZIP file). Check that the ZIP is saved outside the app before uninstalling the old version. Install the public version, then choose Restore a backup.') +
-      '</p></div></div></section>';
+    return (
+      '<section class="install-guide" aria-label="' +
+      t('ขั้นตอนการติดตั้ง', 'Installation steps') +
+      '">' +
+      '<ol>' +
+      steps
+        .map(
+          ([title, copy], i) =>
+            '<li><span aria-hidden="true">' +
+            (i + 1) +
+            '</span><h3>' +
+            title +
+            '</h3><p>' +
+            copy +
+            '</p></li>',
+        )
+        .join('') +
+      '</ol>' +
+      '<div class="install-note">' +
+      icon('box') +
+      '<div><h3>' +
+      t('มีแอปอยู่แล้ว?', 'Already using KinTaoRai?') +
+      '</h3>' +
+      '<p>' +
+      t(
+        'อัปเดตด้วยไฟล์ล่าสุดจากหน้านี้ได้เลยโดยไม่ต้องถอนการติดตั้ง แนะนำให้สำรองข้อมูลเป็นไฟล์ ZIP ก่อนอัปเดต',
+        'For updates, download the latest APK here and install it over the public version. Save a ZIP backup first.',
+      ) +
+      '</p>' +
+      '<p>' +
+      t(
+        '<strong>ถ้าใช้รุ่นทดสอบภายใน (QA)</strong> รุ่นนี้ติดตั้งทับไม่ได้ ไปที่ “ข้อมูลและการสำรองข้อมูล” แล้วเลือก “ไฟล์สำรองข้อมูลทั้งหมด (ZIP)” ตรวจดูว่าไฟล์ถูกเก็บไว้นอกแอปแล้วก่อนถอนการติดตั้งรุ่นเดิม เมื่อติดตั้งรุ่นสาธารณะแล้ว ให้เลือก “กู้คืนข้อมูลสำรอง”',
+        '<strong>Switching from a private QA build?</strong> The two versions use different signatures. In Data &amp; backup, choose Full backup (ZIP file). Check that the ZIP is saved outside the app before uninstalling the old version. Install the public version, then choose Restore a backup.',
+      ) +
+      '</p></div></div></section>'
+    );
   }
   function home() {
     return [
@@ -1172,6 +1200,7 @@ export function createDemo(lang, base) {
   }
   function choose(id) {
     s.choice = id;
+    s.draftPrice = null;
     s.qty = qtyOf(id) || 1;
     s.byGram = false;
   }
@@ -1190,6 +1219,8 @@ export function createDemo(lang, base) {
       choice,
       qty,
       byGram,
+      prices: s.prices,
+      draftPrice: s.draftPrice,
       scan: scan === 2 ? 3 : scan,
       share,
       example: sampleQueries().indexOf(query()),
@@ -1213,12 +1244,22 @@ export function createDemo(lang, base) {
         return false;
       seen.add(id);
     }
+    const validPrice = (p) => Number.isFinite(p) && p >= 0 && p <= 9999;
+    const prices = Object.entries(saved.prices ?? {});
+    if (
+      !prices.every(
+        ([k, p]) => String(+k) === k && Number.isInteger(+k) && +k >= 0 && +k <= last && validPrice(p),
+      )
+    )
+      return false;
+    s.prices = Object.fromEntries(prices);
+    s.draftPrice = validPrice(saved.draftPrice) ? saved.draftPrice : null;
     s.order = saved.order.map(([id, q]) => [id, q]);
     if ([0, 1, 2].includes(saved.shot)) s.shot = saved.shot;
     if ([0, 1, 3, 4, 5].includes(saved.scan)) s.scan = saved.scan;
     if (s.scan === 5 && !qtyOf(last)) s.scan = 0;
     s.share = Number(saved.share === 1);
-    if (Number.isInteger(saved.choice) && saved.choice >= 0 && saved.choice < last) s.choice = saved.choice;
+    if (Number.isInteger(saved.choice) && saved.choice >= 0 && saved.choice <= last) s.choice = saved.choice;
     if (Number.isFinite(saved.qty) && saved.qty > 0 && saved.qty <= 2) s.qty = saved.qty;
     s.byGram = saved.byGram === true;
     if (Number.isInteger(saved.example)) s.q = sampleQueries()[saved.example] ?? null;
@@ -1239,6 +1280,12 @@ export function createDemo(lang, base) {
     phone,
     ticket,
     compactSum,
+    compare,
+    fieldPrice,
+    price,
+    updatePrice,
+    savePortion,
+    searchAction,
     receiptArt,
     planner,
     scanner,
@@ -1246,6 +1293,7 @@ export function createDemo(lang, base) {
     sampleQueries,
     query,
     portionLabels,
+    quantityText,
     portionNumbers,
     actionForPortion,
     qtyOf,
