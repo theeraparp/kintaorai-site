@@ -5,6 +5,26 @@ import { foods } from '../docs/foods.js';
 import { createDemo } from '../docs/demo.js';
 
 const site = new URL('../docs/', import.meta.url);
+test('all shared links use a full-resolution PNG separate from the touch icon', () => {
+  const asset = 'assets/kintaorai-preview-1200.png';
+  const png = readFileSync(new URL(asset, site));
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  assert.ok(width >= 1200 && width === height);
+  for (const prefix of ['', 'en/']) {
+    for (const path of ['', 'faq/', 'privacy/']) {
+      const page = prefix + path + 'index.html';
+      const html = readFileSync(new URL(page, site), 'utf8');
+      const images = [...html.matchAll(/<meta property="og:image" content="([^"]+)"/g)];
+      assert.deepEqual(images.map((m) => m[1]), ['https://theeraparp.github.io/kintaorai-site/' + asset], page);
+      for (const [key, value] of Object.entries({ width, height, type: 'image/png' })) {
+        assert.ok(html.includes(`<meta property="og:image:${key}" content="${value}">`), page);
+      }
+    }
+  }
+});
+
 for (const lang of ['th', 'en']) {
   const prefix = lang === 'en' ? 'en/' : '';
   for (const path of ['', 'faq/', 'privacy/']) {
