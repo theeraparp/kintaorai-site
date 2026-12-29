@@ -94,6 +94,40 @@ for (const lang of ['th', 'en']) {
       }
     });
   }
+  test(lang + ' Home has complete receipts and the recap uses the same foods', () => {
+    const demo = createDemo(lang, './');
+    const home = demo.phone();
+    const rows = home.split('<div class="meal-food">');
+    assert.equal(rows.length - 1, 4);
+    for (const [i, id] of [38, 4, 0, 1].entries()) {
+      const row = rows[i + 1];
+      const food = foods[id];
+      assert.ok(row.includes(food[lang === 'th' ? 1 : 2]));
+      assert.ok(row.includes(food[5] + (lang === 'th' ? ' ก.' : ' g')));
+      assert.ok(row.includes(Math.round(food[6]) + ' kcal · ' + food[3] + ' THB'));
+      assert.ok(demo.receiptArt().includes(food[0]));
+    }
+    assert.equal((home.match(/meal-subtotal/g) || []).length, 2);
+    assert.ok(home.includes('481 kcal · 62 THB'));
+    assert.ok(home.includes('585 kcal · 75 THB'));
+    assert.ok(home.includes('1,066 / 2,200 kcal'));
+    assert.ok(home.includes('137 / 300 THB'));
+    assert.ok(home.includes('1,134</b> kcal'));
+    assert.ok(home.includes('163</b> THB'));
+    assert.equal(home.match(/--n:50%/g)?.length, 2);
+    assert.deepEqual(demo.totals().values, [57, 116, 40]);
+    demo.s.share = 1;
+    assert.ok(demo.receiptArt().includes('481 kcal · 62 THB'));
+    assert.ok(demo.receiptArt().includes('1,066 kcal'));
+    assert.ok(demo.receiptArt().includes('137 THB'));
+    demo.setFood(0, 2);
+    demo.setFood(6, 2);
+    const over = demo.phone();
+    assert.ok(over.includes(lang === 'th' ? 'เกินงบ' : 'Over budget'));
+    assert.ok(over.includes(lang === 'th' ? 'เกินเป้า' : 'Over goal'));
+    assert.equal(over.match(/--n:100%/g)?.length, 2);
+  });
+
   test(lang + ' all 64 lunch combinations and daily totals', () => {
     const demo = createDemo(lang, './');
     for (let mask = 0; mask < 64; mask++) {
@@ -107,9 +141,17 @@ for (const lang of ['th', 'en']) {
       assert.ok(receipt.includes('<b>' + cal + ' kcal</b>'));
       assert.equal([...receipt.matchAll(/aria-pressed="true"/g)].length, foods.length);
       demo.s.shot = 0;
-      assert.ok(demo.phone().includes('<b class="">' + (245 - price) + '</b> THB'));
+      const home = demo.phone();
+      assert.ok(home.includes('<b class="">' + (238 - price) + '</b> THB'));
+      assert.equal(home.split('class="meal-food"').length - 1, 2 + foods.length);
+      assert.equal(home.includes('12:15'), foods.length > 0);
+      for (const [i, value] of demo.totals().values.entries()) {
+        const g = lang === 'th' ? 'ก.' : 'g';
+        assert.ok(home.includes(value + ' / ' + [120, 270, 71][i] + ' ' + g));
+        assert.ok(home.includes(((62 + price) / value).toFixed(2) + ' THB / ' + g));
+      }
       demo.s.shot = 2;
-      assert.ok(demo.phone().includes((465 + cal).toLocaleString('en-US') + ' kcal'));
+      assert.ok(demo.phone().includes((481 + cal).toLocaleString('en-US') + ' kcal'));
       for (const shot of [0, 1, 2]) {
         demo.s.shot = shot;
         const html = demo.balance();
@@ -175,8 +217,8 @@ for (const lang of ['th', 'en']) {
     assert.ok(d.compactSum().includes('471 kcal'));
     for (const share of [0, 1]) {
       d.s.share = share;
-      assert.ok(d.receiptArt().includes('936 kcal'));
-      assert.ok(d.receiptArt().includes('117.5 THB'));
+      assert.ok(d.receiptArt().includes('952 kcal'));
+      assert.ok(d.receiptArt().includes('124.5 THB'));
     }
     const next = createDemo(lang === 'en' ? 'th' : 'en', './');
     assert.equal(next.restore(d.snapshot()), true);

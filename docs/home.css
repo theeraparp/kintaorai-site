@@ -356,7 +356,6 @@
   .kw .showcase .sh2{animation-delay:400ms}
   .kw .sum .seg{position:relative;overflow:hidden;background:var(--color-usage-track)}
   .kw .sum .seg::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--n);background:var(--color-neutral-0);transform-origin:left;animation:kw-fill 560ms var(--figure) 130ms backwards}
-  .kw .sum .seg::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 1.1cqw,var(--brand) 1.1cqw 1.7cqw)}
   .kw .ticket .added,.kw .show-matches .food-result:nth-child(-n+4),.kw .scan-review .between{animation:kw-in 190ms var(--ease) backwards}
   .kw .menu [aria-pressed=true] .add svg,.kw .scanned{animation:kw-seal 300ms var(--figure)}
   .kw .menu [aria-pressed=true] img{animation:kw-hop 260ms var(--figure)}

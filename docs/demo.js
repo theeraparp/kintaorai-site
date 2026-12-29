@@ -4,6 +4,8 @@ import { foods } from './foods.js';
 // The last item is a fictional carton for the label demo, outside search results.
 const last = foods.length;
 const items = [...foods, ['milk-whole', 'นมถั่วเหลือง', 'Soy milk', 20, 'carton', 250, 140, 8, 18, 4, '']];
+// The breakfast stays fixed while visitors build their lunch. Both use catalog portions.
+const breakfast = ['ktr-th-dd5675e832', 'banana-raw'].map((key) => [foods.findIndex((f) => f[0] === key), 1]);
 const spriteKeys = new Set(foods.slice(6).map((food) => food[0]));
 export function createDemo(lang, base) {
   const s = {
@@ -102,15 +104,20 @@ export function createDemo(lang, base) {
   const cost = (id, q) => rounded(items[id][3] * q);
   const qtyOf = (id) => s.order.find((row) => row[0] === id)?.[1] || 0;
   const energy = (id) => nf(id, 1, 6);
+  function mealTotals(rows) {
+    const sum = rounded(rows.reduce((a, [id, q]) => a + cost(id, q), 0));
+    const [kcal, ...values] = [6, 7, 8, 9].map((k) => rows.reduce((a, [id, q]) => a + nf(id, q, k), 0));
+    return { sum, kcal, values };
+  }
+  const morning = mealTotals(breakfast);
   function totals() {
-    const sum = s.order.reduce((a, [id, q]) => a + cost(id, q), 0);
-    const [kcal, p, c, f] = [6, 7, 8, 9].map((k) => s.order.reduce((a, [id, q]) => a + nf(id, q, k), 0));
+    const lunch = mealTotals(s.order);
     return {
-      sum: rounded(sum),
-      kcal,
-      calories: 465 + kcal,
-      spent: rounded(55 + sum),
-      values: [19 + p, 71 + c, 13 + f],
+      sum: lunch.sum,
+      kcal: lunch.kcal,
+      calories: morning.kcal + lunch.kcal,
+      spent: rounded(morning.sum + lunch.sum),
+      values: morning.values.map((v, i) => v + lunch.values[i]),
     };
   }
   const labels = () => [t('โปรตีน', 'Protein'), t('คาร์บ', 'Carbs'), t('ไขมัน', 'Fat')];
@@ -207,10 +214,11 @@ export function createDemo(lang, base) {
     '<a class="primary apk" href="' + releases + '/download/KinTaoRai.apk">' +
     icon('download') + t('ดาวน์โหลดสำหรับ Android', 'Download for Android') + '</a>';
   const status =
-    '<div class="status"><span>9:41</span><span class="lens"></span><svg width="17%" viewBox="0 0 46 13" aria-hidden="true"><path d="M0 11 10 1v10zM14 4q6-5 12 0l-6 7zM29 2h14v9H29ZM44 5h1v3h-1z" fill="currentColor"/></svg></div>';
+    '<div class="status"><span>12:42</span><span class="lens"></span><svg width="17%" viewBox="0 0 46 13" aria-hidden="true"><path d="M0 11 10 1v10zM14 4q6-5 12 0l-6 7zM29 2h14v9H29ZM44 5h1v3h-1z" fill="currentColor"/></svg></div>';
   // Phone illustration, linked to the current lunch.
   function phone() {
-    const { sum: price, kcal, calories, spent, values } = totals(),
+    const day = totals(),
+      { calories, spent, values } = day,
       gr = t('ก.', 'g'),
       order = s.order;
     const main =
@@ -221,81 +229,51 @@ export function createDemo(lang, base) {
       t('วันนี้', 'Today') +
       icon('down') +
       '</span></div>';
-    const metric = (label, used, max, unit) =>
-      '<div>' +
-      label +
-      '<br><b class="' +
-      (fmt(Math.abs(max - used)).length > 7
-        ? 'longer-value'
-        : fmt(Math.abs(max - used)).length > 5
-          ? 'long-value'
-          : '') +
-      '">' +
-      fmt(Math.abs(max - used)) +
-      '</b> ' +
-      unit +
-      '<div class="seg" style="--n:' +
-      Math.min(100, Math.round((used / max) * 100)) +
-      '%"></div><small>' +
-      fmt(used) +
-      ' / ' +
-      fmt(max) +
-      ' ' +
-      unit +
-      '</small></div>';
-    const sum =
-      '<div class="sum">' +
-      metric(
-        calories > 2200 ? t('เกินเป้า', 'Calories over') : t('แคลอรีที่เหลือ', 'Calories left'),
-        calories,
-        2200,
-        'kcal',
-      ) +
-      metric(spent > 300 ? t('เกินงบ', 'Over budget') : t('งบที่เหลือ', 'Budget left'), spent, 300, 'THB') +
-      '</div>';
-    const macros =
-      '<div class="macros">' +
-      [t('โปรตีน', 'Protein'), t('คาร์บ', 'Carbs'), t('ไขมัน', 'Fat')]
-        .map((n, i) => '<div>' + n + '<b>' + values[i] + ' / ' + [120, 270, 71][i] + ' ' + gr + '</b></div>')
-        .join('') +
-      '</div>';
-    const meal = (name, when, n, price, kcal, k, title) =>
-      '<div class="meal"><div class="between"><span><b>' +
-      name +
-      '</b> <small>' +
-      when +
-      '</small></span><div class="picture">' +
-      icon('camera') +
-      '</div></div><div class="between" style="margin-top:2cqw"><small>' +
-      n +
-      t(' รายการ', n === 1 ? ' food' : ' foods') +
-      '</small><b>' +
-      kcal +
-      ' kcal · ' +
-      money(price) +
-      '</b></div><div class="food row">' +
-      img(k) +
-      title +
-      '</div></div>';
+    function metric(label, used, max, unit) {
+      const remaining = fmt(rounded(Math.abs(max - used)));
+      const size = remaining.length > 7 ? 'longer-value' : remaining.length > 5 ? 'long-value' : '';
+      const filled = Math.min(20, Math.ceil((20 * used) / max));
+      return `<div class="metric"><span>${label}</span>
+        <div class="metric-value"><b class="${size}">${remaining}</b> ${unit}</div>
+        <div class="seg" style="--n:${filled * 5}%"></div>
+        <small>${fmt(used)} / ${fmt(max)} ${unit}</small></div>`;
+    }
+    function summary() {
+      const energyTitle = calories > 2200 ? t('เกินเป้า', 'Over goal') : t('แคลอรีที่เหลือ', 'Calories left');
+      const budgetTitle = spent > 300 ? t('เกินงบ', 'Over budget') : t('งบคงเหลือ', 'Budget left');
+      const macros = labels().map((label, i) => {
+        const rate = (spent / values[i]).toFixed(2);
+        return `<div><span>${label}</span><b>${fmt(values[i])} / ${[120, 270, 71][i]} ${gr}</b>
+          <small>${rate} THB / ${gr}</small></div>`;
+      });
+      return `<div class="daily-balance">
+        <div class="sum">${metric(energyTitle, calories, 2200, 'kcal')}${metric(budgetTitle, spent, 300, 'THB')}</div>
+        <div class="macros">${macros.join('')}</div></div>`;
+    }
+    function foodRow([id, q]) {
+      const nutrients = labels().map((label, i) =>
+        [t(label, 'PCF'[i]), nf(id, q, 7 + i), gr].join('&nbsp;'),
+      );
+      return `<div class="meal-food">${pic(id)}
+        <div><div class="food-amount"><span>${foodName(id)}</span><b>${fmt(nf(id, q, 6))} kcal · ${money(cost(id, q))}</b></div>
+          <div class="food-detail"><span>${num(q, id)} · ${gram(q, id)}</span><span>${nutrients.join(' · ')}</span></div>
+        </div></div>`;
+    }
+    function meal(name, time, rows, { kcal, sum }) {
+      const count = rows.length + t(' รายการ', rows.length === 1 ? ' food item' : ' food items');
+      return `<div class="meal">
+        <div class="between"><span><b>${name}</b> <small>${time}</small></span><div class="picture">${icon('camera')}</div></div>
+        <div class="between meal-subtotal"><small>${count}</small><b>${fmt(kcal)} kcal · ${money(sum)}</b></div>
+        ${rows.map(foodRow).join('')}</div>`;
+    }
     const head = (title) => '<div class="appTop between"><span>' + icon('left') + title + '</span></div>';
 
     if (!s.shot)
       return (
         main +
-        sum +
-        macros +
-        meal(t('มื้อเช้า', 'Breakfast'), '08:15', 3, 55, 465, 'banana-raw', t('กล้วยหอม', 'Banana')) +
-        (order.length
-          ? meal(
-              t('มื้อกลางวัน', 'Lunch'),
-              '12:15',
-              order.length,
-              price,
-              kcal,
-              items[order[0][0]][0],
-              foodName(order[0][0]),
-            )
-          : '')
+        summary() +
+        meal(t('มื้อเช้า', 'Breakfast'), '08:15', breakfast, morning) +
+        (order.length ? meal(t('มื้อกลางวัน', 'Lunch'), '12:15', order, day) : '')
       );
     if (s.shot === 1) {
       const q = qtyOf(0) || 1;
@@ -361,7 +339,7 @@ export function createDemo(lang, base) {
   }
   const mealCount = () => (s.order.length ? t('2 มื้อ', '2 meals') : t('1 มื้อ', '1 meal'));
   const dayFood = () =>
-    [...new Set([4, 5, 1, ...s.order.map((r) => r[0])])]
+    [...new Set([...breakfast, ...s.order].map(([id]) => id))]
       .slice(-6)
       .map((i) => pic(i))
       .join('');
@@ -948,7 +926,7 @@ export function createDemo(lang, base) {
         ? '<div class="tape-head">' +
           t('สรุปมื้ออาหาร', 'Meal receipt') +
           '</div>' +
-          line(t('มื้อเช้า', 'Breakfast'), 465, 55) +
+          line(t('มื้อเช้า', 'Breakfast'), morning.kcal, morning.sum) +
           (s.order.length ? line(t('มื้อกลางวัน', 'Lunch'), kcal, sum) : '') +
           '<div class="foodline">' +
           dayFood() +
