@@ -1,12 +1,12 @@
 const publisher='<span lang="en">Theeraparp Realmbuppha</span>';
 const email='teerpap2538@gmail.com';
 const emailLink='<a href="mailto:'+email+'">'+email+'</a>';
-const effectiveDate='2027-01-01';
+const effectiveDate='2027-01-02';
 
 export function sections(t) {
     const gmail='<a href="https://policies.google.com/privacy?hl='+t('th','en')+'" rel="noreferrer">Gmail</a>';
     const policyDetails=()=>[
-      [t('มีผลตั้งแต่','Effective date'),'<time datetime="'+effectiveDate+'">'+t('1 มกราคม 2570','1 January 2027')+'</time>'],
+      [t('มีผลตั้งแต่','Effective date'),'<time datetime="'+effectiveDate+'">'+t('2 มกราคม 2570','2 January 2027')+'</time>'],
       [t('ผู้เผยแพร่แอป','Publisher'),publisher],
       [t('ติดต่อเรื่องความเป็นส่วนตัว','Privacy contact'),emailLink]
     ];
@@ -16,7 +16,7 @@ export function sections(t) {
         t('เริ่มใช้แอปได้โดยไม่ต้องใส่ชื่อ รูป หรือคำแนะนำตัว จะเพิ่มทีหลังในโปรไฟล์ก็ได้ โปรไฟล์เป็นส่วนตัว แอปจำภาษาและธีมที่คุณเลือกไว้ในโทรศัพท์','You can start without a display name, photo or bio. You can add them later in Profile. Your profile is private. The app remembers your language and theme on your phone.'),
         t('แอปไม่ส่งสมุดบันทึกไปเก็บบนเซิร์ฟเวอร์ของกินเท่าไหร่ ผู้พัฒนาไม่ขายข้อมูลส่วนบุคคลของคุณหรือใช้ข้อมูลของคุณเพื่อโฆษณา','The app does not upload your diary to a KinTaoRai server. I do not sell your personal data or use it for advertising.')],
       ['heart',t('ข้อมูลสุขภาพ','Health details'),t('ข้อมูลที่ใช้ประมาณเป้าหมาย','How nutrition estimates work'),
-        t('หากเลือกให้แอปช่วยคำนวณ แอปจะใช้ข้อมูลที่คุณกรอก เช่น วันเกิด เพศ ส่วนสูง น้ำหนัก และระดับกิจกรรม เพื่อประมาณพลังงานและสารอาหารในโทรศัพท์ เปอร์เซ็นต์ไขมันและน้ำหนักเป้าหมายจะกรอกหรือไม่ก็ได้','If you choose an estimate, the app uses details such as your date of birth, sex, height, weight and activity to estimate calorie and macro targets on your phone. Body fat and target weight are optional.'),
+        t('หากเลือกให้แอปช่วยคำนวณ แอปจะใช้ข้อมูลที่คุณกรอก เช่น วันเกิด เพศ ส่วนสูง น้ำหนัก และระดับกิจกรรม เพื่อประมาณพลังงานและสารอาหารในโทรศัพท์ หากตั้งน้ำหนักเป้าหมายไว้ แอปจะใช้ข้อมูลนี้ปรับเป้าแคลอรีด้วย','If you choose an estimate, the app uses details such as your date of birth, sex, height, weight and activity to estimate calorie and macro targets on your phone. If you set a target weight, the app uses it to adjust your calorie goal.'),
         t('เมื่อคุณบันทึกน้ำหนัก แอปจะใช้วันที่และน้ำหนักที่กรอกเพื่อแสดงประวัติและแนวโน้มในเครื่อง หากเลือกแผนแบบปรับอัตโนมัติ แอปจะใช้แนวโน้มร่วมกับเป้าหมายที่ตั้งไว้เพื่อทบทวนเป้าแคลอรีและสารอาหารทุกสัปดาห์','The app uses dated weigh-ins to show your history and trend on your device. If you choose Adaptive, it uses this trend and your plan settings to review calorie and macro targets weekly.'),
         t('หากไม่อยากกรอกสัดส่วนร่างกาย คุณตั้งเป้าหมายเองหรือจดเฉพาะค่าอาหารได้ การคำนวณอัตโนมัติบางอย่างจะใช้ไม่ได้หากข้อมูลไม่ครบ','You can set your own goals or track spending without entering body measurements. Some automatic estimates need those details to work.')],
       ['camera',t('กล้องและรูปภาพ','Camera and photos'),t('เมื่อถ่ายรูปหรือสแกนฉลาก','When you take a photo or scan'),

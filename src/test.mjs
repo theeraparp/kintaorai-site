@@ -61,9 +61,10 @@ for (const lang of ['th', 'en']) {
       if (path === 'privacy/') {
         assert.equal([...html.matchAll(/<article /g)].length, 9);
         assert.match(html, /GitHub Pages/);
+        assert.doesNotMatch(html, /body fat|เปอร์เซ็นต์ไขมัน/i);
         assert.doesNotMatch(html, /\bdraft\b|ฉบับร่าง|will identify the publisher|เราจะระบุชื่อผู้เผยแพร่/i);
-        const date = lang === 'th' ? '1 มกราคม 2570' : '1 January 2027';
-        assert.ok(html.includes('<time datetime="2027-01-01">' + date + '</time>'));
+        const date = lang === 'th' ? '2 มกราคม 2570' : '2 January 2027';
+        assert.ok(html.includes('<time datetime="2027-01-02">' + date + '</time>'));
         for (const block of [
           html.match(/<dl class="policy-details">([\s\S]*?)<\/dl>/)?.[1],
           html.match(/<article id="contact"[^>]*>([\s\S]*?)<\/article>/)?.[1],

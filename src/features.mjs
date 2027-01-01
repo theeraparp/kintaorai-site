@@ -225,7 +225,7 @@ export function topics(t) {
         ],
         [
           t('ดูที่มาของเป้าแคลอรี', 'See where the numbers come from'),
-          t('กรอกส่วนสูง น้ำหนัก และกิจกรรมที่ทำเป็นประจำ จะเว้นเปอร์เซ็นต์ไขมันไว้ก็ได้ แอปจะแสดงพลังงานที่คาดว่าใช้เพื่อรักษาน้ำหนักและส่วนที่ปรับตามเป้าของคุณ ตรวจและแก้ตัวเลขได้ก่อนบันทึก', 'Use your measurements and usual activity to estimate maintenance calories. Body fat is optional. The app shows how your goal changes the estimate. Review or edit your daily target before saving.'),
+          t('กรอกส่วนสูง น้ำหนัก และกิจกรรมที่ทำเป็นประจำ แอปจะแสดงพลังงานที่คาดว่าใช้เพื่อรักษาน้ำหนักและส่วนที่ปรับตามเป้าของคุณ ตรวจและแก้ตัวเลขได้ก่อนบันทึก', 'Use your measurements and usual activity to estimate maintenance calories. The app shows how your goal changes the estimate. Review or edit your daily target before saving.'),
         ],
         [
           t('เลือกได้ว่าจะติดตามอะไร', 'Choose your macros'),
@@ -255,7 +255,7 @@ export function topics(t) {
       screens: [
         ['day', t('ใบเสร็จสรุปรายวัน', 'Daily receipt'), 1080, 2400, 3],
         ['week-explorer', t('ดูแต่ละวันในสัปดาห์', 'A day in your week'), 1080, 2400, 3],
-        ['spending-month', t('ปฏิทินค่าอาหาร', 'Monthly spending calendar'), 1080, 2400, 3],
+        ['spending-month', t('ปฏิทินค่าอาหาร', 'Monthly spending calendar'), 1080, 2400, 4],
         ['saved', t('สรุปที่บันทึกไว้', 'Saved recaps'), 1080, 2400, 3],
         ['insights', t('สรุปและสิ่งที่ค้นพบ', 'Recaps and discoveries'), 1080, 2400, 3],
         ['cost', t('ราคามื้อเช้า', 'Breakfast price history'), 1080, 2400, 3],
