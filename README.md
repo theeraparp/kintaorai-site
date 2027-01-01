@@ -64,3 +64,7 @@ The scripts in `scripts/` support manual recovery with a trusted Mac backup. Kee
 The homepage announcement links to `#kw-plans`. Its three examples lead to the four onboarding paths at `features/#kw-start`. The full chapter still uses the original `features/#goals` bookmark. Both interactive sections use `src/weight.mjs`, `docs/weight.css` and `docs/weight.js`. Their selections are tab-local example indices. The website never asks visitors to enter weight or measurements.
 
 The `weight-*` and `start-*` examples come from Android’s Weight Plans checks with sample data. The search, recap, achievement and record examples use the Android 142 checks. Store full-frame screenshots as lossless WebP. The onboarding and weight samples are 1080 × 2340, and the updated diary and achievement samples are 780 × 1828. Update both languages and themes together. When a screen in the highlights changes, verify the focus rectangle in `docs/feature-media.js`.
+
+## Calendar preview
+
+The Daily balance chapter links to the interactive Month first preview on each homepage at `#kw-calendar`. The demo uses only daily aggregates from the synthetic Android QA diary. The selected example date stays in the current browser tab. The screenshot gallery continues to show the public Android build. Keep that distinction until the next signed release has verified matching captures.

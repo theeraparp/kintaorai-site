@@ -481,3 +481,10 @@
   .kw .slide-panel{padding:12px}
   .kw .journal-split{font-size:max(11px,.8em)}
 }
+
+/* Keep the entire name available in the selector while the preview wraps. */
+.kw .dish-pick>div,.kw .hero-dish>div{min-width:0}
+.kw .dish-pick .food-label>span,.kw .hero-dish>div>b{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere
+}
+.kw .dish-pick .food-label .ic{flex:none}

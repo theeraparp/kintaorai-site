@@ -1,5 +1,5 @@
 /* Keep both interactive chapters independent of the live meal demo and the gallery. */
-.wp-stage {
+:is(.wp-stage,.mc-stage) {
   --wp-bg:color-mix(in srgb,var(--color-brand-50),var(--color-brand-0));
   --wp-halo:color-mix(in srgb,var(--color-brand-200) 75%,var(--color-warning-100));
   --wp-edge:color-mix(in srgb,var(--color-brand-300),var(--color-brand-400));
@@ -10,7 +10,7 @@
   --wp-device:var(--color-neutral-0);
   --wp-ink:var(--ink);
 }
-[data-tone=dark] .wp-stage{
+[data-tone=dark] :is(.wp-stage,.mc-stage){
   --wp-bg:color-mix(in srgb,var(--color-neutral-900) 77%,var(--color-brand-950));
   --wp-halo:color-mix(in srgb,var(--color-brand-800) 65%,var(--color-brand-950));
   --wp-edge:var(--color-brand-700);

@@ -21,6 +21,7 @@ export function createDemo(lang, base) {
     q: null,
     limit: 5,
     prices: {},
+    measured: {},
     draftPrice: null,
     choice: 0,
     qty: 1,
@@ -273,7 +274,7 @@ export function createDemo(lang, base) {
       const nutrients = labels().map((label, i) => [t(label, 'PCF'[i]), nf(id, q, 7 + i), gr].join('&nbsp;'));
       return `<div class="meal-food">${pic(id)}
         <div><div class="food-amount"><span>${foodName(id)}</span><b>${fmt(nf(id, q, 6))} kcal · ${money(cost(id, q, rows === breakfast))}</b></div>
-          <div class="food-detail"><span>${num(q, id)} · ${gram(q, id)}</span><span>${nutrients.join(' · ')}</span></div>
+          <div class="food-detail"><span>${rows !== breakfast && s.measured[id] ? gram(q, id) : num(q, id)}</span><span>${nutrients.join(' · ')}</span></div>
         </div></div>`;
     }
     function meal(name, time, rows, { kcal, sum }) {
@@ -741,7 +742,7 @@ export function createDemo(lang, base) {
   }
   function savePortion() {
     if (s.draftPrice !== null) s.prices[s.choice] = s.draftPrice;
-    setFood(s.choice, s.qty);
+    setFood(s.choice, s.qty, s.byGram);
     if (s.choice === last) s.scan = 5;
     s.draftPrice = null;
   }
@@ -817,7 +818,7 @@ export function createDemo(lang, base) {
     return `<div class="dish-pick"><label for="kt-dish">${pic(i)}</label><div>
       <select id="kt-dish" aria-label="${t('เลือกเมนูตัวอย่าง', 'Choose an example food')}">
         ${options.map((x) => `<option value="${x}" ${x === i ? 'selected' : ''}>${foodName(x)}</option>`).join('')}</select>
-      <div class="food-label" aria-hidden="true">${foodName(i)}${icon('down')}</div><small>${perHundred(i)}</small>
+      <div class="food-label" aria-hidden="true"><span>${foodName(i)}</span>${icon('down')}</div><small>${perHundred(i)}</small>
       </div></div><div class="unit-caption">${t('เลือกหน่วย', 'Serving unit')}</div>
       <div class="units">${unitCards(i)}</div>
       <div class="slide-panel"><div class="between"><label for="qty-range">${t('จำนวน', 'Quantity')} · <span id="other-unit">${portionLabels()[1]}</span></label>
@@ -1179,7 +1180,7 @@ export function createDemo(lang, base) {
       '</p></div></div></section>'
     );
   }
-  function home(plans = '') {
+  function home(plans = '', calendar = '') {
     return [
       '<div id="daily">' + balance() + '</div>',
       plans,
@@ -1189,11 +1190,14 @@ export function createDemo(lang, base) {
       portion(),
       budgeting(),
       recaps(),
+      calendar,
       widgets(),
       endPage(),
     ].join('\n');
   }
-  function setFood(id, q) {
+  function setFood(id, q, measured = false) {
+    if (q && measured) s.measured[id] = true;
+    else delete s.measured[id];
     const at = s.order.findIndex(([i]) => i === id);
     if (at !== -1) {
       if (q) s.order[at][1] = q;
@@ -1223,6 +1227,7 @@ export function createDemo(lang, base) {
       qty,
       byGram,
       prices: s.prices,
+      measures: order.filter(([id]) => s.measured[id]).map(([id]) => id),
       draftPrice: s.draftPrice,
       scan: scan === 2 ? 3 : scan,
       share,
@@ -1258,6 +1263,10 @@ export function createDemo(lang, base) {
     s.prices = Object.fromEntries(prices);
     s.draftPrice = validPrice(saved.draftPrice) ? saved.draftPrice : null;
     s.order = saved.order.map(([id, q]) => [id, q]);
+    s.measured = {};
+    if (Array.isArray(saved.measures)) {
+      for (const [id] of s.order) if (saved.measures.includes(id)) s.measured[id] = true;
+    }
     if ([0, 1, 2].includes(saved.shot)) s.shot = saved.shot;
     if ([0, 1, 3, 4, 5].includes(saved.scan)) s.scan = saved.scan;
     if (s.scan === 5 && !qtyOf(last)) s.scan = 0;

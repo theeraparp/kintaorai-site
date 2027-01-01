@@ -103,7 +103,8 @@ for (const lang of ['th', 'en']) {
       const row = rows[i + 1];
       const food = foods[id];
       assert.ok(row.includes(food[lang === 'th' ? 1 : 2]));
-      assert.ok(row.includes(food[5] + (lang === 'th' ? ' ก.' : ' g')));
+      assert.ok(!row.includes(' · ' + food[5] + (lang === 'th' ? ' ก.' : ' g')));
+      assert.match(row, /class="food-detail"><span>1 [^<·]+<\/span>/);
       assert.ok(row.includes(Math.round(food[6]) + ' kcal · ' + food[3] + ' THB'));
       assert.ok(demo.receiptArt().includes(food[0]));
     }
@@ -461,5 +462,33 @@ test('the recap demo opens both current galleries in its own language', () => {
     assert.ok(recap.includes('id="sample-recap"'));
     assert.equal(recap.match(/<div\b/g).length, recap.match(/<\/div>/g).length);
     assert.ok(home.includes('class="match-title"'));
+  }
+});
+
+test('Home shows only the logged unit and retains a weight when the browser tab restores', () => {
+  for (const lang of ['th','en']) {
+    const d=createDemo(lang,'./');
+    d.s.choice=0; d.s.byGram=true; d.s.qty=0.5; d.savePortion();
+    const row=demo=>demo.phone().split('<div class="meal-food">')[3].split('class="food-detail"><span>')[1].split('</span>')[0];
+    assert.equal(row(d),lang==='en'?'152 g':'152 ก.');
+    const next=createDemo(lang,'./');
+    next.restore(d.snapshot());
+    assert.equal(row(next),row(d));
+    next.setFood(0,0); next.setFood(0,1);
+    assert.ok(next.phone().includes(lang==='en'?'<span>1 plate</span>':'<span>1 จาน</span>'));
+  }
+});
+test('Calendar uses only synthetic daily totals, with links in both guides',async()=>{
+  const {days}=await import('../docs/sample-days.js');
+  assert.equal(Object.keys(days).length,366);
+  assert.deepEqual(days['2026-12-27'],[2009,262,104,243,67,4]);
+  for(const [date,row] of Object.entries(days)){
+    assert.equal(new Date(date).toISOString().slice(0,10),date);
+    assert.equal(row.length,6);
+    assert.ok(row.every(x=>Number.isInteger(x)&&x>=0));
+  }
+  for(const prefix of ['','en/']){
+    assert.ok(readFileSync(new URL(prefix+'features/index.html',site),'utf8').includes('#kw-calendar'));
+    assert.ok(readFileSync(new URL(prefix+'index.html',site),'utf8').includes('id="kw-calendar"'));
   }
 });

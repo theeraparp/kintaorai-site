@@ -1,4 +1,4 @@
-import { createDemo } from './demo.js?tour=11';
+import { createDemo } from './demo.js?tour=12';
 
 const root = document.querySelector('.kw');
 const get = (sel) => root.querySelector(sel);
@@ -204,6 +204,7 @@ root.addEventListener('click', (e) => {
     if (kbd && a.startsWith('cut-')) focusKey(s.order.length ? 'clear' : 'food-0');
   } else if (a === 'clear') {
     s.order = [];
+    s.measured = {};
     if (s.scan === 5) s.scan = 0;
     refreshOrder();
     if (kbd) focusKey('food-0');

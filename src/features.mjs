@@ -158,6 +158,7 @@ export function topics(t) {
           t('แตะวันที่เพื่อเปิดปฏิทิน ย้อนดูมื้อเก่า วางแผนวันถัดไป หรือกลับมาวันนี้ หน้าแรกจะแนะนำมื้อถัดไปตามเวลาและมื้อที่จดไว้แล้ว คุณเลือกมื้ออื่นได้เสมอ', 'Tap the date to revisit a day, plan ahead or return to today. Home suggests a next meal based on the time and what you’ve logged. Choose another meal whenever you like.'),
         ],
       ],
+      link: ['#kw-calendar', t('ลองเลือกวันที่ในปฏิทินใหม่', 'Try the new calendar')],
     },
     {
       id: 'budget', glyph: 'wallet', name: t('งบและสกุลเงิน', 'Budget & currency'),
