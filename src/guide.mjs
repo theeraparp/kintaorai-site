@@ -106,10 +106,10 @@ export function guide({ t, lang, other, url, base, links, icon }) {
   const chapters = topics(t);
   const screens = new Map(chapters.flatMap((c) => c.screens.map((row) => [row[0], row])));
   const source = (k, tone) => {
-    const [, , w, h] = screens.get(k);
-    return (
-      base + 'assets/' + (w > h ? '' : 'screens/') + k + '-' + lang + '-' + tone + (w > h ? '.png' : '.webp')
-    );
+    const [, , w, h, revision] = screens.get(k);
+    const name = [k, lang, tone].join('-');
+    const path = w > h ? name + '.png' : 'screens/' + name + '.webp';
+    return base + 'assets/' + path + (revision ? '?v=' + revision : '');
   };
   const caption = (k) => screens.get(k)[1];
   const pic = (k, fast = false) => {
