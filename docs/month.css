@@ -33,7 +33,7 @@
 #kw-calendar .mc-macros div+div{border-left:1px solid var(--hair)}
 #kw-calendar .mc-macros b{display:block;font-size:4.8cqw;margin-top:2px}
 #kw-calendar .mc-reopen{background:var(--brand);color:var(--color-neutral-0);min-height:48px;border-radius:40px;font-size:16px;margin-top:6cqw}
-#kw-calendar .mc-dim{position:absolute;inset:0;border-radius:inherit;background:color-mix(in srgb,var(--color-neutral-1000) 27%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#kw-calendar .mc-dim{position:absolute;inset:0;border-radius:inherit;background:color-mix(in srgb,var(--color-neutral-1000) 27%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 [data-tone=dark] #kw-calendar .mc-dim{background:color-mix(in srgb,var(--color-neutral-1000) 20%,transparent)}
 #kw-calendar .mc-panel{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;background:color-mix(in srgb,var(--receipt) 71%,transparent);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-radius:24px 24px 36px 36px;padding:10px var(--mc-gap) 24px;user-select:none;touch-action:pan-y;animation:mc-in .21s cubic-bezier(.25,.7,.4,1)}
 #kw-calendar .mc-grip{height:4px;border-radius:4px;align-self:center;background:var(--mut);opacity:.46;width:38px;touch-action:none}
@@ -65,4 +65,4 @@
 #kw-calendar p{margin-inline:auto}#kw-calendar .mc-content{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){#kw-calendar .mc-panel{animation:none}}
-@supports not (backdrop-filter:blur(3px)){#kw-calendar .mc-dim{background:var(--shadow)}#kw-calendar .mc-panel{background:var(--receipt)}}
+@supports not (backdrop-filter:blur(6px)){#kw-calendar .mc-dim{background:var(--shadow)}#kw-calendar .mc-panel{background:var(--receipt)}}

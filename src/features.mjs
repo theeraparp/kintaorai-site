@@ -7,9 +7,9 @@ export function topics(t) {
       screens: [
         ['diary', t('อาหารที่จดวันนี้', 'Today’s diary'), 1080, 2400, 5],
         ['review', t('ตรวจรายการก่อนบันทึก', 'Review a meal'), 1080, 2400, 3],
-        ['photos', t('รูปในมื้ออาหาร', 'Meal photos'), 1080, 2400, 3],
-        ['details', t('รายละเอียดมื้อเช้า', 'Breakfast details'), 1080, 2400, 3],
-        ['plan', t('มื้อที่วางแผนไว้', 'A planned meal'), 1080, 2400, 3],
+        ['photos', t('รูปในมื้ออาหาร', 'Meal photos'), 1080, 2400, 6],
+        ['details', t('รายละเอียดมื้อเช้า', 'Breakfast details'), 1080, 2400, 6],
+        ['plan', t('มื้อที่วางแผนไว้', 'A planned meal'), 1080, 2400, 6],
       ],
       tags: 'breakfast lunch dinner snack repeat photo camera มื้อเช้า มื้อกลางวัน มื้อเย็น ของว่าง ถ่ายรูป',
       entries: [
@@ -73,7 +73,7 @@ export function topics(t) {
         ['read', t('อ่านฉลากครบแล้ว', 'Label scan complete'), 1080, 2400, 2],
         ['found', t('พบสินค้าแล้ว', 'Barcode match'), 1080, 2400, 2],
         ['check', t('ตรวจข้อมูลโภชนาการ', 'Check nutrition facts'), 1080, 2400, 2],
-        ['compare', t('ตรวจค่าที่อ่านได้ต่างกัน', 'Two possible readings'), 1080, 2400, 2],
+        ['compare', t('ตรวจค่าที่อ่านได้ต่างกัน', 'Two possible readings'), 1080, 2400, 6],
       ],
       tags: 'scan scanner barcode EAN UPC OCR camera nutrition facts package product chart สแกน กล้อง ตารางโภชนาการ อ่านฉลาก',
       entries: [
@@ -110,7 +110,7 @@ export function topics(t) {
       screens: [
         ['pack', t('คิดราคาตามที่กิน', 'Part of a pack'), 1080, 2400, 2],
         ['dish', t('ปริมาณต่อจาน', 'One plate of noodles'), 1080, 2400, 3],
-        ['glass', t('ตั้งปริมาตรแก้ว', 'Set the glass size'), 1080, 2400, 3],
+        ['glass', t('ตั้งปริมาตรแก้ว', 'Set the glass size'), 1080, 2400, 6],
         ['egg', t('แก้จำนวนฟอง', 'Change the egg count'), 1080, 2400, 3],
         ['coffee', t('กาแฟไม่เต็มแก้ว', 'Part of a glass'), 1080, 2400, 3],
       ],
@@ -141,7 +141,7 @@ export function topics(t) {
       screens: [
         ['home', t('ยอดคงเหลือวันนี้', 'Today’s balance'), 1080, 2400, 5],
         ['breakdown', t('แคลอรีแยกตามสารอาหาร', 'Calories by macro'), 1080, 2400, 3],
-        ['date', t('เลือกวันที่', 'Pick a date'), 1080, 2400, 3],
+        ['date', t('เลือกวันที่', 'Pick a date'), 1080, 2400, 6],
       ],
       tags: 'home balance calories macros protein carbs fat progress calendar หน้าแรก ปฏิทิน สารอาหาร ค่าใช้จ่าย',
       entries: [
@@ -168,7 +168,7 @@ export function topics(t) {
         ['daily', t('งบวันนี้', 'Daily budget'), 1080, 2400, 3],
         ['transfer', t('ย้ายงบข้ามวัน', 'Move money between days'), 1080, 2400, 3],
         ['carry', t('ยกยอดอัตโนมัติ', 'Automatic carryover'), 1080, 2400, 3],
-        ['currency', t('เลือกสกุลเงิน', 'Choose a currency'), 1080, 2400, 3],
+        ['currency', t('เลือกสกุลเงิน', 'Choose a currency'), 1080, 2400, 6],
       ],
       tags: 'money cost budget carryover transfer exchange rate THB USD history บาท เงิน ย้ายงบ ยกยอด อัตราแลกเปลี่ยน',
       entries: [
@@ -199,11 +199,11 @@ export function topics(t) {
         ['weight-maintain', t('รักษาน้ำหนักเดิม', 'Maintain your weight'), 1080, 2400, 2],
         ['weight-gain', t('ตั้งเป้าเพิ่มน้ำหนัก', 'Weight gain goal'), 1080, 2400, 2],
         ['weight-calories', t('แคลอรีและสารอาหารตามแผน', 'Calories and macros for your plan'), 1080, 2400, 2],
-        ['weight-macros', t('เลือกวิธีตั้งเป้าสารอาหาร', 'Macro settings'), 1080, 2400, 2],
+        ['weight-macros', t('เลือกวิธีตั้งเป้าสารอาหาร', 'Macro settings'), 1080, 2400, 6],
         ['weight-summary', t('ตรวจแผนก่อนบันทึก', 'Review before saving'), 1080, 2400, 2],
-        ['weight-log', t('บันทึกน้ำหนัก', 'Log a weigh-in'), 1080, 2400, 3],
+        ['weight-log', t('บันทึกน้ำหนัก', 'Log a weigh-in'), 1080, 2400, 6],
         ['weight-point', t('ดูน้ำหนักที่ชั่งในแต่ละวัน', 'Inspect a weigh-in'), 1080, 2400, 3],
-        ['weight-reminder', t('เตือนให้ชั่งน้ำหนักทุกสัปดาห์', 'Optional weekly reminder'), 1080, 2400, 3],
+        ['weight-reminder', t('เตือนให้ชั่งน้ำหนักทุกสัปดาห์', 'Optional weekly reminder'), 1080, 2400, 6],
         ['weight-review', t('ดูการปรับเป้าประจำสัปดาห์', 'Weekly plan update'), 1080, 2400, 3],
         ['weight-fixed', t('ใช้เป้าคงที่', 'Fixed targets'), 1080, 2400, 3],
         ['weight-today', t('ปรับแคลอรีเฉพาะวันนี้', 'Change calories for one day'), 1080, 2400, 3],
@@ -258,7 +258,7 @@ export function topics(t) {
         ['spending-month', t('ปฏิทินค่าอาหาร', 'Monthly spending calendar'), 1080, 2400, 4],
         ['saved', t('สรุปที่บันทึกไว้', 'Saved recaps'), 1080, 2400, 5],
         ['insights', t('สรุปและสิ่งที่ค้นพบ', 'Recaps and discoveries'), 1080, 2400, 5],
-        ['cost', t('ราคามื้อเช้า', 'Breakfast price history'), 1080, 2400, 3],
+        ['cost', t('ราคามื้อเช้า', 'Breakfast price history'), 1080, 2400, 6],
       ],
       tags: 'recap daily weekly monthly history report protein cost meals spending trend calendar receipt saved currency สรุปที่บันทึกไว้ ใบเสร็จ ปฏิทิน สรุป ประวัติ รายสัปดาห์ รายเดือน แนวโน้ม โปรตีน',
       entries: [
@@ -329,9 +329,9 @@ export function topics(t) {
         ['first', t('แต่งสติกเกอร์เหรียญแรก', 'First Bite sticker studio'), 1080, 2400, 3],
         ['badge-note', t('เพิ่มรูปและข้อความ', 'A photo and a personal note'), 1080, 2400, 3],
         ['records', t('สถิติส่วนตัว', 'Personal records'), 1080, 2400, 3],
-        ['record-lunch', t('มื้อกลางวันที่ได้โปรตีนสูงสุด', 'Highest-protein lunch'), 1080, 2400, 3],
-        ['streak', t('ช่วงที่จดติดต่อกันนานที่สุด', 'Longest logging streak'), 1080, 2400, 3],
-        ['milestones', t('วันสำคัญและยอดรวม', 'Milestones and totals'), 1080, 2400, 3],
+        ['record-lunch', t('มื้อกลางวันที่ได้โปรตีนสูงสุด', 'Highest-protein lunch'), 1080, 2400, 6],
+        ['streak', t('ช่วงที่จดติดต่อกันนานที่สุด', 'Longest logging streak'), 1080, 2400, 6],
+        ['milestones', t('วันสำคัญและยอดรวม', 'Milestones and totals'), 1080, 2400, 6],
       ],
       tags: 'badges achievements records progress streaks personal best trophy profile sticker studio notes milestones เหรียญ สติกเกอร์ ข้อความ สถิติ รางวัล ต่อเนื่อง โปรไฟล์',
       entries: [
@@ -394,7 +394,7 @@ export function topics(t) {
         ['zip', t('สิ่งที่สำรองไว้', 'Inside a backup'), 1080, 2400, 3],
         ['restore', t('ตรวจข้อมูลก่อนกู้คืน', 'Review before restoring'), 1080, 2400, 2],
         ['csv', t('ส่งออกเป็น CSV', 'Export a spreadsheet'), 1080, 2400, 3],
-        ['appearance', t('รูปแบบการแสดงผล', 'Appearance settings'), 1080, 2400, 3],
+        ['appearance', t('รูปแบบการแสดงผล', 'Appearance settings'), 1080, 2400, 6],
       ],
       tags: 'backup storage restore privacy export csv zip spreadsheet offline transfer language dark mode ข้อมูลส่วนตัว สำรอง กู้คืน ส่งออก ภาษา โหมดมืด ออฟไลน์',
       entries: [
