@@ -200,7 +200,7 @@ ${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=
   <link rel="stylesheet" href="${base}features.css?v=3">
   ${page === 'features' ? '<script type="module" src="' + base + 'features.js?v=5"></script>' :
     '<link rel="stylesheet" href="' + base + 'launch.css?v=1">'}
-  ${page === 'home' || page === 'features' ? `<link rel="stylesheet" href="${base}weight.css?v=3"><script type="module" src="${base}weight.js?v=1"></script>` : ''}${page === 'home' ? `\n  <link rel="stylesheet" href="${base}month.css?v=1"><script type="module" src="${base}month.js?v=1"></script>` : ''}
+  ${page === 'home' || page === 'features' ? `<link rel="stylesheet" href="${base}weight.css?v=3"><script type="module" src="${base}weight.js?v=1"></script>` : ''}${page === 'home' ? `\n  <link rel="stylesheet" href="${base}month.css?v=2"><script type="module" src="${base}month.js?v=1"></script>` : ''}
 </head>
 <body id="top" class="view-${page}">
   ${page === 'features' ? guide({ t, lang, other, url, base, links, icon }) :

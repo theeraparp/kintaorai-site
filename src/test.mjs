@@ -524,3 +524,9 @@ test('Calendar uses only synthetic daily totals, with links in both guides',asyn
     assert.ok(readFileSync(new URL(prefix+'index.html',site),'utf8').includes('id="kw-calendar"'));
   }
 });
+
+test('The calendar softens the page independently of the frosted sheet', () => {
+  const css = readFileSync(new URL('month.css', site), 'utf8');
+  assert.match(css, /\.mc-dim\s*\{[^}]*backdrop-filter:\s*blur\(6px\)/);
+  assert.match(css, /\.mc-panel\s*\{[^}]*backdrop-filter:\s*blur\(22px\) saturate\(160%\)/);
+});
