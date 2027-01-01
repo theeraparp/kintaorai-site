@@ -5,7 +5,7 @@ export function topics(t) {
       id: 'meals', glyph: 'lunch', name: t('บันทึกมื้ออาหาร', 'Meal diary'),
       title: t('จดมื้อที่กิน วางแผนมื้อถัดไป', 'Log a meal or plan one ahead'),
       screens: [
-        ['diary', t('อาหารที่จดวันนี้', 'Today’s diary'), 1080, 2400, 3],
+        ['diary', t('อาหารที่จดวันนี้', 'Today’s diary'), 1080, 2400, 5],
         ['review', t('ตรวจรายการก่อนบันทึก', 'Review a meal'), 1080, 2400, 3],
         ['photos', t('รูปในมื้ออาหาร', 'Meal photos'), 1080, 2400, 3],
         ['details', t('รายละเอียดมื้อเช้า', 'Breakfast details'), 1080, 2400, 3],
@@ -40,10 +40,10 @@ export function topics(t) {
       id: 'search', glyph: 'search', name: t('ค้นหาและเพิ่มอาหาร', 'Search & My Foods'),
       title: t('หาเมนูที่คุ้นเคยได้ทั้งสองภาษา', 'Find a dish in Thai or English'),
       screens: [
-        ['lookup', t('ผลการค้นหากะเพราไก่', 'Chicken search results'), 1080, 2400, 3],
+        ['lookup', t('ผลการค้นหากะเพราไก่', 'Chicken search results'), 1080, 2400, 5],
         ['browse', t('เลือกตามหมวด', 'Browse categories'), 1080, 2400, 3],
-        ['recent', t('อาหารและมื้อล่าสุด', 'Recent foods and meals'), 1080, 2400, 3],
-        ['identify', t('เลือกอาหารจากรูป', 'Match food to a photo'), 1080, 2400, 3],
+        ['recent', t('อาหารและมื้อล่าสุด', 'Recent foods and meals'), 1080, 2400, 5],
+        ['identify', t('เลือกอาหารจากรูป', 'Match food to a photo'), 1080, 2400, 5],
       ],
       tags: 'catalog catalogue offline category database Thai search กะเพรา ฐานข้อมูล ออฟไลน์ หมวดหมู่',
       entries: [
@@ -139,7 +139,7 @@ export function topics(t) {
       id: 'today', glyph: 'home', name: t('ภาพรวมวันนี้', 'Daily balance'),
       title: t('วันนี้กินไปเท่าไหร่ เหลืองบอีกเท่าไหร่', 'See what’s left for today'),
       screens: [
-        ['home', t('ยอดคงเหลือวันนี้', 'Today’s balance'), 1080, 2400, 3],
+        ['home', t('ยอดคงเหลือวันนี้', 'Today’s balance'), 1080, 2400, 5],
         ['breakdown', t('แคลอรีแยกตามสารอาหาร', 'Calories by macro'), 1080, 2400, 3],
         ['date', t('เลือกวันที่', 'Pick a date'), 1080, 2400, 3],
       ],
@@ -256,8 +256,8 @@ export function topics(t) {
         ['day', t('ใบเสร็จสรุปรายวัน', 'Daily receipt'), 1080, 2400, 3],
         ['week-explorer', t('ดูแต่ละวันในสัปดาห์', 'A day in your week'), 1080, 2400, 3],
         ['spending-month', t('ปฏิทินค่าอาหาร', 'Monthly spending calendar'), 1080, 2400, 4],
-        ['saved', t('สรุปที่บันทึกไว้', 'Saved recaps'), 1080, 2400, 3],
-        ['insights', t('สรุปและสิ่งที่ค้นพบ', 'Recaps and discoveries'), 1080, 2400, 3],
+        ['saved', t('สรุปที่บันทึกไว้', 'Saved recaps'), 1080, 2400, 5],
+        ['insights', t('สรุปและสิ่งที่ค้นพบ', 'Recaps and discoveries'), 1080, 2400, 5],
         ['cost', t('ราคามื้อเช้า', 'Breakfast price history'), 1080, 2400, 3],
       ],
       tags: 'recap daily weekly monthly history report protein cost meals spending trend calendar receipt saved currency สรุปที่บันทึกไว้ ใบเสร็จ ปฏิทิน สรุป ประวัติ รายสัปดาห์ รายเดือน แนวโน้ม โปรตีน',
