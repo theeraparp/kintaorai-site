@@ -67,7 +67,7 @@ body:has(.kn-popup[open]){overflow:hidden}
 #kin-launch .kn-jump{gap:.28em;min-height:44px}
 #kin-launch .kn-jump svg{width:1.08em}
 #kin-launch .kn-runway{position:absolute;inset:0;z-index:1;perspective:1800px;pointer-events:none}
-#kin-launch .kn-device{display:block;position:relative;pointer-events:auto;aspect-ratio:.442;isolation:isolate;background:linear-gradient(123deg,rgb(117 111 108) 4%,rgb(248 235 229) 9%,rgb(121 117 117) 16%,rgb(59 56 54) 44%,rgb(200 194 192) 64%,rgb(149 149 151) 77%,rgb(75 72 70));border-radius:13.2% / 5.82%;padding:0;box-shadow:0 0 0 1px rgb(40 36 37),0 0 0 2px rgb(255 255 255 / 0.337),inset 0 0 2px 1px rgb(39 30 27),0 22px 60px -17px rgb(40 3 14 / 0.396),0 8px 22px -9px rgb(39 12 20 / 0.329)}
+#kin-launch .kn-device{display:block;position:relative;pointer-events:auto;aspect-ratio:.469;isolation:isolate;background:linear-gradient(123deg,rgb(117 111 108) 4%,rgb(248 235 229) 9%,rgb(121 117 117) 16%,rgb(59 56 54) 44%,rgb(200 194 192) 64%,rgb(149 149 151) 77%,rgb(75 72 70));border-radius:13.2% / 5.82%;padding:0;box-shadow:0 0 0 1px rgb(40 36 37),0 0 0 2px rgb(255 255 255 / 0.337),inset 0 0 2px 1px rgb(39 30 27),0 22px 60px -17px rgb(40 3 14 / 0.396),0 8px 22px -9px rgb(39 12 20 / 0.329)}
 #kin-launch .kn-device:before{position:absolute;content:"";inset:0;border-radius:inherit;box-shadow:inset 2px 1px 2px rgb(255 255 255 / 0.6),inset 3px -1px 3px rgb(17 17 17 / 0.4);pointer-events:none}
 #kin-launch .kn-device:after{position:absolute;content:"";top:1%;left:1.45%;right:1.45%;height:97.9%;border-radius:12% / 5.36%;box-shadow:0 0 0 1px rgb(21 18 20),0 -1.2px 0 rgb(255 255 255 / 0.667);pointer-events:none}
 #kin-launch .kn-rim{position:absolute;inset:1% 1.36%;display:block;background:rgb(10 9 9);border-radius:12.7% / 5.5%;overflow:hidden}
@@ -159,7 +159,7 @@ body:has(.kn-popup[open]){overflow:hidden}
 #kin-launch .kn-voice p{font-size:clamp(16px,1.87cqw,25px);margin:clamp(13px,2cqw,28px) 0 0;line-height:1.45;max-width:90%;letter-spacing:-.018em;text-wrap:pretty}
 #kin-launch .kn-voice button{font-size:clamp(14px,1.5cqw,20px);font-weight:630;gap:3px;margin-top:1em;min-height:44px}
 #kin-launch .kn-voice button svg{width:1em}
-#kin-launch .kn-focus{position:absolute;height:80%;aspect-ratio:.442;left:72.4%;top:6.1%;translate:-50% 0;transform:perspective(1700px) rotateY(-9deg) rotateZ(3deg)}
+#kin-launch .kn-focus{position:absolute;height:80%;aspect-ratio:.469;left:72.4%;top:6.1%;translate:-50% 0;transform:perspective(1700px) rotateY(-9deg) rotateZ(3deg)}
 #kin-launch .kn-stage:nth-of-type(1)[data-focus="5"] .kn-focus{transform:perspective(1500px) rotateY(-14deg) rotateZ(8deg)}
 #kin-launch .kn-focus .kn-device{width:100%}
 #kin-launch .kn-magnify{position:absolute;z-index:2;top:44%;left:50%;display:block;width:135%;background:var(--bg);overflow:hidden;translate:-50% 0;transform:rotate(-3deg);border-radius:5% / 12%;box-shadow:0 1px 1px rgb(0 0 0 / 0.133),0 8px 23px -7px rgb(50 16 39 / 0.282),0 16px 60px rgb(34 8 23 / 0.29),0 0 0 1.2px rgb(255 255 255 / 0.667),0 0 0 7px rgb(255 255 255 / 0.267)}

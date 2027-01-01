@@ -35,17 +35,17 @@ export function media(t, lang, picture, caption) {
     '</span></span></button>';
   // Label crops are measured fractions of the original Android frame.
   const cropSpecs = {
-    lookup: [0.213, 0.308],
-    read: [0.539, 0.167],
-    pack: [0.306, 0.185, 0.278, 0.187],
-    history: [0.241, 0.338],
-    transfer: [0.617, 0.173],
-    'spending-month': [0.288, 0.353],
+    lookup: [0.21, 0.312],
+    read: [0.557, 0.174],
+    pack: [0.328, 0.182, 0.303, 0.182],
+    history: [0.244, 0.338, 0.244, 0.38],
+    transfer: [0.63, 0.17],
+    'spending-month': [0.289, 0.356],
   };
   function crop(k) {
     const f = cropSpecs[k],
       p = f.length > 2 && lang === 'th' ? 2 : 0;
-    const factor = 1828 / 780;
+    const factor = 2400 / 1080;
     const w = 0.916,
       h = f[p + 1] * factor;
     return (

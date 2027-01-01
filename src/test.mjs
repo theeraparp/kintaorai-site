@@ -428,6 +428,37 @@ test('the shared ribbon matches the feature tour illustration', () => {
   assert.equal(graphic.replace(' xmlns="http://www.w3.org/2000/svg"', ''), source);
 });
 
+test('the homepage and guide load the same Android captures at their native dimensions', () => {
+  for (const locale of ['th', 'en']) {
+    const base = new URL(locale === 'en' ? 'en/' : './', site);
+    const names = new Map();
+    for (const page of ['features/index.html', 'index.html']) {
+      const location = new URL(page, base);
+      const html = readFileSync(location, 'utf8');
+      for (const [, pair] of html.matchAll(/<picture data-screen[^>]*>([\s\S]*?)<\/picture>/g)) {
+        const [, source] = pair.match(/srcset="([^"]+)"/);
+        const [, image] = pair.match(/src="([^"]+)"/);
+        assert.equal(source, image.replace('-day.', '-dark.'));
+        const [, width, height] = pair.match(/width="(\d+)" height="(\d+)"/);
+        for (const path of [image, source]) {
+          const file = new URL(path, location);
+          if (!file.pathname.includes('/assets/screens/')) continue;
+          if (page === 'index.html' || names.has(file.pathname)) {
+            assert.equal(file.search, names.get(file.pathname), file.pathname);
+          }
+          names.set(file.pathname, file.search);
+          const data = readFileSync(file);
+          assert.equal(data.toString('ascii', 12, 16), 'VP8L', path);
+          const dimensions = data.readUInt32LE(21);
+          assert.equal((dimensions & 0x3fff) + 1, Number(width), path);
+          assert.equal(((dimensions >>> 14) & 0x3fff) + 1, Number(height), path);
+        }
+      }
+    }
+    assert.equal(names.size, 142);
+  }
+});
+
 test('weight plans and onboarding previews use matched screen pairs for both languages', () => {
   for (const locale of ['th', 'en']) {
     for (const [route, id, count] of [['', 'plans', 3], ['features/', 'start', 4]]) {

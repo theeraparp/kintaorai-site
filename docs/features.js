@@ -1,4 +1,4 @@
-import { media, svg, escapeText } from './feature-media.js?v=3';
+import { media, svg, escapeText } from './feature-media.js?v=4';
 
 const root = document.getElementById('kin-launch');
 const lang = root.lang;

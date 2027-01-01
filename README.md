@@ -37,7 +37,7 @@ Edit the matched Thai and English copy, search terms, image captions and dimensi
 
 `docs/feature-media.js` renders the Android devices and label enlargements for the build and player. `src/feature-silk.svg` supplies the decorative backdrop. `docs/features.js` controls the six highlights, scroll reveals, keyboard and touch navigation and viewer. The tour plays on request and advances manually when reduced motion is on. Keep screenshots lazy outside the opening group and reuse the site's theme preference. After editing a capture, check its crop in both locales.
 
-Use Android app captures made with sample records for the guide. Each phone screen in `docs/assets/screens/` has four WebP files named `<screen>-<th|en>-<day|dark>.webp`. Keep the screenshot unmodified, review all four versions for private data and test overlays, and supply the intrinsic size. The first collection uses Android QA captures from the release audit and subsequent UI checks. The two launcher widgets reuse the existing Android preview assets. Recheck catalog counts and affected screenshots when the Android release changes.
+Use Android app captures made with sample records for the guide. Each phone screen in `docs/assets/screens/` has four WebP files named `<screen>-<th|en>-<day|dark>.webp`. Keep the screenshot unmodified, review all four versions for private data and test overlays, and supply the intrinsic size. The 71 phone views use 1080 × 2400 Android captures with sample records. The scanner examples use sample labels and simulated readings. The two launcher widgets reuse the existing Android preview assets. Recheck catalog counts and affected screenshots when the Android release changes.
 
 ## Homepage motion
 
@@ -63,7 +63,7 @@ The scripts in `scripts/` support manual recovery with a trusted Mac backup. Kee
 
 The homepage announcement links to `#kw-plans`. Its three examples lead to the four onboarding paths at `features/#kw-start`. The full chapter still uses the original `features/#goals` bookmark. Both interactive sections use `src/weight.mjs`, `docs/weight.css` and `docs/weight.js`. Their selections are tab-local example indices. The website never asks visitors to enter weight or measurements.
 
-The `weight-*` and `start-*` examples come from Android’s Weight Plans checks with sample data. The search, recap, achievement and record examples use the Android 142 checks except for Saved recaps, which previews the centered dates from the follow-up Android checks at 1080 × 2400. Store full-frame screenshots as lossless WebP. The onboarding and weight samples are 1080 × 2340, and the updated diary and achievement samples are 780 × 1828. Update both languages and themes together. Bump the optional fifth field in the screen entry in `src/features.mjs` to refresh cached images without changing the gallery key. When a screen in the highlights changes, verify the focus rectangle in `docs/feature-media.js`.
+The homepage, setup examples and feature gallery use the same Android captures through `screenSource` in `src/features.mjs`. Keep all four locale and theme variants together. Save full frames as lossless WebP and bump the optional fifth field of each changed entry to refresh cached images. For new screen sizes, check the device frame and the enlargement coordinates in `docs/feature-media.js`. Thai text can shift the contents vertically.
 
 ## Calendar preview
 

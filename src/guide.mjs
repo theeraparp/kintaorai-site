@@ -1,6 +1,6 @@
 import { weightStory } from './weight.mjs';
 import { readFileSync } from 'node:fs';
-import { topics } from './features.mjs';
+import { topics, screenSource } from './features.mjs';
 import { media, svg, escapeText } from '../docs/feature-media.js';
 const silk = readFileSync(new URL('./feature-silk.svg', import.meta.url), 'utf8');
 const summaries = [
@@ -105,12 +105,7 @@ export function navigation({ t, other, url, base, links, icon, page, chapters = 
 export function guide({ t, lang, other, url, base, links, icon }) {
   const chapters = topics(t);
   const screens = new Map(chapters.flatMap((c) => c.screens.map((row) => [row[0], row])));
-  const source = (k, tone) => {
-    const [, , w, h, revision] = screens.get(k);
-    const name = [k, lang, tone].join('-');
-    const path = w > h ? name + '.png' : 'screens/' + name + '.webp';
-    return base + 'assets/' + path + (revision ? '?v=' + revision : '');
-  };
+  const source = (k, tone) => screenSource(screens.get(k), base, lang, tone);
   const caption = (k) => screens.get(k)[1];
   const pic = (k, fast = false) => {
     const [, , w, h] = screens.get(k);

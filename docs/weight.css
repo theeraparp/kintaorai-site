@@ -71,7 +71,7 @@
   box-shadow:inset 0 0 0 1px rgb(255 255 255 / .26),0 0 0 1px rgb(17 12 12 / .66),0 2px 5px rgb(37 12 10 / .14),0 2.4cqw 4.6cqw -1.4cqw rgb(55 6 7 / .34);
 }
 :is(#kw-start,#kw-plans) .wp-device:after{content:"";position:absolute;inset:19% -.8% auto auto;height:11%;width:1%;border-radius:2px;background:var(--color-neutral-700)}
-:is(#kw-start,#kw-plans) .wp-device picture{display:block;aspect-ratio:1080/2340;border-radius:12.5% / 5.9%;overflow:hidden;background:var(--wp-device)}
+:is(#kw-start,#kw-plans) .wp-device picture{display:block;border-radius:12.5% / 5.9%;overflow:hidden;background:var(--wp-device)}
 :is(#kw-start,#kw-plans) .wp-device img{display:block;width:100%;height:auto;max-width:none}
 :is(#kw-start,#kw-plans) .wp-friend{display:block;position:absolute;width:30%;height:auto;right:calc(50% + var(--phone-width)/2 - 1.5%);bottom:11%;filter:drop-shadow(0 .5em .5em rgb(68 9 9 / .15));pointer-events:none}
 :is(#kw-start,#kw-plans) .wp-gleam{position:absolute;width:12%;height:auto;left:calc(50% + var(--phone-width)/2 + 1%);top:12%;fill:var(--brand);pointer-events:none}
@@ -119,8 +119,6 @@ a.wp-banner svg{width:1.12em;height:1.12em;stroke:var(--accent);stroke-width:2;s
 }
 .wp-view{position:fixed;inset:0;margin:auto;padding:0;max-height:none;max-width:none;overflow:visible;border:none;border-radius:16px;background:var(--paper);color:var(--ink);cursor:zoom-out}
 .wp-view::backdrop{background:rgb(0 0 0 / .75)}
-.wp-view img{width:min(100vw,438px,calc((100dvh - 62px) * .4615));height:auto;display:block;border-radius:16px}
+.wp-view img{width:min(100vw,438px,calc((100dvh - 62px) * .45));height:auto;display:block;border-radius:16px}
 :is(#kw-start,#kw-plans) .wp-close{position:absolute;right:0;bottom:calc(100% + 6px);display:grid;place-items:center;width:44px;height:44px;border-radius:100%;font:500 27px/1 Anuphan,sans-serif;cursor:pointer;border:0;background:var(--paper);color:var(--ink)}
 .wp-view[open]{translate:0 24px}
-#kin-launch .kn-device:has(img:is([src*="/weight-"],[src*="/start-"])) .kn-frame:after{display:none}
-#kin-launch .kn-device:has(img:is([src*="/weight-"],[src*="/start-"])){aspect-ratio:.475}

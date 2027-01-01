@@ -1,5 +1,13 @@
+import { topics, screenSource } from './features.mjs';
+
 // Static markup also exposes the primary example and chapter link without scripts.
 export function weightStory({ lang, t, base, setup = false }) {
+  const screens = topics(t).find(chapter => chapter.id === 'goals').screens;
+  function picture([key, , , alt], i) {
+    const screen = screens.find(([id]) => id === key);
+    const src = tone => screenSource(screen, base, lang, tone);
+    return `<picture data-screen${i === first ? '' : ' hidden'}><source media="(prefers-color-scheme:dark)" srcset="${src('dark')}"><img alt="${alt}" loading="lazy" width="${screen[2]}" height="${screen[3]}" src="${src('day')}"></picture>`;
+  }
   const options = setup ? [
     ['start-welcome', t('ให้แอปคำนวณ', 'Estimate'),
       t('ใส่ข้อมูลร่างกายและกิจกรรมที่ทำเป็นประจำ แล้วดูเป้าแคลอรีและสารอาหารก่อนบันทึก', 'Use your measurements and usual activity to estimate daily targets. Review the numbers before saving.'),
@@ -47,7 +55,7 @@ export function weightStory({ lang, t, base, setup = false }) {
     <div class="wp-visual">
       <div class="wp-silk"></div>
       <button type="button" class="wp-device" id="${id}-phone" aria-label="${t('ขยายหน้าจอตัวอย่าง','Enlarge example screen')}" aria-haspopup="dialog" disabled>
-        ${options.map(([name,,,alt],i)=>`<picture data-screen${i===first?'':' hidden'}><source media="(prefers-color-scheme:dark)" srcset="${base}assets/screens/${name}-${lang}-dark.webp"><img alt="${alt}" loading="lazy" width="1080" height="2340" src="${base}assets/screens/${name}-${lang}-day.webp"></picture>`).join('')}
+        ${options.map(picture).join('')}
       </button>
       <img class="wp-friend" loading="lazy" src="${base}assets/motion/${setup?'morning':'next-step'}.svg" alt="">
       <svg class="wp-gleam" aria-hidden="true" viewBox="0 0 74 78"><path d="M30 8Q32 39 59 43Q32 46 30 77Q27 47 0 43Q27 39 30 8M62 0Q63 14 74 16Q63 17 62 31Q60 17 49 16Q60 14 62 0"/></svg>
