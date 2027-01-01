@@ -1,3 +1,4 @@
+import { weightStory } from './weight.mjs';
 import { readFileSync } from 'node:fs';
 import { topics } from './features.mjs';
 import { media, svg, escapeText } from '../docs/feature-media.js';
@@ -28,20 +29,20 @@ const summaries = [
     'Set different budgets for weekdays and weekends. Move a little to tomorrow or see which day cost the most.',
   ],
   [
-    'ใช้ค่าประมาณเป็นจุดเริ่มต้น ปรับตัวเลขเอง หรือจดเฉพาะเงินที่ใช้ก็ได้',
-    'Start with an estimate, enter your own numbers or just keep an eye on spending.',
+    'ตั้งเป้าน้ำหนัก ดูกราฟย้อนหลัง แล้วเลือกว่าจะให้แอปปรับเป้าแคลอรีตามแนวโน้มหรือใช้เป้าเดิม',
+    'Set a weight goal, follow your trend and decide whether your calorie target changes with you.',
   ],
   [
-    'มื้อกลางวันตกมื้อละกี่บาท วันไหนได้โปรตีนคุ้มที่สุด ดูจากมื้อที่คุณจดไว้',
-    'See what you usually spend on lunch and which meals gave you the most protein for your money.',
+    'ดูใบเสร็จรายวัน เลือกดูแต่ละมื้อในสัปดาห์ หรือเปิดปฏิทินดูค่าอาหารทั้งเดือน',
+    'Check your daily receipt, pick a day in your week or browse a month of spending on the calendar.',
   ],
   [
     'เลือกรูปมื้อโปรด จัดวางตัวเลขบนภาพ หรือทำเป็นสติกเกอร์พื้นใส คุณเลือกเองว่าจะโชว์ราคาไหม',
     'Lay your numbers over a favorite meal photo or make a transparent sticker. You choose whether to include the price.',
   ],
   [
-    'ดูวันที่จดต่อเนื่อง สถิติส่วนตัว และเหรียญความสำเร็จทั้ง 30 แบบ',
-    'Revisit a logging streak, celebrate a personal best and collect 30 achievements.',
+    'ย้อนดูมื้อที่ทำสถิติ สะสมเหรียญทั้ง 30 แบบ แล้วแต่งสติกเกอร์ด้วยรูปมื้อโปรด',
+    'Find the meal behind a personal best, collect 30 badges and turn a favorite into a sticker.',
   ],
   [
     'เหลือบดูงบที่เหลือจากวิดเจ็ตวันนี้ แล้วแตะจดอาหารที่กินประจำหรือสแกนบาร์โค้ดจากหน้าจอหลักได้เลย',
@@ -65,8 +66,8 @@ const covers = [
   'pack',
   'home',
   'history',
-  'target',
-  'insights',
+  'weight-trend',
+  'day',
   'sticker',
   'badges',
   'today',
@@ -235,7 +236,7 @@ export function guide({ t, lang, other, url, base, links, icon }) {
       </div>
     </div>
   </section>
-  <main class="kn-body" id="all-features">${sections}</main>
+  <main class="kn-body" id="all-features">${weightStory({t,lang,base,setup:true})}${sections}</main>
   <div class="kn-library">${chapters.map(chapter).join('\n')}</div>
   <div class="kn-end">
    <strong><span>${t('ลองจด', 'Ready for')}</span> <span class="kn-closer">${t('มื้อแรกกัน', 'your first meal?')}</span></strong>

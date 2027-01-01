@@ -78,6 +78,13 @@
     const syncLink = () => {
       locale.hash = location.hash;
     };
+    locale.addEventListener('click', () => {
+      const plans = document.getElementById('kw-plans');
+      if (!plans) return;
+      const box = plans.getBoundingClientRect();
+      if (box.top < innerHeight * .6 && box.bottom > innerHeight * .4) locale.hash = 'kw-plans';
+      else syncLink();
+    });
     syncLink();
     window.addEventListener('hashchange', syncLink);
     if (!document.querySelector('.pnav')) return;

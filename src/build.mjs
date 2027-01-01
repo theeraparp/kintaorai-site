@@ -1,3 +1,4 @@
+import { weightStory } from './weight.mjs';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { createDemo } from '../docs/demo.js';
 import { guide, navigation } from './guide.mjs';
@@ -56,8 +57,8 @@ function render(lang, page) {
       'Track calories, macros and food spending together. Try the demos or download the free early access APK for Android 10 and later.',
     ),
     features: t(
-      'ดูหน้าจอจริงของกินเท่าไหร่ ตั้งแต่ค้นหาอาหารไทย สแกนฉลาก จดมื้ออาหาร ตั้งงบ ไปจนถึงแชร์สรุปและสำรองข้อมูล',
-      'Explore KinTaoRai with real Android screenshots. See how to log meals, scan labels, plan spending, set goals, share recaps and back up your diary.',
+      'ดูหน้าจอจริงของกินเท่าไหร่ ตั้งแต่ค้นหาอาหารไทย สแกนฉลาก จดมื้ออาหาร วางแผนน้ำหนัก ตั้งงบ ไปจนถึงแชร์สรุปและสำรองข้อมูล',
+      'Explore KinTaoRai’s Android screens and weight plans. See how to log meals, scan labels, plan spending, set goals, share recaps and back up your diary.',
     ),
     faq: t(
       'เรื่องที่ควรรู้ก่อนจดมื้อแรกกับกินเท่าไหร่',
@@ -190,14 +191,15 @@ function render(lang, page) {
   <link rel="icon" type="image/svg+xml" href="${base}assets/icon.svg">
   <link rel="apple-touch-icon" href="${base}assets/mascot.png">
   <link rel="preload" href="${base}assets/anuphan-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <script src="${base}theme.js?tour=4"></script>
+  <script src="${base}theme.js?tour=5"></script>
   <link rel="stylesheet" href="${base}paper.css?v=1">
   <link rel="stylesheet" href="${base}site.css?tour=9">
-  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=9">' : ''}
-${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=9"></script>\n  <script type="module" src="' + base + 'motion.js?tour=3"></script>' : ''}
+  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=10">' : ''}
+${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=11"></script>\n  <script type="module" src="' + base + 'motion.js?tour=3"></script>' : ''}
   <link rel="stylesheet" href="${base}features.css?v=2">
-  ${page === 'features' ? '<script type="module" src="' + base + 'features.js?v=2"></script>' :
+  ${page === 'features' ? '<script type="module" src="' + base + 'features.js?v=4"></script>' :
     '<link rel="stylesheet" href="' + base + 'launch.css?v=1">'}
+  ${page === 'home' || page === 'features' ? `<link rel="stylesheet" href="${base}weight.css?v=1"><script type="module" src="${base}weight.js?v=1"></script>` : ''}
 </head>
 <body id="top" class="view-${page}">
   ${page === 'features' ? guide({ t, lang, other, url, base, links, icon }) :
@@ -206,7 +208,7 @@ ${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=
   </div>`}
   <div class="kw" lang="${lang}" data-base="${base}">
     <div class="page">
-      ${page === 'features' ? '' : `<main>${page === 'home' ? home() : info()}</main>`}
+      ${page === 'features' ? '' : `<main>${page === 'home' ? `<a class="wp-banner" href="#kw-plans"><span>${t('ใหม่','New')}</span>${t('แผนที่ปรับตามน้ำหนักของคุณ','Weight plans that adapt to you')}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5 5 5-5 5"/></svg></a>` + home(weightStory({t,lang,base})) : info()}</main>`}
       <footer class="foot">
         <span>${logo}${brand()}</span>
         ${footerLinks}

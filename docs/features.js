@@ -1,4 +1,4 @@
-import { media, svg, escapeText } from './feature-media.js?v=2';
+import { media, svg, escapeText } from './feature-media.js?v=3';
 
 const root = document.getElementById('kin-launch');
 const lang = root.lang;
@@ -76,12 +76,12 @@ const launchStory = [
   [
     1,
     'lookup',
-    'สั่งกะเพรา',
+    'อยากกินไก่',
     'แบบไหนดี',
-    'ค้นหาด้วยชื่อไทยหรืออังกฤษ เลือกเมนูที่กิน แล้วจดได้แม้ออฟไลน์',
-    'Pad kra pao.',
+    'ลองพิมพ์ “กะเพราไก่” แล้วเลือกเมนูที่กิน ค้นได้ทั้งภาษาไทยและอังกฤษแม้ออฟไลน์',
+    'Chicken.',
     'Your way.',
-    'Type กะเพรา or pad kra pao. Pick the dish you actually ordered, even offline.',
+    'Try “chicken pad” to find pad see ew or pad kra pao. Search in English or Thai, even offline.',
   ],
   [
     2,
@@ -115,13 +115,13 @@ const launchStory = [
   ],
   [
     7,
-    'insights',
-    'ค่าอาหาร',
-    'ไปอยู่มื้อไหน',
-    'ย้อนดูว่ามื้อเย็นใช้เงินไปกี่เปอร์เซ็นต์ หรือมื้อกลางวันเฉลี่ยมื้อละเท่าไหร่',
-    'Where did',
-    'it all go?',
-    'See what share of your spending went on dinner and how much you usually pay for lunch.',
+    'spending-month',
+    'เดือนนี้',
+    'จ่ายไปเท่าไหร่',
+    'ดูค่าอาหารทั้งเดือนในปฏิทิน แตะวันที่เพื่อดูยอดของวันนั้น',
+    'A month',
+    'at a glance.',
+    'Spot the days you spent more on food. Tap a date in the app for the exact amount.',
   ],
   [
     8,
@@ -217,6 +217,8 @@ function show(n, play) {
     frame[i + 2] +
     '</p><button data-do="topic" data-i="' +
     index +
+    '" data-cover="' +
+    k +
     '" type="button">' +
     t('ดูรายละเอียด', 'Take a closer look') +
     svg('right') +
@@ -474,7 +476,7 @@ function doAction(b) {
       break;
     case 'topic':
       if (inMenu) $('.nav-index').focus({ preventScroll: true });
-      topic(i);
+      topic(i, b.dataset.cover);
       break;
     case 'close':
       endSheet();
@@ -562,7 +564,7 @@ locale.addEventListener('click', (e) => {
   if (slide >= 0 && seen) target.searchParams.set('highlight', slide + 1);
   else if (location.hash && data.some((d) => location.hash === '#' + d.id)) target.hash = location.hash;
   else {
-    const focus = $$('.kn-piece').find(
+    const focus = $$('#kw-start, .kn-piece').find(
       (el) =>
         el.getBoundingClientRect().bottom > innerHeight * 0.4 &&
         el.getBoundingClientRect().top < innerHeight * 0.6,

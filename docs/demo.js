@@ -81,6 +81,8 @@ export function createDemo(lang, base) {
     measure: '#kw-measure',
     recaps: '#kw-recaps',
     features: 'features/',
+    recapGuide: 'features/#recaps',
+    badgeGuide: 'features/#progress',
     faq: 'faq/',
     privacy: 'privacy/',
   };
@@ -531,9 +533,9 @@ export function createDemo(lang, base) {
           'choose-' + i,
           'match-main',
           pic(i) +
-            '<span>' +
+            '<span><span class="match-title">' +
             name +
-            '<small>' +
+            '</span><small>' +
             energy(i) +
             ' kcal / ' +
             unit(i) +
@@ -941,14 +943,17 @@ export function createDemo(lang, base) {
         t('เรื่องราวของวันนี้', 'Your day,'),
         t(' ในรูปเดียว', ' in one picture.'),
         t(
-          'ย้อนดูรายวัน รายสัปดาห์ หรือรายเดือน เก็บสถิติใหม่และปลดล็อกเหรียญ เลือกแชร์สรุปบนรูปที่ชอบ หรือบันทึกเป็น PNG พื้นหลังใส',
-          'Look back at the day, week or month. Celebrate a personal best or unlock a badge. Share a recap over a favorite photo or save a transparent PNG.',
+          'ดูใบเสร็จรายวัน เลือกดูมื้อในแต่ละสัปดาห์ หรือดูค่าอาหารทั้งเดือนบนปฏิทิน จะแชร์สรุปบนรูปโปรดหรือเก็บเป็นสติกเกอร์พื้นใสก็ได้',
+          'Browse a daily receipt, a week of meals or a month of spending. Share a recap over a favorite photo or save a transparent sticker.',
         ),
       ) +
       '<div class="switcher">' +
       [t('สติกเกอร์มาสคอต', 'Mascot sticker'), t('ใบเสร็จย่อ', 'Mini receipt')]
         .map((a, i) => btn('style-' + i, '', a, pressed(i === s.share)))
         .join('') +
+      '</div><div class="recap-guides">' +
+      link('recapGuide', 'inline', t('ดูตัวอย่างสรุป', 'Explore recaps') + icon('right')) +
+      link('badgeGuide', 'inline', t('ดูสถิติและเหรียญ', 'Records & badges') + icon('right')) +
       '</div></div><div><div id="sample-recap">' +
       receiptArt() +
       '</div><p class="caption">' +
@@ -1007,8 +1012,8 @@ export function createDemo(lang, base) {
         'heart',
         t('แคลอรีและสารอาหาร', 'Calories & macros'),
         t(
-          'ให้แอปช่วยประเมินพลังงาน หรือตั้งเป้าหมายเอง กำหนดโปรตีน คาร์บ และไขมันเป็นกรัมหรือเปอร์เซ็นต์',
-          'Get a starting calorie estimate or set your own target. Choose protein, carbs and fat in grams or percentages.',
+          'ให้แอปปรับเป้าตามแนวโน้มน้ำหนักหรือใช้เป้าคงที่ ตั้งสารอาหารเป็นกรัมหรือเปอร์เซ็นต์ได้',
+          'Adapt your daily targets to your weight trend or keep them fixed. Set macros in grams or percentages.',
         ),
       ],
       [
@@ -1174,9 +1179,10 @@ export function createDemo(lang, base) {
       '</p></div></div></section>'
     );
   }
-  function home() {
+  function home(plans = '') {
     return [
       '<div id="daily">' + balance() + '</div>',
+      plans,
       market(),
       lookup(),
       camera(),

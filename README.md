@@ -58,3 +58,9 @@ GitHub Actions publishes successful Android builds from the app’s main branch.
 If a matching draft is waiting after a transient failure, rerun the failed verification job or run **Verify and publish Android** on `main` with the original build number and SHA-256. Investigate any discrepancy before retrying. Never overwrite a published asset.
 
 The scripts in `scripts/` support manual recovery with a trusted Mac backup. Keep the old login agent disabled while hosted publishing is enabled. Do not copy signing material into this repository.
+
+## Weight Plans and onboarding
+
+The homepage announcement links to `#kw-plans`. Its three examples lead to the four onboarding paths at `features/#kw-start`. The full chapter still uses the original `features/#goals` bookmark. Both interactive sections use `src/weight.mjs`, `docs/weight.css` and `docs/weight.js`. Their selections are tab-local example indices. The website never asks visitors to enter weight or measurements.
+
+The `weight-*` and `start-*` examples come from Android’s Weight Plans checks with sample data. The search, recap, achievement and record examples use the Android 142 checks. Store full-frame screenshots as lossless WebP. The onboarding and weight samples are 1080 × 2340, and the updated diary and achievement samples are 780 × 1828. Update both languages and themes together. When a screen in the highlights changes, verify the focus rectangle in `docs/feature-media.js`.

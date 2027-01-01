@@ -62,8 +62,8 @@ for (const lang of ['th', 'en']) {
         assert.equal([...html.matchAll(/<article /g)].length, 9);
         assert.match(html, /GitHub Pages/);
         assert.doesNotMatch(html, /\bdraft\b|ฉบับร่าง|will identify the publisher|เราจะระบุชื่อผู้เผยแพร่/i);
-        const date = lang === 'th' ? '29 ธันวาคม 2569' : '29 December 2026';
-        assert.ok(html.includes('<time datetime="2026-12-29">' + date + '</time>'));
+        const date = lang === 'th' ? '1 มกราคม 2570' : '1 January 2027';
+        assert.ok(html.includes('<time datetime="2027-01-01">' + date + '</time>'));
         for (const block of [
           html.match(/<dl class="policy-details">([\s\S]*?)<\/dl>/)?.[1],
           html.match(/<article id="contact"[^>]*>([\s\S]*?)<\/article>/)?.[1],
@@ -76,7 +76,7 @@ for (const lang of ['th', 'en']) {
         assert.ok(html.includes('href="' + (lang === 'th' ? '../en/privacy/' : '../../privacy/') + '"'));
       }
       if (path === 'faq/') {
-        assert.equal([...html.matchAll(/<details /g)].length, 6);
+        assert.equal([...html.matchAll(/<details /g)].length, 8);
         assert.ok(html.includes('href="../#install"'));
       }
       for (const [, ref] of html.matchAll(/(?:src|href|srcset)="([^"]+)"/g)) {
@@ -316,7 +316,7 @@ test('all six app moments have self-contained vectors and matching static fallba
 test('website styles use the Paper collection in both themes', () => {
   const load = (name) => readFileSync(new URL(name, site), 'utf8');
   const tokens = load('paper.css');
-  const styles = ['site.css', 'features.css', 'home.css', 'launch.css'].map(load).join('\n');
+  const styles = ['site.css', 'features.css', 'home.css', 'launch.css', 'weight.css'].map(load).join('\n');
   assert.match(styles, /font-weight:100 700;[^}]*anuphan-variable\.ttf/);
   assert.doesNotMatch(styles, /#[0-9a-f]{3,8}\b/i, 'Choose a Paper token for UI colors');
   const definitions = new Set(
@@ -363,8 +363,8 @@ test('both guides expose the same topics, bilingual screenshots and working demo
         shots.push(day.split('/').at(-1).split('-' + locale + '-')[0]);
       }
     }
-    assert.equal(shots.length, 52);
-    assert.equal([...guide.matchAll(/<h3>/g)].length, 53);
+    assert.equal(shots.length, 73);
+    assert.equal([...guide.matchAll(/<h3>/g)].length, 59);
     for (const [id] of createDemo(locale, './').demos()) assert.ok(guide.includes('#kw-' + id));
     assert.ok(html('sitemap.xml').includes('/kintaorai-site/' + prefix + 'features/'));
     records.push({ ids, shots });
@@ -387,7 +387,7 @@ test('launch pages keep the highlights, cards and full reading view in sync', ()
     assert.match(page, /href="[^"]*#install"/);
     assert.doesNotMatch(page, /data:image\/|data:font\//);
     const keys = [...page.matchAll(/data-screen-key="([^"]+)"/g)].map(([, k]) => k);
-    assert.equal(new Set(keys).size, 52);
+    assert.equal(new Set(keys).size, 73);
     for (const [, key] of page.matchAll(/data-key="([^"]+)"/g)) {
       assert.ok(keys.includes(key), 'Missing gallery source for ' + key);
     }
@@ -425,4 +425,41 @@ test('the shared ribbon matches the feature tour illustration', () => {
   const source = readFileSync(new URL('../src/feature-silk.svg', site), 'utf8');
   const graphic = readFileSync(new URL('assets/feature-silk.svg', site), 'utf8');
   assert.equal(graphic.replace(' xmlns="http://www.w3.org/2000/svg"', ''), source);
+});
+
+test('weight plans and onboarding previews use matched screen pairs for both languages', () => {
+  for (const locale of ['th', 'en']) {
+    for (const [route, id, count] of [['', 'plans', 3], ['features/', 'start', 4]]) {
+      const path = (locale === 'en' ? 'en/' : '') + route + 'index.html';
+      const html = readFileSync(new URL(path, site), 'utf8');
+      const example = html.split('<section id="kw-' + id + '"')[1].split('</section>')[0];
+      assert.equal(example.match(/<picture data-screen/g)?.length, count);
+      assert.equal(example.match(/<button class="cursor-interaction"/g)?.length, count);
+      assert.equal(example.match(/aria-pressed="true"/g)?.length, 1);
+      for (const tone of ['day', 'dark']) assert.equal(example.split('-' + locale + '-' + tone + '.webp').length - 1, count);
+      assert.ok(html.includes('weight.js?'));
+      assert.ok(html.includes('weight.css?'));
+      assert.ok(html.includes(route ? 'href="#goals"' : 'href="features/#kw-start"'));
+      assert.doesNotMatch(html, /Target weight doesn’t affect|A target weight won’t|น้ำหนักเป้าหมายไม่ได้เปลี่ยนแคลอรี/);
+    }
+  }
+});
+
+test('the recap demo opens both current galleries in its own language', () => {
+  for (const prefix of ['', 'en/']) {
+    const home = readFileSync(new URL(prefix + 'index.html', site), 'utf8');
+    const guide = readFileSync(new URL(prefix + 'features/index.html', site), 'utf8');
+    for (const [id, screens] of [
+      ['recaps', ['day', 'week-explorer', 'spending-month', 'saved', 'insights', 'cost']],
+      ['progress', ['badges', 'collection', 'first', 'badge-note', 'records', 'record-lunch', 'streak', 'milestones']],
+    ]) {
+      assert.ok(home.includes('href="features/#' + id + '"'));
+      const chapter = guide.split('<article class="guide-chapter" id="' + id + '"')[1].split('</article>')[0];
+      assert.deepEqual([...chapter.matchAll(/data-screen-key="([^"]+)"/g)].map((m) => m[1]), screens);
+    }
+    const recap = home.split('id="kw-recaps"')[1].split('</section>')[0];
+    assert.ok(recap.includes('id="sample-recap"'));
+    assert.equal(recap.match(/<div\b/g).length, recap.match(/<\/div>/g).length);
+    assert.ok(home.includes('class="match-title"'));
+  }
 });
