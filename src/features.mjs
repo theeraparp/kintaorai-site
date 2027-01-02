@@ -255,7 +255,7 @@ export function topics(t) {
       screens: [
         ['day', t('ใบเสร็จสรุปรายวัน', 'Daily receipt'), 1080, 2400, 7],
         ['week-explorer', t('ดูแต่ละวันในสัปดาห์', 'A day in your week'), 1080, 2400, 7],
-        ['spending-month', t('ปฏิทินค่าอาหาร', 'Monthly spending calendar'), 1080, 2400, 7],
+        ['spending-month', t('ปฏิทินค่าอาหาร', 'Monthly spending calendar'), 1080, 2400, 8],
         ['saved', t('สรุปที่บันทึกไว้', 'Saved recaps'), 1080, 2400, 7],
         ['insights', t('สรุปและสิ่งที่ค้นพบ', 'Recaps and discoveries'), 1080, 2400, 7],
         ['cost', t('ราคามื้อเช้า', 'Breakfast price history'), 1080, 2400, 6],
