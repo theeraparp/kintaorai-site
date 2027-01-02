@@ -65,7 +65,28 @@ let focusReturn,
   filmList = [],
   galIdx = 0;
 const locale = $('.nav-locale');
+// Keep at most the two adjacent screens decoded while the gallery is open.
+let neighbors = [];
+function prepareNeighbors() {
+  if (!film || filmList.length < 2 || navigator.connection?.saveData) {
+    neighbors = [];
+    return;
+  }
+  const offsets = filmList.length === 2 ? [1] : [1, -1];
+  neighbors = offsets.map((offset) => {
+    const key = filmList[(galIdx + offset + filmList.length) % filmList.length];
+    const src = shot(key);
+    const existing = neighbors.find((img) => img.getAttribute('src') === src);
+    if (existing) return existing;
+    const img = new Image();
+    img.fetchPriority = 'low';
+    img.src = src;
+    img.decode?.().catch(() => {});
+    return img;
+  });
+}
 const syncTone = () => {
+  prepareNeighbors();
   for (const img of $$('img[data-capture]')) img.src = shot(img.dataset.capture);
 };
 new MutationObserver(syncTone).observe(document.documentElement, {
@@ -379,6 +400,7 @@ function setFilm(delta = 0) {
     '</div>' +
     (single ? '' : control('next', 'right', t('ภาพต่อไป', 'Next screen'))) +
     '</div>';
+  prepareNeighbors();
   if (zoomed && modalTopic !== null)
     film.insertAdjacentHTML(
       'beforeend',
@@ -398,6 +420,7 @@ function endSheet() {
   modalTopic = null;
   zoomed = false;
   film = null;
+  neighbors = [];
   view.replaceChildren();
   if (focusReturn?.isConnected) focusReturn.focus({ preventScroll: true });
 }
