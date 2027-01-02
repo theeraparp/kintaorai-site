@@ -45,4 +45,7 @@ export const foods = [
   ["th-doh-1-8-2", "ก๋วยเตี๋ยวเส้นเล็กหมูน้ำตก", "Pork boat noodles", 65, "bowl", 499, 392.244, 31.027, 41.089, 11.434, "ก๋วยเตี๋ยวเรือ ก๋วยเตี๋ยวเส้นเล็กหมูน้ำตก"],
   ["th-doh-1-8-8", "เย็นตาโฟเส้นใหญ่", "Yen ta fo noodles", 60, "bowl", 569, 421.741, 29.141, 51.565, 11.691, "pink soup เย็นตาโฟเส้นใหญ่"],
   ["ktr-th-9229b4e24d", "ต้มข่าไก่", "Tom kha gai", 90, "bowl", 440, 466.95, 30.671, 10.72, 35.381, "chicken coconut soup ต้มข่าไก่"],
+// Pack values calculated from the Android Open Food Facts snapshot (ODbL). Prices are illustrative.
+  ["kitkat-classic", "คิทแคท เวเฟอร์เคลือบช็อกโกแลตนม", "KitKat milk chocolate wafers", 25, "pack", 35, 185.15, 2.058, 20.58, 10.29, "kit kat nestle nestlé คิทแคท คิตแคต"],
+  ["kitkat-chunky", "คิทแคท ชันกี้", "KitKat Chunky", 25, "pack", 36, 189.4737, 3.024, 20.34, 10.44, "kit kat nestle nestlé คิทแคท คิตแคต"],
 ];

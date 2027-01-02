@@ -1,4 +1,4 @@
-import { createDemo } from './demo.js?tour=12';
+import { createDemo } from './demo.js?tour=13';
 
 const root = document.querySelector('.kw');
 const get = (sel) => root.querySelector(sel);
@@ -34,7 +34,7 @@ const {
   last,
 } = createDemo(root.lang, root.dataset.base);
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const key = 'kintaorai-site:tour-v1';
+const key = 'kintaorai-site:tour-v2';
 let scanTimer;
 
 function remember() {

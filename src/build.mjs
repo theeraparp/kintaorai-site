@@ -195,8 +195,8 @@ function render(lang, page) {
   <script src="${base}theme.js?tour=5"></script>
   <link rel="stylesheet" href="${base}paper.css?v=1">
   <link rel="stylesheet" href="${base}site.css?tour=9">
-  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=11">' : ''}
-${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=12"></script>\n  <script type="module" src="' + base + 'motion.js?tour=3"></script>' : ''}
+  ${page === 'home' ? '<link rel="stylesheet" href="' + base + 'home.css?tour=12">' : ''}
+${page === 'home' ? '<script type="module" src="' + base + 'interactive.js?tour=13"></script>\n  <script type="module" src="' + base + 'motion.js?tour=3"></script>' : ''}
   <link rel="stylesheet" href="${base}features.css?v=3">
   ${page === 'features' ? '<script type="module" src="' + base + 'features.js?v=6"></script>' :
     '<link rel="stylesheet" href="' + base + 'launch.css?v=1">'}

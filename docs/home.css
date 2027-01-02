@@ -384,7 +384,7 @@
 .kw .all-results,.kw .back-results,.kw .read-again{min-height:44px;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
 .kw .all-results .ic,.kw .unit-heading .ic,.kw .step .ic{width:1em;height:1em}
 .kw .food-result{gap:6px;min-height:64px;padding:0}
-.kw .match-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kw .match-title{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
 .kw .match-main{min-width:0;display:flex;text-align:left;align-items:center;gap:var(--spacing-3);flex:1;padding-block:12px}
 .kw .match-pick{display:grid;place-content:center;width:44px;min-height:52px;margin-right:-8px}
 .kw .box{width:1.28em;height:1.28em;flex:none;display:grid;place-items:center;border:1px solid var(--mut);border-radius:.32em;color:var(--paper)}

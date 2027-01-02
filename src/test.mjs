@@ -175,7 +175,7 @@ for (const lang of ['th', 'en']) {
   test(lang + ' bilingual search, portions and local artwork for all sample foods', () => {
     const d = createDemo(lang, './');
     const sprite = readFileSync(new URL('assets/food-samples.svg', site), 'utf8');
-    assert.equal(d.last, 44);
+    assert.equal(d.last, 46);
     d.s.limit = d.last;
     for (const [i, food] of foods.entries()) {
       for (const name of food.slice(1, 3)) {
@@ -196,6 +196,11 @@ for (const lang of ['th', 'en']) {
     for (const text of ['กระเพรา', 'ผัดกระเพรา', 'pad krapow', 'pad kra pao pork']) {
       d.s.q = text;
       assert.ok(d.results().includes('choose-6'), text);
+    }
+    for (const query of ['Kitkat', 'Kit Kat', 'Kit-Kat', 'คิทแคท']) {
+      d.s.q = query;
+      assert.match(d.results(), /#kitkat-classic/);
+      assert.match(d.results(), /#kitkat-chunky/);
     }
     d.s.q = 'not an entry <img onerror="no">';
     assert.doesNotMatch(d.results(), /choose-|onerror/);
@@ -365,8 +370,8 @@ test('both guides expose the same topics, bilingual screenshots and working demo
         shots.push(day.split('/').at(-1).split('-' + locale + '-')[0]);
       }
     }
-    assert.equal(shots.length, 73);
-    assert.equal([...guide.matchAll(/<h3>/g)].length, 59);
+    assert.equal(shots.length, 77);
+    assert.equal([...guide.matchAll(/<h3>/g)].length, 61);
     for (const [id] of createDemo(locale, './').demos()) assert.ok(guide.includes('#kw-' + id));
     assert.ok(html('sitemap.xml').includes('/kintaorai-site/' + prefix + 'features/'));
     records.push({ ids, shots });
@@ -389,7 +394,7 @@ test('launch pages keep the highlights, cards and full reading view in sync', ()
     assert.match(page, /href="[^"]*#install"/);
     assert.doesNotMatch(page, /data:image\/|data:font\//);
     const keys = [...page.matchAll(/data-screen-key="([^"]+)"/g)].map(([, k]) => k);
-    assert.equal(new Set(keys).size, 73);
+    assert.equal(new Set(keys).size, 77);
     for (const [, key] of page.matchAll(/data-key="([^"]+)"/g)) {
       assert.ok(keys.includes(key), 'Missing gallery source for ' + key);
     }
@@ -456,7 +461,7 @@ test('the homepage and guide load the same Android captures at their native dime
         }
       }
     }
-    assert.equal(names.size, 142);
+    assert.equal(names.size, 150);
   }
 });
 
