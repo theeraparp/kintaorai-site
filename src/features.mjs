@@ -141,7 +141,7 @@ export function topics(t) {
       screens: [
         ['home', t('ยอดคงเหลือวันนี้', 'Today’s balance'), 1080, 2400, 5],
         ['breakdown', t('แคลอรีแยกตามสารอาหาร', 'Calories by macro'), 1080, 2400, 3],
-        ['date', t('เลือกวันที่', 'Pick a date'), 1080, 2400, 6],
+        ['date', t('เลือกวันที่', 'Pick a date'), 1080, 2400, 7],
       ],
       tags: 'home balance calories macros protein carbs fat progress calendar หน้าแรก ปฏิทิน สารอาหาร ค่าใช้จ่าย',
       entries: [
@@ -164,7 +164,7 @@ export function topics(t) {
       id: 'budget', glyph: 'wallet', name: t('งบและสกุลเงิน', 'Budget & currency'),
       title: t('ตั้งงบให้เข้ากับแต่ละวัน', 'Make your budget fit your week'),
       screens: [
-        ['history', t('ค่าอาหารย้อนหลัง', 'Spending history'), 1080, 2400, 3],
+        ['history', t('ค่าอาหารย้อนหลัง', 'Spending history'), 1080, 2400, 7],
         ['daily', t('งบวันนี้', 'Daily budget'), 1080, 2400, 3],
         ['transfer', t('ย้ายงบข้ามวัน', 'Move money between days'), 1080, 2400, 3],
         ['carry', t('ยกยอดอัตโนมัติ', 'Automatic carryover'), 1080, 2400, 3],
@@ -253,11 +253,11 @@ export function topics(t) {
       id: 'recaps', glyph: 'chart', name: t('สรุปและข้อมูลเชิงลึก', 'Recaps & insights'),
       title: t('จากมื้อเดียวไปจนถึงภาพรวมทั้งเดือน', 'Look back at a day, a week or a month'),
       screens: [
-        ['day', t('ใบเสร็จสรุปรายวัน', 'Daily receipt'), 1080, 2400, 3],
-        ['week-explorer', t('ดูแต่ละวันในสัปดาห์', 'A day in your week'), 1080, 2400, 3],
-        ['spending-month', t('ปฏิทินค่าอาหาร', 'Monthly spending calendar'), 1080, 2400, 4],
-        ['saved', t('สรุปที่บันทึกไว้', 'Saved recaps'), 1080, 2400, 5],
-        ['insights', t('สรุปและสิ่งที่ค้นพบ', 'Recaps and discoveries'), 1080, 2400, 5],
+        ['day', t('ใบเสร็จสรุปรายวัน', 'Daily receipt'), 1080, 2400, 7],
+        ['week-explorer', t('ดูแต่ละวันในสัปดาห์', 'A day in your week'), 1080, 2400, 7],
+        ['spending-month', t('ปฏิทินค่าอาหาร', 'Monthly spending calendar'), 1080, 2400, 7],
+        ['saved', t('สรุปที่บันทึกไว้', 'Saved recaps'), 1080, 2400, 7],
+        ['insights', t('สรุปและสิ่งที่ค้นพบ', 'Recaps and discoveries'), 1080, 2400, 7],
         ['cost', t('ราคามื้อเช้า', 'Breakfast price history'), 1080, 2400, 6],
       ],
       tags: 'recap daily weekly monthly history report protein cost meals spending trend calendar receipt saved currency สรุปที่บันทึกไว้ ใบเสร็จ ปฏิทิน สรุป ประวัติ รายสัปดาห์ รายเดือน แนวโน้ม โปรตีน',
@@ -324,11 +324,11 @@ export function topics(t) {
       id: 'progress', glyph: 'award', name: t('สถิติและความสำเร็จ', 'Records & badges'),
       title: t('ย้อนดูวันที่ทำสถิติได้', 'See the meals behind your milestones'),
       screens: [
-        ['badges', t('ปลดล็อกครบ 30 เหรียญ', 'All 30 badges unlocked'), 1080, 2400, 3],
+        ['badges', t('ปลดล็อกครบ 30 เหรียญ', 'All 30 badges unlocked'), 1080, 2400, 7],
         ['collection', t('เหรียญทั้งหมด', 'Badge collection'), 1080, 2400, 3],
         ['first', t('แต่งสติกเกอร์เหรียญแรก', 'First Bite sticker studio'), 1080, 2400, 3],
         ['badge-note', t('เพิ่มรูปและข้อความ', 'A photo and a personal note'), 1080, 2400, 3],
-        ['records', t('สถิติส่วนตัว', 'Personal records'), 1080, 2400, 3],
+        ['records', t('สถิติส่วนตัว', 'Personal records'), 1080, 2400, 7],
         ['record-lunch', t('มื้อกลางวันที่ได้โปรตีนสูงสุด', 'Highest-protein lunch'), 1080, 2400, 6],
         ['streak', t('ช่วงที่จดติดต่อกันนานที่สุด', 'Longest logging streak'), 1080, 2400, 6],
         ['milestones', t('วันสำคัญและยอดรวม', 'Milestones and totals'), 1080, 2400, 6],
