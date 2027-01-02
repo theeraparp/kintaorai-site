@@ -1,5 +1,5 @@
 // Shared static and interactive homepage. Keep rendering independent of browser APIs.
-import { foods } from './foods.js';
+import { foods } from './foods.js?v=2';
 
 // The last item is a fictional carton for the label demo, outside search results.
 const last = foods.length;
@@ -54,7 +54,7 @@ export function createDemo(lang, base) {
         c +
         '" aria-hidden="true"><use href="' +
         base +
-        'assets/food-samples.svg#' +
+        'assets/food-samples.svg?v=2#' +
         key +
         '"></use></svg>'
       );
@@ -100,6 +100,7 @@ export function createDemo(lang, base) {
     glass: ['แก้ว', 'glass', 'glasses'],
     banana: ['ลูก', 'banana'],
     skewer: ['ไม้', 'skewer'],
+    pack: ['ซอง', 'pack'],
     carton: ['กล่อง', 'carton'],
   };
   const unit = (id, q = 1) => {
@@ -600,7 +601,8 @@ export function createDemo(lang, base) {
       '</div><div class="results" aria-live="polite">' +
       results() +
       '</div><p class="caption">' +
-      t('ลองค้นหาจาก ' + last + ' เมนูในฐานข้อมูลจริง', 'Try ' + last + ' foods from the app’s catalog') +
+      t('ลองค้นหาได้จาก ' + last + ' รายการ เช่น คิทแคท', 'Try ' + last + ' sample foods, including KitKat') +
+      '<br><a href="https://world.openfoodfacts.org/data" rel="noopener" target="_blank">' + t('ข้อมูลสินค้าจาก Open Food Facts (ODbL)', 'Product data from Open Food Facts (ODbL)') + '</a>' +
       '</p></div></section>'
     );
   }

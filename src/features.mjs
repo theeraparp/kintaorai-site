@@ -38,18 +38,26 @@ export function topics(t) {
     },
     {
       id: 'search', glyph: 'search', name: t('ค้นหาและเพิ่มอาหาร', 'Search & My Foods'),
-      title: t('หาเมนูที่คุ้นเคยได้ทั้งสองภาษา', 'Find a dish in Thai or English'),
+      title: t('ค้นหาได้ทั้งชื่อเมนูและยี่ห้อ', 'Find foods by dish or brand'),
       screens: [
         ['lookup', t('ผลการค้นหากะเพราไก่', 'Chicken search results'), 1080, 2400, 5],
+        ['brand-results', t('ค้นหาคิทแคทด้วยชื่อ', 'Search for KitKat by name'), 1080, 2400, 1],
+        ['brand-portion', t('เลือกปริมาณจากซอง 35 กรัม', 'Choose a portion from a 35 g pack'), 1080, 2400, 1],
+        ['custom-food', t('สร้างอาหารพร้อมรูปแนะนำ', 'Create food with suggested artwork'), 1080, 2400, 1],
+        ['picker', t('เลือกรูปอาหาร', 'Choose artwork'), 1080, 2400, 1],
         ['browse', t('เลือกตามหมวด', 'Browse categories'), 1080, 2400, 3],
         ['recent', t('อาหารและมื้อล่าสุด', 'Recent foods and meals'), 1080, 2400, 5],
         ['identify', t('เลือกอาหารจากรูป', 'Match food to a photo'), 1080, 2400, 5],
       ],
-      tags: 'catalog catalogue offline category database Thai search กะเพรา ฐานข้อมูล ออฟไลน์ หมวดหมู่',
+      tags: 'KitKat Kit Kat คิทแคท ยี่ห้อ รูปอาหาร brand packaged foods products pixel art quick picks artwork catalog catalogue offline category database Thai search กะเพรา ฐานข้อมูล ออฟไลน์ หมวดหมู่',
       entries: [
         [
           t('เลือกเมนูให้ตรงกับที่กิน', 'Look up the right version'),
           t('พิมพ์ “กะเพรา” หรือ “pad kra pao” แล้วเลือกไก่ หมูสับ หมูกรอบ เนื้อ หรือกุ้ง ค้นหาได้ทั้งสองภาษาโดยไม่ต้องเปลี่ยนภาษาแอป แตะดูทั้งหมดเพื่อเปิดรายการที่ยาวขึ้น', 'Try “กะเพรา” or “pad kra pao” and choose chicken, minced pork, crispy pork, beef or shrimp. Search in either language without changing the menus. Tap View all for more matches.'),
+        ],
+        [
+          t('พิมพ์ชื่อยี่ห้อได้เลย', 'Find a product without scanning'),
+          t('ลองพิมพ์ “คิทแคท” หรือ “KitKat” แล้วเลือกรสและขนาดที่ตรงกับซอง แอปค้นหาสินค้าที่มีชื่อได้ 8,984 รายการโดยไม่ต้องเปิดกล้องหรือกรอกบาร์โค้ด ถ้าข้อมูลโภชนาการยังไม่ครบ ให้กรอกค่าจากฉลากได้เลย', 'Type “KitKat” or “คิทแคท” and choose the flavor and pack size you have. Search 8,984 named products offline without a camera or barcode. If nutrition facts are missing, enter them from the label.'),
         ],
         [
           t('ค้นหาได้แม้ไม่มีเน็ต', 'Browse the offline catalog'),
@@ -63,8 +71,12 @@ export function topics(t) {
           t('เพิ่มอาหารของฉัน', 'Keep your own foods'),
           t('ถ้าหาไม่เจอ ให้ตั้งชื่ออาหาร เลือกหน่วยอ้างอิง แล้วใส่ข้อมูลโภชนาการ เก็บไว้ใช้ครั้งต่อไปได้ รวมถึงสินค้าที่ตรวจข้อมูลจากฉลากแล้ว', 'If a food is missing, give it a name, choose what the nutrition values refer to and enter the numbers. Save it in My Foods alongside products you’ve checked against a label.'),
         ],
+        [
+          t('เลือกรูปให้อาหารที่สร้างเอง', 'Pick a picture for your food'),
+          t('พิมพ์ชื่ออาหาร เช่น ข้าวกะเพราเต้าหู้ แล้วแตะรูปที่ชอบจาก 5 รูปแนะนำ หรือเปิด “รูปทั้งหมด” เพื่อค้นหาและเลือกเอง เปลี่ยนกลับเป็น “อัตโนมัติ” ได้ รูปที่เลือกไม่มีผลต่อราคา ปริมาณ หรือคุณค่าทางโภชนาการ', 'Type a name like “Tofu basil rice” and pick one of five suggestions. Open All artwork to search, reuse a recent picture or switch back to Automatic. Your picture leaves the portion, price and nutrition facts unchanged.'),
+        ],
       ],
-      link: ['#kw-lookup', t('ลองค้นหากะเพรา', 'Search for pad kra pao')],
+      link: ['#kw-lookup', t('ลองค้นหาอาหาร', 'Try food search')],
     },
     {
       id: 'scan', glyph: 'scan', name: t('บาร์โค้ดและฉลาก', 'Barcodes & labels'),

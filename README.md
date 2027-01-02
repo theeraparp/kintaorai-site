@@ -17,7 +17,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 - Edit the shared page templates in `src/build.mjs` and bilingual information in `src/info.mjs`.
 - `docs/demo.js` renders the homepage at build time and supplies the shared receipt, Thai food search, label scan simulation and portion ruler. `docs/interactive.js` connects these controls in the browser.
 - `docs/site.css` contains shared layout and navigation. `docs/home.css` adds responsive feature sections and the demo controls. `src/guide.mjs` builds the shared navigation and Features page. The homepage, FAQ and privacy policy use `docs/launch.css` with the shared header styles from `docs/features.css`. Edit the ribbon artwork in `src/feature-silk.svg` and rebuild to update every page.
-- `docs/foods.js` contains 44 sample foods with illustrative prices. Additional illustrations share a local sprite. Keep food IDs and their order stable or version the session key when changing the catalog.
+- `docs/foods.js` contains 46 sample foods with illustrative prices. Additional illustrations share a local sprite. Keep food IDs and their order stable or version the session key when changing the catalog.
 - The tab remembers demo selections across language and theme changes. It does not store free-text searches or request camera access. The fictional carton illustrates the barcode and label review flow.
 - Rebuild and commit the generated HTML with the source. GitHub Pages serves `/docs` on `main`.
 - Export the square link preview from `docs/assets/night.svg` at 1200 × 1200 px on the Paper surface tint (`#FFF2EF`). Give replacement images a fresh filename so link previews can refresh. Keep `mascot.png` for the touch icon.
@@ -37,7 +37,7 @@ Edit the matched Thai and English copy, search terms, image captions and dimensi
 
 `docs/feature-media.js` renders the Android devices and label enlargements for the build and player. `src/feature-silk.svg` supplies the decorative backdrop. `docs/features.js` controls the six highlights, scroll reveals, keyboard and touch navigation and viewer. The tour plays on request and advances manually when reduced motion is on. Keep screenshots lazy outside the opening group and reuse the site's theme preference. After editing a capture, check its crop in both locales.
 
-Use Android app captures made with sample records for the guide. Each phone screen in `docs/assets/screens/` has four WebP files named `<screen>-<th|en>-<day|dark>.webp`. Keep the screenshot unmodified, review all four versions for private data and test overlays, and supply the intrinsic size. The 71 phone views use 1080 × 2400 Android captures with sample records. The scanner examples use sample labels and simulated readings. The two launcher widgets reuse the existing Android preview assets. Recheck catalog counts and affected screenshots when the Android release changes.
+Use Android app captures made with sample records for the guide. Each phone screen in `docs/assets/screens/` has four WebP files named `<screen>-<th|en>-<day|dark>.webp`. Keep the screenshot unmodified, review all four versions for private data and test overlays, and supply the intrinsic size. The 75 phone views use 1080 × 2400 Android captures with sample records. The scanner examples use sample labels and simulated readings. The two launcher widgets reuse the existing Android preview assets. Recheck catalog counts and affected screenshots when the Android release changes.
 
 ## Homepage motion
 
